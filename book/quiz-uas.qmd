@@ -1,0 +1,180 @@
+# Latihan Soal UAS: Quiz Review (page 1)
+
+::: {.callout-note}
+## About this chapter
+Rebuilt from your saved review page (questions 1-10 of 40; pages 2-4 were not saved). Question text, options, the quiz's correct answers and your marks come from that page. Code shown as an image on the page was **not** captured, so those questions are marked *code not captured*. Paste the code and the missing explanations can be completed.
+
+Your result on this page: Q1 0, Q2 1, Q3 1, Q4 1, Q5 0, Q6 0, Q7 1, Q8 0, Q9 0.17, Q10 1.
+:::
+
+## Q1. Asking the user for a name (0/1)
+
+*Perintah apa yang digunakan untuk meminta pengguna memasukkan nama di Google Colab?*
+
+- A. `print("Masukkan nama: ")`
+- B. `str(input(nama))`
+- C. None of the answers are correct.
+- D. `input(nama)`
+- E. `input("Masukkan nama: ")`
+
+::: {.callout-tip collapse="true" title="Answer: E"}
+`input("Masukkan nama: ")` shows the prompt, waits for typing and returns the text as a string.
+
+- A only prints. It never reads anything.
+- B and D write `nama` without quotes, so Python looks for a variable that doesn't exist and raises `NameError: name 'nama' is not defined`. The prompt must be a string.
+:::
+
+```python
+name = input("Masukkan nama: ")
+print("Halo,", name)
+```
+
+## Q2. Even numbers from 1 to 10 (1/1)
+
+*Manakah potongan program yang akan mencetak bilangan genap dari 1 hingga 10?*
+
+::: {.callout-warning}
+Code not captured: options A, B, C and E were images on the page. Option D is "No correct answer".
+:::
+
+Reminder: `range(2, 11, 2)` gives 2, 4, 6, 8, 10 (the stop value 11 is excluded). `range(1, 11)` with `if n % 2 == 0:` gives the same numbers.
+
+```python
+for n in range(2, 11, 2):
+    print(n)
+```
+
+Output:
+
+```
+2
+4
+6
+8
+10
+```
+
+## Q3. How many objects does the script create? (1/1)
+
+*Considering the input given for the objects in `Greens.py`, how many objects are created?*
+
+- A. 2. Plant, PoisonousPlant
+- B. 1. Greens
+- C. All options are incorrect.
+- D. 6. green1, green2, green3, green4, green5, green6
+- E. 4. name, nation, type_of_plant, is_poisonous
+
+::: {.callout-tip collapse="true" title="Answer: D"}
+Count **instances** (objects), not classes or attributes. Each call such as `green1 = Plant(...)` creates one object, and the script makes six of them. A names the classes, and E names the attributes. B is the file name.
+:::
+
+::: {.callout-warning}
+Code not captured: the script `Greens.py` was an image.
+:::
+
+## Q4. Printing "This Apple is Sour." (1/1)
+
+::: {.callout-warning}
+Code not captured: the options were images, and the page does not show the correct option.
+:::
+
+## Q5. Output of the code (0/1)
+
+*Choose the correct output option from the programming code below.*
+
+- A. is False
+- B. is not False
+- C. Returns None
+- D. is True
+- E. is not True
+
+::: {.callout-tip collapse="true" title="Answer: E (is not True)"}
+Code not captured. The wording "is not True" points to the identity operator `is`: it checks whether two names refer to the **same object**, not whether the values are equal.
+
+```python
+print(1 == True)   # True: equal values
+print(1 is True)   # False: not the same object
+print(1 is not True)
+```
+
+Output:
+
+```
+True
+False
+True
+```
+:::
+
+## Q6. What will be seen as output? (0/1)
+
+- A. Nothing will be shown
+- B. 5
+- C. 10
+- D. error
+- E. 0
+
+::: {.callout-tip collapse="true" title="Answer: B (5)"}
+Code not captured, so the trace can't be shown. Paste the code to get a line-by-line explanation.
+:::
+
+## Q7. Creating a `Bike` object from the parent and child classes (1/1)
+
+*Given the parent and child classes, how do you create a `Bike` with `vehicle_type="Motorcycle"` and brand `"Yamaha"`?*
+
+- A. `my_bike = Bike("Yamaha")`
+- B. `my_bike = Bike(vehicle_type="Motorcycle", brand="Yamaha")`
+- C. `my_bike = Bike(Vehicle("Motorcycle"), "Yamaha")`
+- D. `my_bike = Bike("Motorcycle", "Yamaha")`
+- E. None is correct
+
+::: {.callout-tip collapse="true" title="Answer: D"}
+Arguments are matched to the child's `__init__` in order, so the vehicle type goes first and the brand second. The class definitions weren't captured, but the key shows these things:
+
+- A passes one value for two parameters.
+- B uses keyword names that the child class's `__init__` evidently does not have.
+- C wraps a parent object where a plain string is expected.
+:::
+
+## Q8. Which code produces this output? (0/1)
+
+::: {.callout-warning}
+Code not captured: the output and all four options were images.
+:::
+
+## Q9. Iterating over the tuple `numbers` (0.17/1, choose all that are correct)
+
+- A. `for i in numbers:`
+- B. `for numbers in tuple:`
+- C. `for i in list(numbers):`
+- D. `for i in tuple(numbers):`
+- E. `for number in numbers:`
+
+::: {.callout-tip collapse="true" title="Answer: A and E"}
+A tuple is iterable, so a `for` loop takes it directly. The loop variable name (`i`, `number`) is your choice.
+
+- B loops over the built-in type `tuple`, which fails with `TypeError: 'type' object is not iterable`.
+- C and D do run, because they make a list or tuple copy first, but the quiz only counts direct iteration.
+:::
+
+```python
+numbers = (1, 2, 3)
+for i in numbers:
+    print(i)
+```
+
+Output:
+
+```
+1
+2
+3
+```
+
+## Q10. Creating an instance of a class (1/1)
+
+::: {.callout-warning}
+Code not captured: the options were images, and the page does not show the correct option.
+:::
+
+Reminder: you create an instance by calling the class like a function, for example `my_bike = Bike("Motorcycle", "Yamaha")`.

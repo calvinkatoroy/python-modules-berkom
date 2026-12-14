@@ -11,6 +11,7 @@ book:
     - xii.qmd
     - xiii.qmd
     - xiv.qmd
+    - quiz-uas.qmd
 format:
   html:
     theme: cosmo
@@ -18,4 +19,5 @@ format:
     from: markdown+hard_line_breaks
   pdf:
     from: markdown+hard_line_breaks
+
 
