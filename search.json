@@ -808,5 +808,115 @@
     "crumbs": [
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
     ]
+  },
+  {
+    "objectID": "quiz-uas.html",
+    "href": "quiz-uas.html",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "",
+    "text": "9.1 Q1. Asking the user for a name (0/1)\nPerintah apa yang digunakan untuk meminta pengguna memasukkan nama di Google Colab?",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q1.-asking-the-user-for-a-name-01",
+    "href": "quiz-uas.html#q1.-asking-the-user-for-a-name-01",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "",
+    "text": "A. print(\"Masukkan nama: \")\nB. str(input(nama))\nC. None of the answers are correct.\nD. input(nama)\nE. input(\"Masukkan nama: \")\n\n\n\n\n\n\n\nTipAnswer: E\n\n\n\n\n\ninput(\"Masukkan nama: \") shows the prompt, waits for typing and returns the text as a string.\n\nA only prints. It never reads anything.\nB and D write nama without quotes, so Python looks for a variable that doesn’t exist and raises NameError: name 'nama' is not defined. The prompt must be a string.\n\n\n\n\nname = input(\"Masukkan nama: \")\nprint(\"Halo,\", name)",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q2.-even-numbers-from-1-to-10-11",
+    "href": "quiz-uas.html#q2.-even-numbers-from-1-to-10-11",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.2 Q2. Even numbers from 1 to 10 (1/1)",
+    "text": "9.2 Q2. Even numbers from 1 to 10 (1/1)\nManakah potongan program yang akan mencetak bilangan genap dari 1 hingga 10?\n\n\n\n\n\n\nWarning\n\n\n\nCode not captured: options A, B, C and E were images on the page. Option D is “No correct answer”.\n\n\nReminder: range(2, 11, 2) gives 2, 4, 6, 8, 10 (the stop value 11 is excluded). range(1, 11) with if n % 2 == 0: gives the same numbers.\nfor n in range(2, 11, 2):\n    print(n)\nOutput:\n2\n4\n6\n8\n10",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q3.-how-many-objects-does-the-script-create-11",
+    "href": "quiz-uas.html#q3.-how-many-objects-does-the-script-create-11",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.3 Q3. How many objects does the script create? (1/1)",
+    "text": "9.3 Q3. How many objects does the script create? (1/1)\nConsidering the input given for the objects in Greens.py, how many objects are created?\n\nA. 2. Plant, PoisonousPlant\nB. 1. Greens\nC. All options are incorrect.\nD. 6. green1, green2, green3, green4, green5, green6\nE. 4. name, nation, type_of_plant, is_poisonous\n\n\n\n\n\n\n\nTipAnswer: D\n\n\n\n\n\nCount instances (objects), not classes or attributes. Each call such as green1 = Plant(...) creates one object, and the script makes six of them. A names the classes, and E names the attributes. B is the file name.\n\n\n\n\n\n\n\n\n\nWarning\n\n\n\nCode not captured: the script Greens.py was an image.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q4.-printing-this-apple-is-sour.-11",
+    "href": "quiz-uas.html#q4.-printing-this-apple-is-sour.-11",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.4 Q4. Printing “This Apple is Sour.” (1/1)",
+    "text": "9.4 Q4. Printing “This Apple is Sour.” (1/1)\n\n\n\n\n\n\nWarning\n\n\n\nCode not captured: the options were images, and the page does not show the correct option.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q5.-output-of-the-code-01",
+    "href": "quiz-uas.html#q5.-output-of-the-code-01",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.5 Q5. Output of the code (0/1)",
+    "text": "9.5 Q5. Output of the code (0/1)\nChoose the correct output option from the programming code below.\n\nA. is False\nB. is not False\nC. Returns None\nD. is True\nE. is not True\n\n\n\n\n\n\n\nTipAnswer: E (is not True)\n\n\n\n\n\nCode not captured. The wording “is not True” points to the identity operator is: it checks whether two names refer to the same object, not whether the values are equal.\nprint(1 == True)   # True: equal values\nprint(1 is True)   # False: not the same object\nprint(1 is not True)\nOutput:\nTrue\nFalse\nTrue",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q6.-what-will-be-seen-as-output-01",
+    "href": "quiz-uas.html#q6.-what-will-be-seen-as-output-01",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.6 Q6. What will be seen as output? (0/1)",
+    "text": "9.6 Q6. What will be seen as output? (0/1)\n\nA. Nothing will be shown\nB. 5\nC. 10\nD. error\nE. 0\n\n\n\n\n\n\n\nTipAnswer: B (5)\n\n\n\n\n\nCode not captured, so the trace can’t be shown. Paste the code to get a line-by-line explanation.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q7.-creating-a-bike-object-from-the-parent-and-child-classes-11",
+    "href": "quiz-uas.html#q7.-creating-a-bike-object-from-the-parent-and-child-classes-11",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.7 Q7. Creating a Bike object from the parent and child classes (1/1)",
+    "text": "9.7 Q7. Creating a Bike object from the parent and child classes (1/1)\nGiven the parent and child classes, how do you create a Bike with vehicle_type=\"Motorcycle\" and brand \"Yamaha\"?\n\nA. my_bike = Bike(\"Yamaha\")\nB. my_bike = Bike(vehicle_type=\"Motorcycle\", brand=\"Yamaha\")\nC. my_bike = Bike(Vehicle(\"Motorcycle\"), \"Yamaha\")\nD. my_bike = Bike(\"Motorcycle\", \"Yamaha\")\nE. None is correct\n\n\n\n\n\n\n\nTipAnswer: D\n\n\n\n\n\nArguments are matched to the child’s __init__ in order, so the vehicle type goes first and the brand second. The class definitions weren’t captured, but the key shows these things:\n\nA passes one value for two parameters.\nB uses keyword names that the child class’s __init__ evidently does not have.\nC wraps a parent object where a plain string is expected.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q8.-which-code-produces-this-output-01",
+    "href": "quiz-uas.html#q8.-which-code-produces-this-output-01",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.8 Q8. Which code produces this output? (0/1)",
+    "text": "9.8 Q8. Which code produces this output? (0/1)\n\n\n\n\n\n\nWarning\n\n\n\nCode not captured: the output and all four options were images.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q9.-iterating-over-the-tuple-numbers-0.171-choose-all-that-are-correct",
+    "href": "quiz-uas.html#q9.-iterating-over-the-tuple-numbers-0.171-choose-all-that-are-correct",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.9 Q9. Iterating over the tuple numbers (0.17/1, choose all that are correct)",
+    "text": "9.9 Q9. Iterating over the tuple numbers (0.17/1, choose all that are correct)\n\nA. for i in numbers:\nB. for numbers in tuple:\nC. for i in list(numbers):\nD. for i in tuple(numbers):\nE. for number in numbers:\n\n\n\n\n\n\n\nTipAnswer: A and E\n\n\n\n\n\nA tuple is iterable, so a for loop takes it directly. The loop variable name (i, number) is your choice.\n\nB loops over the built-in type tuple, which fails with TypeError: 'type' object is not iterable.\nC and D do run, because they make a list or tuple copy first, but the quiz only counts direct iteration.\n\n\n\n\nnumbers = (1, 2, 3)\nfor i in numbers:\n    print(i)\nOutput:\n1\n2\n3",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
+  },
+  {
+    "objectID": "quiz-uas.html#q10.-creating-an-instance-of-a-class-11",
+    "href": "quiz-uas.html#q10.-creating-an-instance-of-a-class-11",
+    "title": "9  Latihan Soal UAS: Quiz Review (page 1)",
+    "section": "9.10 Q10. Creating an instance of a class (1/1)",
+    "text": "9.10 Q10. Creating an instance of a class (1/1)\n\n\n\n\n\n\nWarning\n\n\n\nCode not captured: the options were images, and the page does not show the correct option.\n\n\nReminder: you create an instance by calling the class like a function, for example my_bike = Bike(\"Motorcycle\", \"Yamaha\").",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Latihan Soal UAS: Quiz Review (page 1)</span>"
+    ]
   }
 ]
