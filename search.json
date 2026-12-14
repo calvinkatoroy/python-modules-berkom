@@ -1,0 +1,812 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Python Modules - Final Term",
+    "section": "",
+    "text": "Preface\nCompiled course modules: flowchart and pseudocode, then IX-XIV: Python basics, conditionals, collections, loops, functions, OOP.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>index.html</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html",
+    "href": "flowchart.html",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "",
+    "text": "2.1 Learning objectives",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#learning-objectives",
+    "href": "flowchart.html#learning-objectives",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "",
+    "text": "Name the four basic flowchart symbols and say what each one is used for.\nExplain why only a decision diamond can branch, and draw a compound condition as ONE diamond.\nWrite and read pseudocode with SET, INPUT, OUTPUT, IF/THEN, ELSE IF, ELSE, FOR setiap ... IN ... / ENDFOR, WHILE ... ENDWHILE.\nTranslate pseudocode to Python and trace it step by step.\nTell separate IF statements apart from an IF / ELSE IF / ELSE chain.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#flowchart-symbols",
+    "href": "flowchart.html#flowchart-symbols",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.2 Flowchart symbols",
+    "text": "2.2 Flowchart symbols\n\n\n\n\n\n\n\n\n\nSymbol\nShape\nUse\nBranches out?\n\n\n\n\nTerminal\nrounded / oval\nStart, End\nno\n\n\nProcess\nrectangle\na calculation or assignment (SET total = total + x)\nno (one exit)\n\n\nInput / Output\nparallelogram\nINPUT a, OUTPUT result\nno (one exit)\n\n\nDecision\ndiamond\na yes/no question (a &gt; b ?)\nyes, 2 exits (Yes / No)\n\n\n\nRules: one Start, at least one End; arrows show the flow; only a decision diamond has more than one outgoing arrow. A process or input box never “chooses” a path.\n\n2.2.1 Compound condition = one diamond\n“Stop the conveyor if the sensor detects an object OR speed &gt; 2.” The OR lives inside a single diamond. Both outcomes of “Yes” go to the same single Stop process.\n\n\n\n\n\n\nflowchart TD\n    A([Start]) --&gt; B[/INPUT sensor, speed/]\n    B --&gt; C{sensor detects object&lt;br/&gt;OR speed &gt; 2 ?}\n    C -- Yes --&gt; D[Stop conveyor]\n    C -- No --&gt; E[Keep running]\n    D --&gt; F([End])\n    E --&gt; F\n\n\n\n\n\n\nDo NOT draw two diamonds with two separate Stop boxes for this; the question is one test with one answer.\nsensor_detects = False\nspeed = 3\nif sensor_detects or speed &gt; 2:\n    print(\"Stop\")\nelse:\n    print(\"Run\")\nOutput:\nStop\n\n\n2.2.2 Max of two (decision)\n\n\n\n\n\n\nflowchart TD\n    A([Start]) --&gt; B[/INPUT a, b/]\n    B --&gt; C{a &gt; b ?}\n    C -- Yes --&gt; D[/OUTPUT a/]\n    C -- No --&gt; E[/OUTPUT b/]\n    D --&gt; F([End])\n    E --&gt; F\n\n\n\n\n\n\na = 7\nb = 12\nif a &gt; b:\n    print(\"max =\", a)\nelse:\n    print(\"max =\", b)\nOutput:\nmax = 12\n\n\n2.2.3 Loop\nA loop is a diamond whose “Yes” arrow goes back up. Sum of 1 to 4:\n\n\n\n\n\n\nflowchart TD\n    A([Start]) --&gt; B[SET total = 0&lt;br/&gt;SET count = 1]\n    B --&gt; C{count &lt;= 4 ?}\n    C -- Yes --&gt; D[SET total = total + count&lt;br/&gt;SET count = count + 1]\n    D --&gt; C\n    C -- No --&gt; E[/OUTPUT total/]\n    E --&gt; F([End])\n\n\n\n\n\n\ncount = 1\ntotal = 0\nwhile count &lt;= 4:\n    total = total + count\n    count = count + 1\nprint(total)\nOutput:\n10",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#pseudocode-conventions",
+    "href": "flowchart.html#pseudocode-conventions",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.3 Pseudocode conventions",
+    "text": "2.3 Pseudocode conventions\n\n\n\n\n\n\n\nPseudocode\nPython\n\n\n\n\nSET x = 5\nx = 5\n\n\nINPUT x\nx = input() (or a given value)\n\n\nOUTPUT x\nprint(x)\n\n\nIF c THEN ... ELSE IF c2 THEN ... ELSE ...\nif c: ... elif c2: ... else: ...\n\n\nFOR setiap t IN temps ... ENDFOR\nfor t in temps:\n\n\nWHILE c ... ENDWHILE\nwhile c:\n\n\n\nPseudocode:\nSET temps = [31, 45, 28, 52]\nSET hot = 0\nFOR setiap t IN temps\n    IF t &gt; 40 THEN\n        SET hot = hot + 1\n    ENDIF\nENDFOR\nOUTPUT hot\nPython:\ntemps = [31, 45, 28, 52]\nhot = 0\nfor t in temps:\n    if t &gt; 40:\n        hot = hot + 1\nprint(hot)\nOutput:\n2",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#separate-ifs-vs-an-if-else-if-else-chain",
+    "href": "flowchart.html#separate-ifs-vs-an-if-else-if-else-chain",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.4 Separate IFs vs an IF / ELSE IF / ELSE chain",
+    "text": "2.4 Separate IFs vs an IF / ELSE IF / ELSE chain\nClassify a battery voltage: &gt;= 12.0 PENUH, 10.0 up to (not including) 12.0 SEDANG, otherwise LEMAH.\nChain (correct): after one branch runs, the rest are skipped.\nv = 12.5\nif v &gt;= 12.0:\n    print(\"PENUH\")\nelif v &gt;= 10.0:\n    print(\"SEDANG\")\nelse:\n    print(\"LEMAH\")\nOutput:\nPENUH\nSeparate IFs (bug): every IF is tested independently, and the ELSE attaches only to the last one.\nv = 12.5\nif v &gt;= 12.0:\n    print(\"PENUH\")\nif v &gt;= 10.0:\n    print(\"SEDANG\")\nelse:\n    print(\"LEMAH\")\nOutput:\nPENUH\nSEDANG\n12.5 satisfies both &gt;= 12.0 and &gt;= 10.0, so two lines print.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#tracing-average-of-a-list",
+    "href": "flowchart.html#tracing-average-of-a-list",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.5 Tracing: average of a list",
+    "text": "2.5 Tracing: average of a list\nSET data = [10, 20, 30, 40]\nSET total = 0\nSET count = 0\nFOR setiap x IN data\n    SET total = total + x\n    SET count = count + 1\nENDFOR\nSET average = total / count\nOUTPUT average\n\n\n\nx\ntotal\ncount\n\n\n\n\n(start)\n0\n0\n\n\n10\n10\n1\n\n\n20\n30\n2\n\n\n30\n60\n3\n\n\n40\n100\n4\n\n\n\naverage = 100 / 4.\ndata = [10, 20, 30, 40]\ntotal = 0\ncount = 0\nfor x in data:\n    total = total + x\n    count = count + 1\n    print(x, total, count)\naverage = total / count\nprint(average)\nOutput:\n10 10 1\n20 30 2\n30 60 3\n40 100 4\n25.0\nThe result is 25.0, not 25: / always returns a float in Python.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#common-pitfalls",
+    "href": "flowchart.html#common-pitfalls",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.6 Common pitfalls",
+    "text": "2.6 Common pitfalls\n\n\n\n\n\n\nWarning\n\n\n\nTwo Stop boxes for one OR. “A OR B” is one decision diamond with the OR inside, not two diamonds feeding duplicate Stop processes.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nBranching from a process box. Only a diamond may have two exits. A rectangle or parallelogram has exactly one outgoing arrow.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nSeparate IFs where a chain is needed. Overlapping ranges (&gt;= 12 and &gt;= 10) make several branches fire. Use ELSE IF for mutually exclusive classes.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nForgetting to update the loop variable. A WHILE count &lt;= 4 without SET count = count + 1 never ends.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nExpecting an integer from /. 100 / 4 is 25.0; use // only if a whole number is wanted.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#self-check",
+    "href": "flowchart.html#self-check",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.7 Self-check",
+    "text": "2.7 Self-check\nQ1. A conveyor must stop when “sensor detects object OR speed &gt; 4”. Which flowchart element holds this test?\nA. Two parallelograms, one per condition\nB. One process rectangle containing the OR\nC. One decision diamond containing the OR, leading to a single Stop process\nD. Two decision diamonds, each with its own Stop process\nE. A terminal oval\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. A compound condition is one question, so one diamond; only a diamond branches. (D duplicates the Stop; B and A cannot branch.)\n\n\n\nQ2. What is the output?\nSET d = [6, 9, 12, 15]\nSET total = 0\nSET count = 0\nFOR setiap x IN d\n    SET total = total + x\n    SET count = count + 1\nENDFOR\nOUTPUT total / count\nA. 10 B. 10.5 C. 42 D. 4 E. 42.0\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. total = 42, count = 4, and 42 / 4 is 10.5 (verified by running the Python equivalent: 42 4 10.5).\n\n\n\nQ3. With these separate IF statements, what is printed for v = 11.5?\nv = 11.5\nif v &gt;= 12.0:\n    print(\"PENUH\")\nif v &gt;= 10.0:\n    print(\"SEDANG\")\nif v &gt;= 8.0:\n    print(\"LEMAH\")\nA. SEDANG B. PENUH C. SEDANG then LEMAH D. LEMAH E. Nothing\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. 11.5 &gt;= 12.0 is false; 11.5 &gt;= 10.0 and 11.5 &gt;= 8.0 are both true, so two lines print: SEDANG, LEMAH. An ELSE IF chain would print only SEDANG.\n\n\n\nQ4. Which pseudocode correctly prints exactly one label for any voltage?\nA. three separate IFs with &gt;= 12.0, &gt;= 10.0, &gt;= 0\nB. IF &gt;= 12.0 ... ELSE IF &gt;= 10.0 ... ELSE ...\nC. IF &gt;= 10.0 ... ELSE IF &gt;= 12.0 ... ELSE ... and expect PENUH for 12.5\nD. WHILE v &gt;= 12.0 ...\nE. FOR setiap v IN 12.0 ...\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. A chain stops after the first true test, ordered from the strictest bound. In C, 12.5 &gt;= 10.0 matches first, so SEDANG would print instead of PENUH.\n\n\n\nQ5. What is printed?\nx = 5\nif x &gt; 3: print(\"A\")\nelif x &gt; 1: print(\"B\")\nif x &gt; 4: print(\"C\")\nA. A B. A then C C. A, B, C D. C E. B\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. The first if/elif is one chain: x &gt; 3 is true, so A prints and elif is skipped. The last if is separate and 5 &gt; 4 is true, so C prints. Output: A then C.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "flowchart.html#summary",
+    "href": "flowchart.html#summary",
+    "title": "2  Flowchart & Pseudocode",
+    "section": "2.8 Summary",
+    "text": "2.8 Summary\n\n\n\n\n\n\n\nTopic\nRemember\n\n\n\n\nSymbols\noval = Start/End, rectangle = process, parallelogram = INPUT/OUTPUT, diamond = decision\n\n\nBranching\nonly a diamond has 2 exits (Yes / No)\n\n\nCompound condition\nONE diamond with OR / AND inside; one Stop process\n\n\nChain vs separate\nELSE IF = mutually exclusive; separate IFs all run (12.5 gives PENUH and SEDANG)\n\n\nLoops\nFOR setiap ... IN ... ENDFOR = for; WHILE ... ENDWHILE = while\n\n\nAverage\ntotal / count; [10,20,30,40] gives 25.0",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Flowchart & Pseudocode</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html",
+    "href": "ix.html",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "",
+    "text": "3.1 Learning objectives",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#learning-objectives",
+    "href": "ix.html#learning-objectives",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "",
+    "text": "Explain what Python is and why a high-level language is easier to use than assembly or machine language.\nCreate variables with valid names and display them with print().\nUse the arithmetic operators + - * / // % ** and predict whether the result is an int or a float.\nRead data with input(), remembering that it always returns a string, and convert it with int() or float().\nRecognize and fix the common errors (TypeError, ValueError, NameError, SyntaxError).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#why-python",
+    "href": "ix.html#why-python",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.2 Why Python?",
+    "text": "3.2 Why Python?\nPython is one of the high-level languages that’s commonly used by programmers to create a program because it’s easy to learn, has a huge community, supports cross-platform, and has a large ecosystem.\nIt is used to ease programmers in doing their job because low-level language (assembly language) and machine language (binary codes that can be written in hexadecimal code) are harder to understand.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#basic-operations",
+    "href": "ix.html#basic-operations",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.3 Basic operations",
+    "text": "3.3 Basic operations\n\n3.3.1 print\nprint(\"[args]\") shows values on the screen. Several arguments are separated by commas, and print puts a space between them and ends with a new line automatically (no ; needed like in C).\nprint(\"[args]\")\nprint(\"Hello World!\")\nOutput:\n[args]\nHello World!\n\n\n3.3.2 Variables\nA variable is a name that stores a value. Python picks the type from the value you assign.\nstring = \"string\"\ninteger = 10\nfloat_number = 10.00\nboolean = True # or False\nlist_ = [\"banana\", 2, True]\nRules for variable name:\n\nwe can only use lowercase, uppercase, number and underscore to create variable’s name\nvariable name can not start with number\ncase-sensitive\npick a name that is easy to read and understand\nwe can not use reserved words in Python as the name for variable\n\nExample when used with print:\nname = \"Ferro\"\nage = 38\nheight = 175.54\nhobby = [\"video games\", \"music\", \"sleep\"]\n\nprint(\"My name is\", name, \"and I am\", age, \"years old\") # auto new line, doesn't need ';' like C\nprint(\"I'm\", height, \"cm tall\", \"and my hobby is\", hobby) # auto space between strings and variable too\nOutput:\nMy name is Ferro and I am 38 years old\nI'm 175.54 cm tall and my hobby is ['video games', 'music', 'sleep']\n\n\n3.3.3 Arithmetic operations\n\n\n\nOperation\nOperator\nExample\n\n\n\n\naddition\na + b\n17 + 5 gives 22\n\n\nsubtraction\na - b\n17 - 5 gives 12\n\n\nmultiplication\na * b\n17 * 5 gives 85\n\n\nexponentiation\na ** b\n17 ** 5 gives 1419857\n\n\ndivision\na / b\n17 / 5 gives 3.4\n\n\nfloor division (rounded down)\na // b\n17 // 5 gives 3\n\n\nremainder (modulo)\na % b\n17 % 5 gives 2\n\n\n\na = 17\nb = 5\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a ** b)\nprint(a / b)\nprint(a // b)\nprint(a % b)\nOutput:\n22\n12\n85\n1419857\n3.4\n3\n2\nRemember: / always returns a float, even when the division is exact. // keeps an int when both operands are int.\nprint(10 / 2)\nprint(10 // 2)\nprint(type(10 / 2))\nprint(type(10 // 2))\nOutput:\n5.0\n5\n&lt;class 'float'&gt;\n&lt;class 'int'&gt;\nSome more cases worth knowing: // rounds down (toward negative infinity), % then follows so that a == (a // b) * b + a % b, ** is evaluated right to left, and ** binds tighter than * and +.\nprint(7.5 // 2)\nprint(-17 // 5)\nprint(-17 % 5)\nprint(2 ** 3 ** 2)\nprint(2 + 3 * 4 ** 2)\nOutput:\n3.0\n-4\n3\n512\n50\n\n\n3.3.4 input\ninput([args]) shows the optional prompt, waits for the user to type a line and press Enter, and returns what was typed as a string (str), even if the user typed digits.\nname = input(\"hello, what is your name? \") # default is string\nprint(name)\nprint(type(name))\nOutput (the user types Ferro):\nhello, what is your name? Ferro\nFerro\n&lt;class 'str'&gt;\nWe can use another type tho, by converting the string:\nnumber = int(input(\"Enter an integer: \"))\nfloat_number = float(input(\"Enter a decimal number: \"))\nint(...) turns text such as \"7\" into the integer 7; float(...) turns \"2.5\" into 2.5. Without conversion, + joins two strings instead of adding numbers:\nx = input(\"x: \")\ny = input(\"y: \")\nprint(x + y)\nprint(int(x) + int(y))\nOutput (the user types 3 and 4):\nx: 3\ny: 4\n34\n7",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#exercise-1",
+    "href": "ix.html#exercise-1",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.4 Exercise 1",
+    "text": "3.4 Exercise 1\nYou are a new member of the computing club. Your first task is to\ncreate a program that can:\n\nAsk and store a set of data (full name, nick name, age, height) from five different members\nDisplay the data. The displayed data should be in sentence instead of just the response (e.g. “the name of the 1st member is Ferro Yudistira”)\nCalculate and display the average value from the data (age and height). The average value should be displayed within a sentence and not just the numeric value (e.g. “The average height of all members is 164.75cm”)\n\n# input\nfull_name_1 = input(\"Input 1st member's full name: \")\nnick_name_1 = input(\"Input 1st member's nick name: \")\nage_1 = int(input(\"Input 1st member's age: \"))\nheight_1 = float(input(\"Input 1st member's height: \"))\n\nfull_name_2 = input(\"Input 2nd member's full name: \")\nnick_name_2 = input(\"Input 2nd member's nick name: \")\nage_2 = int(input(\"Input 2nd member's age: \"))\nheight_2 = float(input(\"Input 2nd member's height: \"))\n\nfull_name_3 = input(\"Input 3rd member's full name: \")\nnick_name_3 = input(\"Input 3rd member's nick name: \")\nage_3 = int(input(\"Input 3rd member's age: \"))\nheight_3 = float(input(\"Input 3rd member's height: \"))\n\nfull_name_4 = input(\"Input 4th member's full name: \")\nnick_name_4 = input(\"Input 4th member's nick name: \")\nage_4 = int(input(\"Input 4th member's age: \"))\nheight_4 = float(input(\"Input 4th member's height: \"))\n\nfull_name_5 = input(\"Input 5th member's full name: \")\nnick_name_5 = input(\"Input 5th member's nick name: \")\nage_5 = int(input(\"Input 5th member's age: \"))\nheight_5 = float(input(\"Input 5th member's height: \"))\n\n# display data\nprint(\"The name of the 1st member is\", full_name_1, \"goes by\", nick_name_1, \"is\", age_1, \"years old and is\", height_1, \"cm tall.\")\nprint(\"The name of the 2nd member is\", full_name_2, \"goes by\", nick_name_2, \"is\", age_2, \"years old and is\", height_2, \"cm tall.\")\nprint(\"The name of the 3rd member is\", full_name_3, \"goes by\", nick_name_3, \"is\", age_3, \"years old and is\", height_3, \"cm tall.\")\nprint(\"The name of the 4th member is\", full_name_4, \"goes by\", nick_name_4, \"is\", age_4, \"years old and is\", height_4, \"cm tall.\")\nprint(\"The name of the 5th member is\", full_name_5, \"goes by\", nick_name_5, \"is\", age_5, \"years old and is\", height_5, \"cm tall.\")\n\n# calculate and display stats of all\naverage_age = (age_1 + age_2 + age_3 + age_4 + age_5) / 5\naverage_height = (height_1 + height_2 + height_3 + height_4 + height_5) / 5\n\nprint(\"The average age of all members is\", average_age, \"years old.\")\nprint(\"The average height of all members is\", average_height, \"cm tall.\")",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#exercise-2",
+    "href": "ix.html#exercise-2",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.5 Exercise 2",
+    "text": "3.5 Exercise 2\nImagine a house that consists of two bedrooms, one bathroom, one living room, one kitchen and one garage. Create a program that can:\n\nAsk and store a set of numeric data for each room in a house, which consists of\n\nnumeric data (length, width, height)\nlist of object inside the room (e.g. “mattress”, “table”, etc.)\n\nDisplay the data for each room in the house. The data should be displayed in sentence\nCalculate and display the area and volume for each room (in sentence)\nCalculate and display the total area and volume for the house (in sentence)\n\n# --- 1. INPUT DATA ---\nprint(\"--- Bedroom 1 ---\")\nb1_l = float(input(\"Length: \"))\nb1_w = float(input(\"Width: \"))\nb1_h = float(input(\"Height: \"))\nb1_obj = input(\"Objects inside (e.g. bed, desk): \")\n\nprint(\"\\n--- Bedroom 2 ---\")\nb2_l = float(input(\"Length: \"))\nb2_w = float(input(\"Width: \"))\nb2_h = float(input(\"Height: \"))\nb2_obj = input(\"Objects inside: \")\n\nprint(\"\\n--- Bathroom ---\")\nbath_l = float(input(\"Length: \"))\nbath_w = float(input(\"Width: \"))\nbath_h = float(input(\"Height: \"))\nbath_obj = input(\"Objects inside: \")\n\nprint(\"\\n--- Living Room ---\")\nliv_l = float(input(\"Length: \"))\nliv_w = float(input(\"Width: \"))\nliv_h = float(input(\"Height: \"))\nliv_obj = input(\"Objects inside: \")\n\nprint(\"\\n--- Kitchen ---\")\nkit_l = float(input(\"Length: \"))\nkit_w = float(input(\"Width: \"))\nkit_h = float(input(\"Height: \"))\nkit_obj = input(\"Objects inside: \")\n\nprint(\"\\n--- Garage ---\")\ngar_l = float(input(\"Length: \"))\ngar_w = float(input(\"Width: \"))\ngar_h = float(input(\"Height: \"))\ngar_obj = input(\"Objects inside: \")\n\n# --- 2. CALCULATIONS ---\nb1_area = b1_l * b1_w\nb1_vol = b1_area * b1_h\n\nb2_area = b2_l * b2_w\nb2_vol = b2_area * b2_h\n\nbath_area = bath_l * bath_w\nbath_vol = bath_area * bath_h\n\nliv_area = liv_l * liv_w\nliv_vol = liv_area * liv_h\n\nkit_area = kit_l * kit_w\nkit_vol = kit_area * kit_h\n\ngar_area = gar_l * gar_w\ngar_vol = gar_area * gar_h\n\ntotal_area = b1_area + b2_area + bath_area + liv_area + kit_area + gar_area\ntotal_vol = b1_vol + b2_vol + bath_vol + liv_vol + kit_vol + gar_vol\n\n# --- 3. DISPLAY OUTPUT ---\nprint(\"\\n================ HOUSE REPORT ================\")\nprint(f\"Bedroom 1 is {b1_l}m by {b1_w}m by {b1_h}m and contains: {b1_obj}.\")\nprint(f\"Bedroom 1 has an area of {b1_area} sq meters and a volume of {b1_vol} cubic meters.\\n\")\n\nprint(f\"Bedroom 2 is {b2_l}m by {b2_w}m by {b2_h}m and contains: {b2_obj}.\")\nprint(f\"Bedroom 2 has an area of {b2_area} sq meters and a volume of {b2_vol} cubic meters.\\n\")\n\nprint(f\"The Bathroom is {bath_l}m by {bath_w}m by {bath_h}m and contains: {bath_obj}.\")\nprint(f\"The Bathroom has an area of {bath_area} sq meters and a volume of {bath_vol} cubic meters.\\n\")\n\nprint(f\"The Living Room is {liv_l}m by {liv_w}m by {liv_h}m and contains: {liv_obj}.\")\nprint(f\"The Living Room has an area of {liv_area} sq meters and a volume of {liv_vol} cubic meters.\\n\")\n\nprint(f\"The Kitchen is {kit_l}m by {kit_w}m by {kit_h}m and contains: {kit_obj}.\")\nprint(f\"The Kitchen has an area of {kit_area} sq meters and a volume of {kit_vol} cubic meters.\\n\")\n\nprint(f\"The Garage is {gar_l}m by {gar_w}m by {gar_h}m and contains: {gar_obj}.\")\nprint(f\"The Garage has an area of {gar_area} sq meters and a volume of {gar_vol} cubic meters.\\n\")\n\nprint(f\"The total area of the house is {total_area} sq meters, and the total volume is {total_vol} cubic meters.\")",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#common-pitfalls",
+    "href": "ix.html#common-pitfalls",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.6 Common pitfalls",
+    "text": "3.6 Common pitfalls\n\n\n\n\n\n\nWarninginput() returns a string, so calculations fail\n\n\n\ncelsius = input(\"Celsius: \")\nprint(celsius * 9 / 5 + 32)\nOutput (the user types 25):\nCelsius: 25\nTraceback (most recent call last):\n  File \"temperature.py\", line 2, in &lt;module&gt;\n    print(celsius * 9 / 5 + 32)\n          ~~~~~~~~~~~~^~~\nTypeError: unsupported operand type(s) for /: 'str' and 'int'\ncelsius * 9 is legal: it repeats the string nine times (\"25\" becomes \"252525252525252525\"). The error only appears at / 5, because a string cannot be divided. The fix is to convert the input first:\ncelsius = float(input(\"Celsius: \"))\nprint(celsius * 9 / 5 + 32)\nOutput (the user types 25):\nCelsius: 25\n77.0\n\n\n\n\n\n\n\n\nWarningAdding a string and a number\n\n\n\nage = input(\"Age: \")\nprint(age + 1)\nOutput (the user types 20):\nAge: 20\nTraceback (most recent call last):\n  File \"age.py\", line 2, in &lt;module&gt;\n    print(age + 1)\n          ~~~~^~~\nTypeError: can only concatenate str (not \"int\") to str\nUse int(input(...)), or write int(age) + 1.\n\n\n\n\n\n\n\n\nWarningint() cannot read a decimal text\n\n\n\nint(\"2.5\") and int(\"abc\") both fail with a ValueError. Use float() for decimal input.\nn = int(input(\"n: \"))\nOutput (the user types 2.5):\nn: 2.5\nTraceback (most recent call last):\n  File \"number.py\", line 1, in &lt;module&gt;\n    n = int(input(\"n: \"))\nValueError: invalid literal for int() with base 10: '2.5'\n\n\n\n\n\n\n\n\nWarningVariable names are case-sensitive\n\n\n\nName = \"Ferro\"\nprint(\"Hi\", name)\nOutput:\nTraceback (most recent call last):\n  File \"greet.py\", line 2, in &lt;module&gt;\n    print(\"Hi\", name)\n                ^^^^\nNameError: name 'name' is not defined. Did you mean: 'Name'?\nName and name are two different variables. A name that starts with a digit (2name = 1) or is a reserved word (class = 5) causes a SyntaxError instead.\n\n\n\n\n\n\n\n\nWarning/ always gives a float\n\n\n\n10 / 2 is 5.0, not 5. If you need a whole number, use //. Also remember that / and // by zero raise ZeroDivisionError.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#self-check",
+    "href": "ix.html#self-check",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.7 Self-check",
+    "text": "3.7 Self-check\n1. What is the output of the program?\nprint(17 // 5, 17 % 5, 17 / 5)\nA. 3 2 3\nB. 3 2 3.4\nC. 3.4 2 3\nD. 3 3 3.4\nE. 3.0 2.0 3.4\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. // is floor division (3), % is the remainder (2) and / is true division (3.4). Output: 3 2 3.4.\n\n\n\n2. What causes the error?\ncelsius = input(\"Celsius: \")\nprint(celsius * 9 / 5 + 32)\nA. input() cannot be used with a prompt\nB. celsius * 9 is not allowed in Python\nC. celsius is a string, so / 5 raises a TypeError\nD. 32 must be written as 32.0\nE. The variable name celsius is a reserved word\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. input() always returns a string. celsius * 9 is legal (it repeats the string), but dividing a string by an integer raises TypeError: unsupported operand type(s) for /: 'str' and 'int'. The fix is celsius = float(input(\"Celsius: \")).\n\n\n\n3. What is the output of the program?\nprint(10 / 2)\nprint(10 // 2)\nA. 5 and 5\nB. 5.0 and 5.0\nC. 5 and 5.0\nD. 5.0 and 5\nE. 2.5 and 2\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nD. / always returns a float, so 10 / 2 is 5.0. // on two integers returns an integer, so 10 // 2 is 5.\n\n\n\n4. What is the output of the program if the user types 5 and then 6?\na = input(\"a: \")\nb = input(\"b: \")\nprint(a + b)\nA. 11\nB. 56\nC. 11.0\nD. a + b\nE. a TypeError\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. Both values are strings, so + concatenates them: \"5\" + \"6\" is \"56\". To add numbers, convert with int() first (which would give 11).\n\n\n\n5. What is the output of the program?\nx = 2 ** 3 + 7 // 2 % 2\nprint(x)\nA. 9\nB. 8\nC. 10\nD. 12\nE. 9.0\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nA. 2 ** 3 is 8. 7 // 2 is 3, and 3 % 2 is 1 (// and % have the same priority and go left to right). So 8 + 1 is 9, an int.\n\n\n\n6. What causes the error if the user types 2.5?\nn = int(input(\"n: \"))\nprint(n / 2)\nA. input() returned a float\nB. int() cannot convert the text \"2.5\", so a ValueError is raised\nC. n / 2 divides by a string\nD. print cannot show a float\nE. The prompt \"n: \" is invalid\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. int(\"2.5\") raises ValueError: invalid literal for int() with base 10: '2.5'. Use float(input(\"n: \")) for decimal input. If the user types 8, the program prints 4.0.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "ix.html#summary",
+    "href": "ix.html#summary",
+    "title": "3  IX. Introduction to Python & Basic Input-Output",
+    "section": "3.8 Summary",
+    "text": "3.8 Summary\n\n\n\n\n\n\n\nTopic\nCheat sheet\n\n\n\n\nOutput\nprint(a, b) separates with a space and ends with a new line\n\n\nVariable names\nletters, digits, _; not starting with a digit; case-sensitive; no reserved words\n\n\nInput\ninput(\"prompt\") always returns str\n\n\nConversion\nint(text) for whole numbers, float(text) for decimals; int(\"2.5\") fails\n\n\n/\ntrue division, always float: 10 / 2 is 5.0, 17 / 5 is 3.4\n\n\n//\nfloor division: 17 // 5 is 3, -17 // 5 is -4\n\n\n%\nremainder: 17 % 5 is 2\n\n\n**\npower, right to left: 2 ** 3 ** 2 is 512\n\n\nstr * n\nrepeats the string (legal), str + int is a TypeError\n\n\nTypical errors\nTypeError (mixing str and numbers), ValueError (bad conversion), NameError (wrong name or case), SyntaxError (bad name or syntax)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>IX. Introduction to Python & Basic Input-Output</span>"
+    ]
+  },
+  {
+    "objectID": "x.html",
+    "href": "x.html",
+    "title": "4  X. Conditional Selection",
+    "section": "",
+    "text": "4.1 Learning objectives\nAfter this chapter you should be able to:",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#learning-objectives",
+    "href": "x.html#learning-objectives",
+    "title": "4  X. Conditional Selection",
+    "section": "",
+    "text": "Write comparison conditions and combine them with and, or, and not.\nChoose between if/elif/else chains and separate if statements, and explain which branches run.\nPredict the result of a compound condition using the precedence not &gt; and &gt; or, and add parentheses where needed.\nUse the one-line conditional expression (A if cond else B).\nTurn a written specification (tax, shipping, eligibility rules) into a correct conditional program.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#what-is-conditional-selection",
+    "href": "x.html#what-is-conditional-selection",
+    "title": "4  X. Conditional Selection",
+    "section": "4.2 What is conditional selection?",
+    "text": "4.2 What is conditional selection?\nConditional selection runs (or skips) a block of code based on a certain condition. A condition is any expression that evaluates to True or False.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#comparison-operators",
+    "href": "x.html#comparison-operators",
+    "title": "4  X. Conditional Selection",
+    "section": "4.3 Comparison operators",
+    "text": "4.3 Comparison operators\n\n\n\nMeaning\nOperator\n\n\n\n\nmore than\na &gt; b\n\n\nless than\na &lt; b\n\n\nequal to\na == b\n\n\nnot equal to\na != b\n\n\nmore than or equal\na &gt;= b\n\n\nless than or equal\na &lt;= b\n\n\n\na = 7\nb = 3\nprint(a &gt; b)\nprint(a &lt; b)\nprint(a == b)\nprint(a != b)\nprint(a &gt;= 7)\nprint(a &lt;= 6)\nOutput:\nTrue\nFalse\nFalse\nTrue\nTrue\nFalse",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#structure-of-if-elif-and-else",
+    "href": "x.html#structure-of-if-elif-and-else",
+    "title": "4  X. Conditional Selection",
+    "section": "4.4 Structure of if, elif, and else",
+    "text": "4.4 Structure of if, elif, and else\nif [condition]:\n    # if the condition is met, run this block and skip the remaining branches\n    pass\nelif [condition]:\n    # if the condition is met, run this block and skip the remaining branches\n    # if false, go to the next elif or else\n    pass\nelse:\n    # if all conditions are false\n    pass\nA block is defined by the colon and the indentation. elif and else are optional; else never has a condition.\ntemperature = 35\nif temperature &gt; 30:\n    print(\"Hot\")\nelse:\n    print(\"Not hot\")\nprint(\"Done\")\nOutput:\nHot\nDone\nThe last line is not indented, so it runs no matter which branch was chosen.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#an-ifelifelse-chain-stops-at-the-first-true-branch",
+    "href": "x.html#an-ifelifelse-chain-stops-at-the-first-true-branch",
+    "title": "4  X. Conditional Selection",
+    "section": "4.5 An if/elif/else chain stops at the first true branch",
+    "text": "4.5 An if/elif/else chain stops at the first true branch\nPython tests the conditions from top to bottom. As soon as one is true, its block runs and the rest of the chain is skipped, even if later conditions would also be true.\nrpm = 2800\nif rpm &lt; 1000:\n    print(\"RENDAH\")\nelif rpm &lt; 2000:\n    print(\"SEDANG\")\nelif rpm &lt; 3000:\n    print(\"TINGGI\")\nelse:\n    print(\"BAHAYA\")\nOutput:\nTINGGI\nWith rpm = 2800, the first two conditions are false and the third is true, so TINGGI is printed and else is never reached. To see the skipping, use a value for which several conditions are true:\nrpm = 500\nif rpm &lt; 1000:\n    print(\"branch 1: rpm &lt; 1000\")\nelif rpm &lt; 2000:\n    print(\"branch 2: rpm &lt; 2000\")\nelif rpm &lt; 3000:\n    print(\"branch 3: rpm &lt; 3000\")\nOutput:\nbranch 1: rpm &lt; 1000\nAll three conditions are true for 500, but only the first block runs. Because of this, the order of the conditions matters: put the most specific (or most restrictive) test first.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#separate-if-statements-versus-an-elif-chain",
+    "href": "x.html#separate-if-statements-versus-an-elif-chain",
+    "title": "4  X. Conditional Selection",
+    "section": "4.6 Separate if statements versus an elif chain",
+    "text": "4.6 Separate if statements versus an elif chain\nEach plain if is an independent question. An elif belongs to the if above it and is only checked when everything before it in the chain was false.\nrpm = 500\n\nprint(\"Separate if statements:\")\nif rpm &lt; 1000:\n    print(\"  branch 1\")\nif rpm &lt; 2000:\n    print(\"  branch 2\")\nif rpm &lt; 3000:\n    print(\"  branch 3\")\n\nprint(\"elif chain:\")\nif rpm &lt; 1000:\n    print(\"  branch 1\")\nelif rpm &lt; 2000:\n    print(\"  branch 2\")\nelif rpm &lt; 3000:\n    print(\"  branch 3\")\nOutput:\nSeparate if statements:\n  branch 1\n  branch 2\n  branch 3\nelif chain:\n  branch 1\nUse an elif chain when the cases are mutually exclusive (exactly one outcome). Use separate if statements when several things can be true at once and each should act independently. A new if always starts a new chain:\nx = 5\nif x &gt; 3:\n    print(\"A\")\nelif x &gt; 1:\n    print(\"B\")\nif x &gt; 4:\n    print(\"C\")\nelse:\n    print(\"D\")\nOutput:\nA\nC",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#one-line-conditional-expression",
+    "href": "x.html#one-line-conditional-expression",
+    "title": "4  X. Conditional Selection",
+    "section": "4.7 One-line conditional expression",
+    "text": "4.7 One-line conditional expression\nWe can also use this one-line structure (the final else is required)\n[task1] if [condition1] else [task2] if [condition2] else [task3]\nExample:\nscore = 75\ngrade = \"A\" if score &gt;= 80 else \"B\" if score &gt;= 70 else \"C\"\nprint(grade)\nOutput:\nB",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#and-or-and-not",
+    "href": "x.html#and-or-and-not",
+    "title": "4  X. Conditional Selection",
+    "section": "4.8 and, or, and not",
+    "text": "4.8 and, or, and not\nWe can use and & or if both (and) or either (or) conditions must be met. not reverses a condition.\n\nA and B is true only when both are true.\nA or B is true when at least one is true.\nnot A is true when A is false.\n\nage = 25\nis_student = True\nprint(age &gt; 21 and is_student)\nprint(age &gt; 30 or is_student)\nprint(not is_student)\nprint(age &gt; 30 and is_student)\nprint(age &gt; 30 or not is_student)\nOutput:\nTrue\nTrue\nFalse\nFalse\nFalse\nA range check can be written in the chained form 1 &lt; x &lt; 10, which means the same as 1 &lt; x and x &lt; 10:\nx = 5\nprint(1 &lt; x &lt; 10)\nprint(1 &lt; x and x &lt; 10)\nprint(10 &lt; x &lt; 20)\nOutput:\nTrue\nTrue\nFalse",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#operator-precedence",
+    "href": "x.html#operator-precedence",
+    "title": "4  X. Conditional Selection",
+    "section": "4.9 Operator precedence",
+    "text": "4.9 Operator precedence\nWhen a condition mixes operators, Python evaluates them in this order (highest first):\n\nComparisons (&lt;, &gt;, ==, !=, &lt;=, &gt;=)\nnot\nand\nor\n\nSo not binds tightest, then and, then or. In particular, and binds tighter than or, exactly like multiplication before addition. Parentheses override the order.\nprint(True or False and False)\nprint((True or False) and False)\nprint(not True or True)\nprint(not (True or True))\nprint(not False and False)\nOutput:\nTrue\nFalse\nTrue\nFalse\nFalse\n\nTrue or False and False is True or (False and False), which is True.\n(True or False) and False forces the or first, giving False.\nnot True or True is (not True) or True, which is True.\nnot (True or True) negates the whole group, giving False.\n\nThe same effect appears in real conditions:\na = 8\nb = 1\nif a &gt; 5 or b &gt; 5 and a + b &gt; 20:\n    print(\"P\")\nelse:\n    print(\"Q\")\nif (a &gt; 5 or b &gt; 5) and a + b &gt; 20:\n    print(\"R\")\nelse:\n    print(\"S\")\nOutput:\nP\nS\nThe first condition means a &gt; 5 or (b &gt; 5 and a + b &gt; 20), which is true because a &gt; 5. With parentheses the or group is true but a + b &gt; 20 is false, so the whole condition is false.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#worked-example-warehouse-alarm",
+    "href": "x.html#worked-example-warehouse-alarm",
+    "title": "4  X. Conditional Selection",
+    "section": "4.10 Worked example: warehouse alarm",
+    "text": "4.10 Worked example: warehouse alarm\nRule: the alarm sounds when the door is open and it is outside working hours (before 08:00 or after 17:00) and no employee is registered.\nThe hour test needs parentheses, because two of the three parts are joined by and and the hour test uses or:\ndoor_open = True\nhour = 6\nregistered = False\n\nif door_open and (hour &lt; 8 or hour &gt; 17) and not registered:\n    print(\"ALARM\")\nelse:\n    print(\"Quiet\")\nOutput:\nALARM\nWe compare the correct condition with two wrong versions on several situations. The correct one is door_open and (hour &lt; 8 or hour &gt; 17) and not registered. Wrong version 1 joins everything with or. Wrong version 2 is the same as the correct one without parentheses.\ndef alarm_v1(door_open, hour, registered):\n    # correct\n    return door_open and (hour &lt; 8 or hour &gt; 17) and not registered\n\ndef alarm_v2(door_open, hour, registered):\n    # wrong: all \"or\"\n    return door_open or hour &lt; 8 or hour &gt; 17 or not registered\n\ndef alarm_v3(door_open, hour, registered):\n    # wrong: missing parentheses\n    return door_open and hour &lt; 8 or hour &gt; 17 and not registered\n\ncases = [\n    (True, 6, False),\n    (True, 12, False),\n    (True, 20, False),\n    (True, 6, True),\n    (False, 6, False),\n    (False, 20, False),\n    (False, 20, True),\n    (False, 12, True),\n]\nprint(\"door  hour  registered | correct  all-or  no-parens\")\nfor d, h, r in cases:\n    print(f\"{str(d):5} {h:4}  {str(r):10} | {str(alarm_v1(d,h,r)):7}  {str(alarm_v2(d,h,r)):6}  {alarm_v3(d,h,r)}\")\nOutput:\ndoor  hour  registered | correct  all-or  no-parens\nTrue     6  False      | True     True    True\nTrue    12  False      | False    True    False\nTrue    20  False      | True     True    True\nTrue     6  True       | False    True    True\nFalse    6  False      | False    True    False\nFalse   20  False      | False    True    True\nFalse   20  True       | False    True    False\nFalse   12  True       | False    False   False\nReading the table:\n\nThe “all-or” version fires in almost every row, including a closed door (rows 5 to 7). It is wrong whenever one condition alone is enough to trigger it.\nThe “no-parens” version is wrong in row 4 (an employee is registered, yet it sounds) and row 6 (the door is closed, yet it sounds). Without parentheses, hour &gt; 17 and not registered becomes a separate alternative that does not depend on the door.\n\nThe same wrong results as plain if statements, for a closed door at 20:00 with nobody registered (the correct answer is Quiet):\ndoor_open = False\nhour = 20\nregistered = False\n\n# Wrong version 1: everything joined with \"or\"\nif door_open or hour &lt; 8 or hour &gt; 17 or not registered:\n    print(\"ALARM\")\nelse:\n    print(\"Quiet\")\n\n# Wrong version 2: missing parentheses\nif door_open and hour &lt; 8 or hour &gt; 17 and not registered:\n    print(\"ALARM\")\nelse:\n    print(\"Quiet\")\n\n# Correct version\nif door_open and (hour &lt; 8 or hour &gt; 17) and not registered:\n    print(\"ALARM\")\nelse:\n    print(\"Quiet\")\nOutput:\nALARM\nALARM\nQuiet",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#common-pitfalls",
+    "href": "x.html#common-pitfalls",
+    "title": "4  X. Conditional Selection",
+    "section": "4.11 Common pitfalls",
+    "text": "4.11 Common pitfalls\n\n\n\n\n\n\nWarning\n\n\n\nWrong order of conditions in an elif chain. The first true branch wins, so testing the broad condition first hides the narrower ones. With rpm = 500:\nrpm = 500\nif rpm &lt; 3000:\n    print(\"TINGGI\")\nelif rpm &lt; 2000:\n    print(\"SEDANG\")\nelif rpm &lt; 1000:\n    print(\"RENDAH\")\nOutput:\nTINGGI\nSEDANG and RENDAH can never be reached. Test the smallest range first.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nUsing if where elif is needed (or the reverse). Separate if statements all run when several conditions are true; an elif chain runs only one block. Decide whether the cases exclude each other.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nForgetting that and binds tighter than or. A and B or C means (A and B) or C. If you meant A and (B or C), write the parentheses. When in doubt, add them; they cost nothing.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nWriting x == 1 or 2. The right-hand part 2 is a non-zero number, which counts as true, so the condition is always true. Compare each value or use in:\nx = 3\nif x == 1 or 2:\n    print(\"matched\")\nif x in (1, 2):\n    print(\"in\")\nelse:\n    print(\"not in\")\nprint(bool(x == 1 or 2))\nOutput:\nmatched\nnot in\nTrue\n\n\n\n\n\n\n\n\nWarning\n\n\n\nUsing = instead of ==. = assigns, == compares. Writing if x = 5: is a SyntaxError; use if x == 5:.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nComparing floats and mixed types. Floating-point numbers are not exact, and a string never equals a number:\nprint(0.1 + 0.2 == 0.3)\nprint(round(0.1 + 0.2, 2) == 0.3)\nage = \"20\"\nprint(age == 20)\nprint(int(age) == 20)\nOutput:\nFalse\nTrue\nFalse\nTrue\nRound the float (or compare with a small tolerance) and convert input() text with int() or float() before comparing.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#exercise-1",
+    "href": "x.html#exercise-1",
+    "title": "4  X. Conditional Selection",
+    "section": "4.12 Exercise 1",
+    "text": "4.12 Exercise 1\nWrite a program to calculate the total cost that should be paid when a person\npurchases a piece of furniture, which includes\n\nFurniture price and weight\nTax\n\n\nprice &gt;= 15.000.000 (10%)\nprice &gt;= 10.000.000 (7,5%)\nprice &lt; 10.000.000 (5%)\n\n\nShipping cost\n\n\nweight &gt;= 30 kg = Rp. 200.000\nweight &gt;= 20 kg = Rp. 150.000\nweight &lt; 20 kg = Rp. 100.000\n\n\nDiscount\n\n\n5% discount for price &gt;= Rp. 20.000.000 and weight &gt;= 40 kg\n3% discount for price &gt;= Rp. 20.000.000 or weight &gt;= 40 kg\nAll data (price, tax, shipping cost, discount) and the result (total cost) should be\ndisplayed to the customer in sentences.\n\nAssumption: tax and discount are both calculated from the furniture price (not from each other).\n# 1. Input furniture price and weight\nprice = float(input(\"Enter the furniture price (Rp): \"))\nweight = float(input(\"Enter the furniture weight (kg): \"))\n\n# 2. Calculate tax based on price\nif price &gt;= 15000000:\n    tax = price * 0.10\nelif price &gt;= 10000000:\n    tax = price * 0.075\nelse:\n    tax = price * 0.05\n\n# 3. Calculate shipping cost based on weight\nif weight &gt;= 30:\n    shipping_cost = 200000\nelif weight &gt;= 20:\n    shipping_cost = 150000\nelse:\n    shipping_cost = 100000\n\n# 4. Calculate discount based on price and weight\nif price &gt;= 20000000 and weight &gt;= 40:\n    discount = price * 0.05\nelif price &gt;= 20000000 or weight &gt;= 40:\n    discount = price * 0.03\nelse:\n    discount = 0\n\n# Calculate final total cost\ntotal_cost = price + tax + shipping_cost - discount\n\n# Display all details to the customer in sentences\nprint(\"\\n--- Purchase Summary ---\")\nprint(f\"The base price of the furniture is Rp. {price:,.2f}.\")\nprint(f\"The applicable tax for your purchase is Rp. {tax:,.2f}.\")\nprint(f\"Based on a weight of {weight} kg, the shipping cost is Rp. {shipping_cost:,.2f}.\")\nprint(f\"You received a discount of Rp. {discount:,.2f}.\")\nprint(f\"The final total cost you need to pay is Rp. {total_cost:,.2f}.\")",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#exercise-2",
+    "href": "x.html#exercise-2",
+    "title": "4  X. Conditional Selection",
+    "section": "4.13 Exercise 2",
+    "text": "4.13 Exercise 2\nWrite a program to check the data of a person who wants to register for the\ncomputing club. The program should be able to:\n\nAsk for the data (full name, status (guest or student), and age)\nEvaluate the data to check whether the person is eligible to register as a\nnew member or not. To be counted as eligible, the person\nmust be a student and older than 21\nIf the person is eligible, display a message saying so, and\nthen ask them to enter a username and password. The conditions for the\nusername and password are\n\n\nusername: the first letter of the username should be the same as that of\nthe full name\npassword: the password should be at least eight (8) characters\nBoth conditions should be fulfilled; if not, display a message\nasking them to correct the mistake\n\n\nIf the person is not eligible, display a message saying so\n\n# 1. Ask for applicant data\nfull_name = input(\"Enter your full name: \").strip()\nstatus = input(\"Enter your status (guest or student): \").strip().lower()\nage = int(input(\"Enter your age: \"))\n\n# 2. Check eligibility (must be a student and older than 21)\nif status == \"student\" and age &gt; 21:\n    print(\"You are eligible to register as a new member of the computing club.\")\n\n    # 3. Ask for username and password\n    username = input(\"Enter your username: \").strip()\n    password = input(\"Enter your password: \")\n\n    # Check username (first letter matches full name) and password (at least 8 characters)\n    valid_username = len(username) &gt; 0 and len(full_name) &gt; 0 and username[0].lower() == full_name[0].lower()\n    valid_password = len(password) &gt;= 8\n\n    if valid_username and valid_password:\n        print(\"Registration successful! Welcome to the computing club.\")\n    else:\n        print(\"Registration failed. Please fix the following mistake(s):\")\n        if not valid_username:\n            print(\"- The first letter of your username must match the first letter of your full name.\")\n        if not valid_password:\n            print(\"- Your password must be at least 8 characters long.\")\n\n# 4. Display message if not eligible\nelse:\n    print(\"Sorry, you are not eligible to register. Only students older than 21 can join.\")",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#self-check",
+    "href": "x.html#self-check",
+    "title": "4  X. Conditional Selection",
+    "section": "4.14 Self-check",
+    "text": "4.14 Self-check\nQuestion 1. What is the output of the program?\nscore = 85\nif score &gt;= 60:\n    print(\"C\")\nelif score &gt;= 70:\n    print(\"B\")\nelif score &gt;= 80:\n    print(\"A\")\nA. A\nB. B\nC. C\nD. A, B, and C on separate lines\nE. Nothing is printed\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. 85 &gt;= 60 is true, so C is printed and the rest of the chain is skipped, even though the later conditions are also true.\n\n\n\nQuestion 2. What is the output of the program?\nx = 5\nif x &gt; 3:\n    print(\"A\")\nelif x &gt; 1:\n    print(\"B\")\nif x &gt; 4:\n    print(\"C\")\nelse:\n    print(\"D\")\nA. A\nB. A then C\nC. A, B, then C\nD. A, B, then D\nE. B then C\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. The first chain is if/elif, which stops at A. The second if starts a new chain: x &gt; 4 is true, so C is printed.\n\n\n\nQuestion 3. What is the output of the program?\nrpm = 2800\nif rpm &lt; 1000:\n    print(\"RENDAH\")\nif rpm &lt; 3000:\n    print(\"TINGGI\")\nif rpm &lt; 4000:\n    print(\"BAHAYA\")\nelse:\n    print(\"AMAN\")\nA. TINGGI\nB. TINGGI then BAHAYA\nC. TINGGI then AMAN\nD. RENDAH, TINGGI, then BAHAYA\nE. BAHAYA\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. These are separate if statements, so each is tested. The first is false; the second and third are true. The else belongs only to the third if, so AMAN is not printed.\n\n\n\nQuestion 4. What is the output of the program?\na = 8\nb = 1\nif a &gt; 5 or b &gt; 5 and a + b &gt; 20:\n    print(\"P\")\nelse:\n    print(\"Q\")\nif (a &gt; 5 or b &gt; 5) and a + b &gt; 20:\n    print(\"R\")\nelse:\n    print(\"S\")\nA. P then R\nB. P then S\nC. Q then R\nD. Q then S\nE. P only\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. and binds tighter than or, so the first condition is a &gt; 5 or (b &gt; 5 and a + b &gt; 20), which is true because a &gt; 5. With parentheses, (a &gt; 5 or b &gt; 5) is true but a + b &gt; 20 is false, so the second prints S.\n\n\n\nQuestion 5. A closed door (door_open = False) at hour 20 with no employee registered should be quiet. What is the output of the program?\ndoor_open = False\nhour = 20\nregistered = False\nif door_open and hour &lt; 8 or hour &gt; 17 and not registered:\n    print(\"ALARM\")\nelse:\n    print(\"Quiet\")\nA. ALARM\nB. Quiet\nC. True\nD. False\nE. An error occurs\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nA. Without parentheses this is (door_open and hour &lt; 8) or (hour &gt; 17 and not registered). The left part is false, but the right part is true, so the alarm sounds even though the door is closed. The correct condition is door_open and (hour &lt; 8 or hour &gt; 17) and not registered.\n\n\n\nQuestion 6. What is the output of the program?\nprint(True or False and False)\nprint((True or False) and False)\nprint(not True or True)\nA. True, True, True\nB. True, False, True\nC. False, False, True\nD. True, False, False\nE. False, True, False\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. and is evaluated before or, so the first is True or (False and False), which is True. The parentheses in the second force True and False, which is False. In the third, not goes first: (not True) or True is True.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "x.html#summary",
+    "href": "x.html#summary",
+    "title": "4  X. Conditional Selection",
+    "section": "4.15 Summary",
+    "text": "4.15 Summary\n\n\n\n\n\n\n\nTopic\nRule\n\n\n\n\nComparison\n&gt;, &lt;, ==, !=, &gt;=, &lt;= give True or False\n\n\nChain\nif / elif / else: first true branch runs, the rest are skipped\n\n\nOrder\nIn a chain, put the most specific condition first\n\n\nSeparate ifs\nEach is tested independently; several blocks can run\n\n\nelse\nNo condition; belongs to the nearest if/elif chain\n\n\nOne-line\nA if cond1 else B if cond2 else C (final else required)\n\n\nLogic\nand: both true; or: at least one true; not: reverse\n\n\nPrecedence\ncomparisons, then not, then and, then or\n\n\nParentheses\nUse them to group or inside and: a and (b or c)\n\n\nRange\n1 &lt; x &lt; 10 is the same as 1 &lt; x and x &lt; 10\n\n\nTyping\n= assigns, == compares; convert input() to int/float first",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>X. Conditional Selection</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html",
+    "href": "xi.html",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "",
+    "text": "5.1 Learning objectives",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#learning-objectives",
+    "href": "xi.html#learning-objectives",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "",
+    "text": "Create lists, tuples and dictionaries, and explain which of them are mutable.\nAccess elements by index (positive and negative) or by key.\nUse slicing data[start:stop:step] and remember that the stop index is excluded.\nChange collections with list methods and dictionary updates, and recognise when a tuple refuses to change.\nPredict the output or the error (IndexError, TypeError, ValueError, KeyError) of short programs.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#list",
+    "href": "xi.html#list",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.2 1. List",
+    "text": "5.2 1. List\n\nmultiple or collection of items in single variable\nsimilar with “array” in other programming language\nIt can contain different type of data (e.g. combination of string and integer)\nthe elements in a list is mutable/changeable\nsyntax:\n\nlist_name = [ value_1, value_2, value_3 ]\nmyData = [ \"Ferro\", \"Yudistira\", 175 ]\n\n5.2.1 List index\n\na number that indicate position of a certain element of a list\nThe first element in the list count as index 0\nWe can access/use each element in a list by specified its index inside a square brackets[…]\nSyntax to print second element in a list:\n\nprint(list_name[1])\nprint(myData[1])\n\nWe can also do the opposite by count the index from the right (end), in which the last item on the list count as index[-1]\nSo if we want to print the last item in the list, the syntax is:\n\nprint(list_name[-1])\nprint(myData[-1])\nExample:\nmyData = [\"Ferro\", \"Yudistira\", 175]\nprint(myData[1])\nprint(myData[-1])\nOutput:\nYudistira\n175\n\n\n5.2.2 Slicing\n\nA slice takes a part of a list (or tuple) and returns a new list (or tuple)\nSyntax: data[start:stop:step]\nstart is included, but stop is excluded (the slice stops just before the stop index)\nIf start is omitted it starts from the beginning, if stop is omitted it goes to the end, and step defaults to 1\n\nIndex diagram for data = [5, 10, 15, 20, 25, 30]:\nvalue:             5    10    15    20    25    30\npositive index:    0     1     2     3     4     5\nnegative index:   -6    -5    -4    -3    -2    -1\ndata = [5, 10, 15, 20, 25, 30]\nprint(data[1:4])\nprint(data[:3])\nprint(data[3:])\nprint(data[::2])\nprint(data[-1])\nprint(data[-3:])\nprint(data[::-1])\nOutput:\n[10, 15, 20]\n[5, 10, 15]\n[20, 25, 30]\n[5, 15, 25]\n30\n[20, 25, 30]\n[30, 25, 20, 15, 10, 5]\n\ndata[1:4] takes index 1, 2, 3 (index 4 is the stop, so it is not included)\ndata[:3] takes the first three elements (index 0, 1, 2)\ndata[3:] takes everything from index 3 to the end\ndata[::2] takes every second element\ndata[-1] is a single index (not a slice), so it returns one element, not a list\ndata[-3:] takes the last three elements\ndata[::-1] with a negative step walks backwards, which reverses the list\n\nA slice never raises an error when it goes beyond the list, it just returns what exists:\ndata = [5, 10, 15, 20, 25, 30]\nprint(data[1:100])\nprint(data[4:2])\nOutput:\n[10, 15, 20, 25, 30]\n[]\n\n\n5.2.3 List method\n\nThere are a set of built-in methods that we can use to perform a certain task with a list in Python.\nSome of them are append(), insert(), extend(), remove(), and pop()\nappend(): adds item/value at the end of the list\n\nlist_name.append(value)\n\ninsert(): adds item/value at a certain position\n\nlist_name.insert(1, value)\n\nextend(): adds a list at the end of another list\n\nlist_name_1.extend(list_name_2)\nlist_name_1.extend( [ item1, item2, item3 ] )\n\nremove(): removes the first item with the specified value\n\nlist_name.remove(value)\n\npop(): remove a certain element with specified index. Without argument, it removes the last item\n\nlist_name.pop(index)\nlist_name.pop()\nExample (each line changes the same list):\nmyData = [\"Ferro\", \"Yudistira\", 175]\nmyData.append(\"UI\")\nprint(myData)\nmyData.insert(1, \"Budi\")\nprint(myData)\nmyData.extend([1, 2])\nprint(myData)\nmyData.remove(\"Budi\")\nprint(myData)\nprint(myData.pop())\nprint(myData.pop(0))\nprint(myData)\nOutput:\n['Ferro', 'Yudistira', 175, 'UI']\n['Ferro', 'Budi', 'Yudistira', 175, 'UI']\n['Ferro', 'Budi', 'Yudistira', 175, 'UI', 1, 2]\n['Ferro', 'Yudistira', 175, 'UI', 1, 2]\n2\nFerro\n['Yudistira', 175, 'UI', 1]",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#tuple",
+    "href": "xi.html#tuple",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.3 2. Tuple",
+    "text": "5.3 2. Tuple\n\nmultiple or collection of items in single variable (similar with list)\nIt also can contain different type of data (e.g. combination of string and integer)\nHowever, the elements in a tuple is immutable/unchangeable\nsyntax:\n\ntuple_name = ( value_1, value_2, value_3 )\nmyData = ( \"Ferro\", \"Yudistira\", 175 )\n\nTuple with a single element needs a trailing comma, otherwise it is not a tuple:\n\nsingle = (1,)\nprint(type((1,)))\nprint(type((1)))\nOutput:\n&lt;class 'tuple'&gt;\n&lt;class 'int'&gt;\n\nThe way index work in tuple is the same with list\nWe can access a certain element of tuple by specified its index\nWe can count the index from the left (index [0]) or from the right (index [-1])\nsyntax to print the first and last element in tuple is the following:\n\nprint(tuple_name[0])\nprint(tuple_name[-1])\n\nSlicing works the same way as in a list, and returns a tuple\n\n\n5.3.1 Unpacking and immutability\n\nUnpacking assigns each element of a tuple to its own variable, in order\nThe number of variables must match the number of elements\nThe elements cannot be changed after the tuple is created\n\ntitik = (3.0, 4.0, 5.0)\nx, y, z = titik\nprint(x, y, z)\nprint(titik[1:])\nx = 9.0\nprint(titik)\ntitik[0] = 4.0\nOutput:\n3.0 4.0 5.0\n(4.0, 5.0)\n(3.0, 4.0, 5.0)\nTraceback (most recent call last):\n  File \"titik.py\", line 7, in &lt;module&gt;\n    titik[0] = 4.0\n    ~~~~~^^^\nTypeError: 'tuple' object does not support item assignment\n\nx, y, z = titik copies the values into three separate variables\nx = 9.0 only rebinds the variable x; the tuple titik is not affected (the reverse is also true: x, y and z are independent copies of the numbers)\ntitik[0] = 4.0 tries to change the tuple itself, so Python raises TypeError\n\nUnpacking into the wrong number of variables raises ValueError:\ntitik = (3.0, 4.0, 5.0)\na, b = titik\nOutput:\nTraceback (most recent call last):\n  File \"titik2.py\", line 2, in &lt;module&gt;\n    a, b = titik\n    ^^^^\nValueError: too many values to unpack (expected 2, got 3)",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#dictionary",
+    "href": "xi.html#dictionary",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.4 3. Dictionary",
+    "text": "5.4 3. Dictionary\n\ncollection that store data in the form of key : value pairs\nHence, we need to specify the key for each value instead of numbered index on list and tuple\nElements of dictionary is mutable/changeable\nSyntax for dictionary in Python:\n\nmyDictionary = {key1 : value1, key2 : value2, key3 : value3}\nmyData = {\"first\" : \"Ferro\", \"last\": \"Yudistira\", \"height\": 175}\n\nAccess a value by its key:\n\nprint(myData[\"first\"])\n\nAdd a new key, or update the value of an existing key:\n\nmyData[\"age\"] = 20\nmyData[\"height\"] = 180\n\nget(): access a value by key, returns None (no error) if the key does not exist\n\nmyData.get(\"first\")\n\nkeys(), values(), items(): get all keys, all values, or all key-value pairs\n\nmyData.keys()\nmyData.values()\nmyData.items()\n\n5.4.1 Updating a dictionary\n\nAssigning to an existing key changes its value\nAssigning to a new key adds a new pair\nThe old value can be used to compute the new one: d['rpm'] = d['rpm'] + 50\n\nmesin = {\"merk\": \"Honda\", \"rpm\": 1000}\nmesin[\"rpm\"] = 1200\nprint(mesin)\nmesin[\"warna\"] = \"merah\"\nprint(mesin)\nmesin[\"rpm\"] = mesin[\"rpm\"] + 50\nprint(mesin)\nprint(mesin.get(\"tahun\"))\nprint(mesin.keys())\nprint(mesin.values())\nprint(mesin.items())\nOutput:\n{'merk': 'Honda', 'rpm': 1200}\n{'merk': 'Honda', 'rpm': 1200, 'warna': 'merah'}\n{'merk': 'Honda', 'rpm': 1250, 'warna': 'merah'}\nNone\ndict_keys(['merk', 'rpm', 'warna'])\ndict_values(['Honda', 1250, 'merah'])\ndict_items([('merk', 'Honda'), ('rpm', 1250), ('warna', 'merah')])\nReading a missing key with square brackets raises KeyError, while get() returns None:\nmesin = {\"merk\": \"Honda\", \"rpm\": 1250, \"warna\": \"merah\"}\nprint(mesin[\"tahun\"])\nOutput:\nTraceback (most recent call last):\n  File \"mesin.py\", line 2, in &lt;module&gt;\n    print(mesin[\"tahun\"])\n          ~~~~~^^^^^^^^^\nKeyError: 'tahun'",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#common-pitfalls",
+    "href": "xi.html#common-pitfalls",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.5 Common pitfalls",
+    "text": "5.5 Common pitfalls\n\n\n\n\n\n\nWarningOff-by-one on the slice stop\n\n\n\nThe stop index is excluded. data[1:4] gives three elements (index 1, 2, 3), not four. The number of elements is stop - start. To include the element at index 4, write data[1:5].\n\n\n\n\n\n\n\n\nWarningIndexError for a single index, but never for a slice\n\n\n\nWith data = [5, 10, 15, 20, 25, 30], the valid indices are 0 to 5 (and -1 to -6). A single out-of-range index raises an error, while a slice silently returns what exists.\ndata = [5, 10, 15, 20, 25, 30]\nprint(data[2:10])\nprint(data[6])\nOutput:\n[15, 20, 25, 30]\nTraceback (most recent call last):\n  File \"idx.py\", line 3, in &lt;module&gt;\n    print(data[6])\n          ~~~~^^^\nIndexError: list index out of range\n\n\n\n\n\n\n\n\nWarningA tuple cannot be changed\n\n\n\ntitik[0] = 4.0 raises TypeError: 'tuple' object does not support item assignment. Changing a separate variable such as x never changes the tuple either. If you need to change the data, use a list.\n\n\n\n\n\n\n\n\nWarningWrong number of variables when unpacking\n\n\n\na, b = titik with a 3-element tuple raises ValueError: too many values to unpack (expected 2, got 3). The number of variables must equal the number of elements.\n\n\n\n\n\n\n\n\nWarningMissing key and the one-element tuple\n\n\n\nd[\"tahun\"] raises KeyError when the key does not exist; use d.get(\"tahun\") to get None instead. Also, (1) is just the integer 1; a one-element tuple needs the trailing comma: (1,).",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#exercise-1",
+    "href": "xi.html#exercise-1",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.6 4. Exercise 1",
+    "text": "5.6 4. Exercise 1\n\nAsk for a personal data, which consist of: first name, last/family name, date of birth (date and month), and status (student/guest). Do this for two person\nCompile all data for each person into one list (separate list for person 1 & 2)\nAccess the list and compare the data based on these following condition:\n\nCheck whether the first letter from both first and last/family name of both person is the same or not\n\nIf both the same, display: “Your name are 100% match”\nIf only first or last name, display: “Your name are 50% match”\n\nCheck whether the date of birth is the same or not\n\nIf the date is the same, display: “Both of you were born on (the date)”\nIf the date is different, display the message to tell the difference\n\nCheck whether the status is the same or not\n\nIf the status is the same (student), display: “Both of you are student at Universitas Indonesia”\nIf the status is different, display the message to tell the difference\n\nIf all data (name, date of birth, status) is the same, display: “You are destiny to be a best friend”. If it is not, then display: “You are still friend”\n\n\n# 1. Input personal data for Person 1\nprint(\"--- Person 1 ---\")\nfirst_name_1 = input(\"First name: \").strip()\nlast_name_1 = input(\"Last/family name: \").strip()\ndob_1 = input(\"Date of birth (date and month): \").strip()\nstatus_1 = input(\"Status (student/guest): \").strip()\n\n# 1. Input personal data for Person 2\nprint(\"\\n--- Person 2 ---\")\nfirst_name_2 = input(\"First name: \").strip()\nlast_name_2 = input(\"Last/family name: \").strip()\ndob_2 = input(\"Date of birth (date and month): \").strip()\nstatus_2 = input(\"Status (student/guest): \").strip()\n\n# 2. Compile data into separate lists\nperson_1 = [first_name_1, last_name_1, dob_1, status_1]\nperson_2 = [first_name_2, last_name_2, dob_2, status_2]\n\nprint(\"\\n--- Comparison Results ---\")\n\n# 3a. Compare first letters of first name and last name\n# Assumption: \"name match\" = matching initials (used for the final 'best friend' check)\n# [:1] gives \"\" for an empty name (no error); lower() makes it case-insensitive\nf1, f2 = person_1[0][:1].lower(), person_2[0][:1].lower()\nl1, l2 = person_1[1][:1].lower(), person_2[1][:1].lower()\nfirst_initial_match = f1 != \"\" and f1 == f2\nlast_initial_match = l1 != \"\" and l1 == l2\n\nif first_initial_match and last_initial_match:\n    print(\"Your name are 100% match\")\n    name_match = True\nelif first_initial_match or last_initial_match:\n    print(\"Your name are 50% match\")\n    name_match = False\nelse:\n    print(\"Your name are 0% match\")\n    name_match = False\n\n# 3b. Compare date of birth\nif person_1[2].lower() == person_2[2].lower():\n    print(f\"Both of you were born on {person_1[2]}\")\n    dob_match = True\nelse:\n    print(f\"Your date of birth is different ({person_1[2]} vs {person_2[2]})\")\n    dob_match = False\n\n# 3c. Compare status\nif person_1[3].lower() == person_2[3].lower():\n    if person_1[3].lower() == \"student\":\n        print(\"Both of you are student at Universitas Indonesia\")\n    else:\n        print(\"Both of you are guest\")\n    status_match = True\nelse:\n    print(f\"Your status is different ({person_1[3]} vs {person_2[3]})\")\n    status_match = False\n\n# 3d. Check if all data matches\nif name_match and dob_match and status_match:\n    print(\"You are destiny to be a best friend\")\nelse:\n    print(\"You are still friend\")",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#exercise-2",
+    "href": "xi.html#exercise-2",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.7 5. Exercise 2",
+    "text": "5.7 5. Exercise 2\nImport random (built-in module to generate random number):\nimport random\n\nrandom.randint(a, b)\n\nrandom.randint(a, b) gives a random integer from a to b (both included)\n\nTask:\n\nAsk for a customer data, which consist of: name, date of birth, month of birth. Compile all the data into one dictionary and display the data\nAccess the customer dictionary and check the date of birth\n\nif it is an odd number then assign status as an “odd customer”\nif it is an even number then assign status as an “even customer”\nAdd the status to the customer dictionary and display the updated data\n\nGenerate a random number (e.g. from 1 to 4). Compare/evaluate the random number and customer status\n\nIf the random number and the status is an even number:\n\nThe even customer get a 30% discount\nAdd the discount to the customer dictionary\nDisplay the message to inform about the lucky random number and the discount\n\nIf the random number and the status is an odd number\n\nThe odd customer get a 30% discount\nAdd the discount to the customer dictionary\nDisplay the message to inform about the lucky random number and the discount\n\nIf the random number and status do not match\n\nThe customer get a 0 discount\nAdd the discount to the customer dictionary\nDisplay the message\n\n\n\nimport random\n\n# 1. Ask for customer data and compile into a dictionary\nname = input(\"Enter customer name: \")\ndob = int(input(\"Enter date of birth (1-31): \"))\nmob = input(\"Enter month of birth: \")\n\ncustomer = {\n    \"name\": name,\n    \"date_of_birth\": dob,\n    \"month_of_birth\": mob\n}\n\nprint(\"\\n--- Customer Data ---\")\nprint(customer)\n\n# 2. Check if date of birth is odd or even, then update dictionary\nif customer[\"date_of_birth\"] % 2 == 0:\n    customer[\"status\"] = \"even customer\"\nelse:\n    customer[\"status\"] = \"odd customer\"\n\nprint(\"\\n--- Updated Customer Data ---\")\nprint(customer)\n\n# 3. Generate a random number from 1 to 4 and evaluate against status\nlucky_number = random.randint(1, 4)\nprint(f\"\\nGenerated lucky number: {lucky_number}\")\n\n# discount is stored as a number (0.3 / 0) and printed as a percentage\nif lucky_number % 2 == 0 and customer[\"status\"] == \"even customer\":\n    customer[\"discount\"] = 0.3\n    print(f\"Congratulations! The lucky number {lucky_number} is even, matching your status. You get a {customer['discount']:.0%} discount!\")\nelif lucky_number % 2 != 0 and customer[\"status\"] == \"odd customer\":\n    customer[\"discount\"] = 0.3\n    print(f\"Congratulations! The lucky number {lucky_number} is odd, matching your status. You get a {customer['discount']:.0%} discount!\")\nelse:\n    customer[\"discount\"] = 0\n    print(f\"Sorry, the lucky number {lucky_number} does not match your status ({customer['status']}). You get a {customer['discount']:.0%} discount.\")\n\nprint(\"\\n--- Final Customer Data ---\")\nprint(customer)",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#self-check",
+    "href": "xi.html#self-check",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.8 Self-check",
+    "text": "5.8 Self-check\nQuestion 1. What is the output of this program?\ndata = [5, 10, 15, 20, 25, 30]\nprint(data[::2][1:])\n\nA. [10, 20, 30]\nB. [15, 25]\nC. [5, 15, 25]\nD. [10, 15, 20, 25]\nE. IndexError\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. data[::2] is [5, 15, 25]. Then [1:] starts from index 1 of that new list, which gives [15, 25].\n\n\n\nQuestion 2. What is the output of this program?\ndata = [5, 10, 15, 20, 25, 30]\nprint(data[1:4])\nprint(data[-3:])\n\nA. [10, 15, 20, 25] and [20, 25, 30]\nB. [10, 15, 20] and [20, 25, 30]\nC. [10, 15, 20] and [15, 20, 25]\nD. [5, 10, 15] and [20, 25, 30]\nE. [10, 15] and [25, 30]\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. The stop index 4 is excluded, so data[1:4] is [10, 15, 20]. data[-3:] is the last three elements, [20, 25, 30].\n\n\n\nQuestion 3. What is the output of this program?\nd = {\"rpm\": 1000}\nd[\"rpm\"] = d[\"rpm\"] + 50\nd[\"gear\"] = 3\nprint(d)\n\nA. {'rpm': 1000, 'gear': 3}\nB. {'rpm': 50, 'gear': 3}\nC. {'rpm': 1050, 'gear': 3}\nD. {'rpm': 1050}\nE. KeyError\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. The first assignment replaces the old value 1000 by 1000 + 50 = 1050. The second assignment adds the new key gear.\n\n\n\nQuestion 4. What happens when this code runs?\ntitik = (3.0, 4.0, 5.0)\nx, y, z = titik\nx = 9.0\nprint(titik[0], x)\n\nA. It prints 9.0 9.0\nB. It prints 3.0 9.0\nC. It prints 3.0 3.0\nD. TypeError, because a tuple cannot be unpacked\nE. ValueError, because x is changed\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. x = 9.0 only changes the variable x. The tuple is untouched, so titik[0] is still 3.0. (Writing titik[0] = 9.0 instead would raise TypeError: 'tuple' object does not support item assignment.)\n\n\n\nQuestion 5. What is the output of this program?\nnums = [1, 2, 3]\nnums.append(4)\nnums.insert(0, 0)\nnums.pop()\nprint(nums)\n\nA. [0, 1, 2, 3, 4]\nB. [1, 2, 3]\nC. [0, 1, 2, 3]\nD. [1, 2, 3, 4]\nE. [4, 1, 2, 3]\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. After append(4) the list is [1, 2, 3, 4]; insert(0, 0) gives [0, 1, 2, 3, 4]; pop() removes the last item (4).\n\n\n\nQuestion 6. What happens when this code runs?\ndata = [5, 10, 15, 20, 25, 30]\nprint(data[2:10])\nprint(data[6])\n\nA. It prints [15, 20, 25, 30], then raises IndexError\nB. It raises IndexError on the first print\nC. It prints [15, 20, 25, 30] and None\nD. It prints [15, 20, 25, 30] and 30\nE. It prints [] and then raises IndexError\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nA. A slice that goes beyond the end just returns the existing elements. A single index 6 does not exist (valid: 0 to 5), so IndexError: list index out of range is raised.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xi.html#summary",
+    "href": "xi.html#summary",
+    "title": "5  XI. List, Tuple, Dictionary",
+    "section": "5.9 Summary",
+    "text": "5.9 Summary\n\n\n\nItem\nList\nTuple\nDictionary\n\n\n\n\nSyntax\n[1, 2, 3]\n(1, 2, 3)\n{\"a\": 1}\n\n\nMutable\nyes\nno\nyes\n\n\nAccess\nx[0], x[-1]\nx[0], x[-1]\nx[\"key\"]\n\n\nSlicing\nyes\nyes\nno\n\n\n\n\nSlice: data[start:stop:step], the stop index is excluded. data[1:4] is index 1, 2, 3.\nOmitted parts: data[:3] first three, data[3:] from index 3, data[::2] every second, data[::-1] reversed.\nSingle index out of range raises IndexError; a slice never raises.\nList methods: append(v) at the end, insert(i, v) at position, extend(list) add many, remove(v) first match, pop() / pop(i) remove and return.\nTuple: unpacking x, y, z = t needs the right number of variables (ValueError otherwise); t[0] = v raises TypeError; one element needs a comma (1,).\nDictionary: d[k] = v updates or adds, d[k] = d[k] + 50 uses the old value, d.get(k) returns None if missing, d[k] raises KeyError.\nkeys(), values(), items() return all keys, values, or pairs.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>XI. List, Tuple, Dictionary</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html",
+    "href": "xii.html",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "",
+    "text": "6.1 Learning objectives\nAfter studying this chapter you should be able to:",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#learning-objectives",
+    "href": "xii.html#learning-objectives",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "",
+    "text": "choose between while (unknown number of repetitions) and for (walk through a sequence or range)\ntrace a while loop by hand with a trace table, writing the variable values after every iteration\nuse accumulators in a for loop: a counter, a running sum, and a maximum\nuse range(start, stop, step) correctly, knowing that stop is excluded\navoid classic loop bugs: infinite loops and off-by-one errors",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#while",
+    "href": "xii.html#while",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.2 1. While",
+    "text": "6.2 1. While\nWHILE is used when the number of iterations is not known in advance (or for counter/sentinel loops).\nFormat:\nwhile condition:\n    # as long as the condition is True, execute these lines\n    statements\nCondition checking usually involves COMPARISON OPERATORS. That is why, in a flowchart, the condition check is drawn as a DECISION (diamond) symbol.\nA while loop needs three things: a variable that starts with a value, a condition that uses it, and a statement inside the loop that changes it.\ncount = 1\nwhile count &lt;= 3:\n    print(\"Round\", count)\n    count = count + 1\nprint(\"Done, count is now\", count)\nOutput:\nRound 1\nRound 2\nRound 3\nDone, count is now 4\nWHILE can be combined with BREAK, CONTINUE, or ELSE:\n\nbreak: leave the loop immediately\ncontinue: skip the rest of the current iteration and go back to the condition check\nelse: runs once when the condition becomes False (it is skipped if the loop ended by break)\n\nn = 0\nwhile n &lt; 10:\n    n = n + 1\n    if n == 3:\n        continue  # skip printing 3\n    if n == 6:\n        break     # stop the loop at 6\n    print(n)\nelse:\n    print(\"finished without break\")  # not printed here, because of break\nOutput:\n1\n2\n4\n5\nThe else line is not printed because the loop ended with break. Without a break, the else part runs once at the end:\nn = 0\nwhile n &lt; 3:\n    n = n + 1\nelse:\n    print(\"finished without break\")\nOutput:\nfinished without break\n\n6.2.1 Determining when the loop stops\nCounter controlled: this loop structure uses counter variables. It is called a definite loop because the number of loops is known before the loop starts executing.\nSentinel controlled: the loop will be executed as long as no specific value (sentinel) is entered. It is called an indefinite loop because the number of loops is unknown before the loop starts executing.\n# sentinel-controlled: stop when the user types \"stop\"\ntotal = 0\nword = input(\"Enter a number (or 'stop'): \")\nwhile word != \"stop\":\n    total = total + float(word)\n    word = input(\"Enter a number (or 'stop'): \")\nprint(f\"Total: {total}\")\n\n\n6.2.2 Tracing a while loop by hand\nExam questions often ask “What is the output of the program?” for a while loop. Do not guess: build a TRACE TABLE. Make one column for every variable and one for every condition, and add one row per iteration. The habit to learn is: write the variable values after every iteration.\nn = 1\ntotal = 0\nwhile n &lt;= 5:\n    if n % 2 == 0:\n        total += n\n    n += 1\nprint(total)\nTrace table (the starting values are n = 1, total = 0):\n\n\n\nIteration\nn\ncondition n &lt;= 5\nn % 2 == 0\ntotal\nn after\n\n\n\n\n1\n1\nTrue\nFalse\n0\n2\n\n\n2\n2\nTrue\nTrue\n2\n3\n\n\n3\n3\nTrue\nFalse\n2\n4\n\n\n4\n4\nTrue\nTrue\n6\n5\n\n\n5\n5\nTrue\nFalse\n6\n6\n\n\ncheck\n6\nFalse\nnot evaluated\n6\nloop stops\n\n\n\nWhen n becomes 6, the condition n &lt;= 5 is False, so the loop body is not executed again and the program continues with print(total).\nOutput:\n6\nSteps to trace any loop:\n\nWrite down the starting values of all variables.\nCheck the condition. If it is False, stop; if it is True, run the body.\nRun the body line by line and update the table.\nWrite the new values of all variables, then go back to step 2.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#for",
+    "href": "xii.html#for",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.3 2. For",
+    "text": "6.3 2. For\nThe loop structure using FOR in Python is more commonly used for “iterations” on list, dictionary, tuple, set or string data structures. Although it can still be used for counter-controlled loops problem.\nFormat:\nfor item in iterable:\n    # execute these lines once for each item in the iterable\n    statements\n\niterable: list, tuple, dictionary, set, string, or range()\niterating a dictionary gives its keys; use .items() to get key/value pairs\n\ngrades = {\"Ani\": 80, \"Budi\": 90}\nfor name in grades:                 # keys only\n    print(name)\nfor name, grade in grades.items():  # key and value\n    print(name, grade)\nOutput:\nAni\nBudi\nAni 80\nBudi 90\n\n6.3.1 range(start, stop, step)\nDEFINITE LOOP USING FOR CAN BE DONE BY UTILIZING THE RANGE ( ) FUNCTION\n\nstart (optional): start number, def: 0\nstop: stop number (but not included)\nstep (optional): increase or decrease number, def: 1\none-argument form: range(5) gives 0, 1, 2, 3, 4\nnegative step counts down: range(10, 0, -2) gives 10, 8, 6, 4, 2\n\nfor i in range(5):\n    print(i, end=\" \")      # 0 1 2 3 4\nprint()\nfor i in range(10, 0, -2):\n    print(i, end=\" \")      # 10 8 6 4 2\nprint()\nfor i in range(1, 5):\n    print(i, end=\" \")      # 1 2 3 4 (5 is NOT included)\nprint()\nOutput:\n0 1 2 3 4 \n10 8 6 4 2 \n1 2 3 4 \n\n\n6.3.2 Accumulators: counting, sum, and maximum\nAn accumulator is a variable that is created before the loop and updated inside the loop. Three patterns appear again and again.\nCounting: counter = 0 before the loop, counter += 1 each time the condition matches. Example: count the zeros in [15, 0, 8, 0, 3, 0, 12].\nnumbers = [15, 0, 8, 0, 3, 0, 12]\nzeros = 0\nfor x in numbers:\n    if x == 0:\n        zeros += 1\nprint(zeros)\nOutput:\n3\nTrace it the same way as a while loop: x takes the values 15, 0, 8, 0, 3, 0, 12 and zeros becomes 0, 1, 1, 2, 2, 3, 3 after each item.\nSum and maximum: start the sum at 0, and start the maximum with the first item of the list (not with 0, which would fail for negative numbers).\nnumbers = [15, 0, 8, 0, 3, 0, 12]\ntotal = 0\nfor x in numbers:\n    total += x\nprint(\"sum:\", total)\nbiggest = numbers[0]\nfor x in numbers:\n    if x &gt; biggest:\n        biggest = x\nprint(\"max:\", biggest)\nprint(\"average:\", total / len(numbers))\nOutput:\nsum: 38\nmax: 15\naverage: 5.428571428571429",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#common-pitfalls",
+    "href": "xii.html#common-pitfalls",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.4 Common pitfalls",
+    "text": "6.4 Common pitfalls\n\n\n\n\n\n\nWarning\n\n\n\nForgetting to update the loop variable (infinite loop). If nothing inside a while body changes the variable used in the condition, the condition never becomes False and the program never ends. Always ask: “which line makes the condition False eventually?” In the example below, n += 1 is missing, so it would print 1 forever (stop it with Ctrl+C). The correct version is:\nn = 1\nwhile n &lt;= 3:\n    print(n)\n    n += 1\nOutput:\n1\n2\n3\n\n\n\n\n\n\n\n\nWarning\n\n\n\nOff-by-one with &lt; vs &lt;=. n &lt; 5 stops before 5, while n &lt;= 5 includes 5. Test the boundary value by hand before trusting the condition.\nn = 1\nwhile n &lt; 5:\n    print(n, end=\" \")\n    n += 1\nprint()\nn = 1\nwhile n &lt;= 5:\n    print(n, end=\" \")\n    n += 1\nprint()\nOutput:\n1 2 3 4 \n1 2 3 4 5 \n\n\n\n\n\n\n\n\nWarning\n\n\n\nrange stop is excluded. range(1, 5) gives 1, 2, 3, 4, so to include 5 you must write range(1, 6). The number of values is stop - start (for step 1).\nfor i in range(1, 5):\n    print(i, end=\" \")\nprint()\nfor i in range(1, 6):\n    print(i, end=\" \")\nprint()\nOutput:\n1 2 3 4 \n1 2 3 4 5 \n\n\n\n\n\n\n\n\nWarning\n\n\n\nResetting the accumulator inside the loop. The line total = 0 must be placed before the loop. If it is inside the loop, the total starts again in every iteration.\ntotal = 0\nfor i in range(3):\n    total = 0      # wrong place: erases the previous result\n    total += i\nprint(total)\ntotal = 0          # correct place: before the loop\nfor i in range(3):\n    total += i\nprint(total)\nOutput:\n2\n3\n\n\n\n\n\n\n\n\nWarning\n\n\n\nSkipping the trace. Guessing the output of a loop is the most common cause of lost marks. Always write the values of all variables after every iteration, and do not forget the last check where the condition becomes False.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#exercise-1",
+    "href": "xii.html#exercise-1",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.5 3. Exercise 1",
+    "text": "6.5 3. Exercise 1\nA student dreams to travel abroad and decides to save money from\nhis guitar teaching class. Initially, he has Rp1,000,000 in his bank\naccount. The bank gives an interest of 0.05% per month based on\nthe current balance of his account. His target is to reach\nRp20,000,000. Write a Python program to calculate how many\nmonths it will take for the student to reach his target savings. The\ninput of the program is how much the student will save per month\nand add to his account. The program should also display the savings\nbalance at the end of each month to help the student monitor his\nprogress.\nAssumption: the monthly saving is deposited first, then interest applies to the balance after the deposit (same formula as chapter XIII).\nbalance = 1000000\ninterest = 0.0005\ntarget = 20000000\nmonths = 0\n\nsaving_per_month = float(input(\"How much would you save per month? \"))\n\n# guard: a saving &lt;= 0 would make the loop run forever\nwhile saving_per_month &lt;= 0:\n    print(\"Saving per month must be greater than 0.\")\n    saving_per_month = float(input(\"How much would you save per month? \"))\n\nwhile balance &lt; target:\n    balance = (balance + saving_per_month) * (1 + interest)\n    months = months + 1\n    print(f\"Month {months} balance: {balance:,.2f}\")\n\nprint(f\"You've collected {balance:,.2f} in just {months} months!\")",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#exercise-2",
+    "href": "xii.html#exercise-2",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.6 4. Exercise 2",
+    "text": "6.6 4. Exercise 2\nYou are a teacher who wants to create a program to help track\nstudent grades. The program should first ask how many students’\ngrades to input, then for each student, ask for their name and grades\nfor three components: the mid-term test, the final exam, and the\nassignment. Store each student’s name and grades in a list, then\ncalculate the average of the three grades for each student. Display a\nsummary table with the student’s name, grades, and average, and\nfinally, calculate and display the overall class average by averaging\nall students’ averages.\nUse FOR and any data structure that you think suitable for this task.\nstudents_count = int(input(\"How many students would you like to input? \"))\n\n# guard: at least 1 student is needed (also avoids division by zero later)\nwhile students_count &lt;= 0:\n    print(\"Number of students must be greater than 0.\")\n    students_count = int(input(\"How many students would you like to input? \"))\n\nstudents_name = []\nstudents_midterm_grade = []\nstudents_final_grade = []\nstudents_assignment_grade = []\nstudents_average = []\n\n# Input data using a FOR loop\nfor count in range(students_count):\n    print(f\"\\n--- Student {count + 1} ---\")\n    name = input(f\"Student {count + 1} Name: \")\n    midterm = float(input(\"Midterm Grade: \"))\n    final = float(input(\"Final Grade: \"))\n    assignment = float(input(\"Assignment Grade: \"))\n\n    # Calculate individual student average\n    avg = (midterm + final + assignment) / 3\n\n    # Store data into the lists using .append()\n    students_name.append(name)\n    students_midterm_grade.append(midterm)\n    students_final_grade.append(final)\n    students_assignment_grade.append(assignment)\n    students_average.append(avg)\n\n# Display summary table using a FOR loop\nprint(\"\\n--- Summary Table ---\")\nprint(f\"{'Name':&lt;15} {'Midterm':&gt;10} {'Final':&gt;10} {'Assignment':&gt;12} {'Average':&gt;10}\")\n\nfor i in range(students_count):\n    print(f\"{students_name[i]:&lt;15} {students_midterm_grade[i]:&gt;10.2f} {students_final_grade[i]:&gt;10.2f} {students_assignment_grade[i]:&gt;12.2f} {students_average[i]:&gt;10.2f}\")\n\n# Calculate overall class average by averaging all students' averages\ntotal_averages = 0\nfor student_avg in students_average:\n    total_averages += student_avg\n\noverall_class_average = total_averages / students_count\nprint(f\"\\nOverall Class Average: {overall_class_average:.2f}\")",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#self-check",
+    "href": "xii.html#self-check",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.7 Self-check",
+    "text": "6.7 Self-check\n\n\n\n\n\n\nNote\n\n\n\nFor each question, build a trace table or write the values on paper before choosing an answer.\n\n\nQuestion 1. What is the output of the program?\nx = 10\nsteps = 0\nwhile x &gt; 0:\n    x -= 3\n    steps += 1\nprint(x, steps)\nA. 1 3\nB. -2 4\nC. 0 4\nD. -2 3\nE. 1 4\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. Trace: x = 10 (steps 0) -&gt; 7 (1) -&gt; 4 (2) -&gt; 1 (3) -&gt; -2 (4). With x = 1 the condition x &gt; 0 is still True, so one more iteration runs, giving x = -2 and steps = 4. Then -2 &gt; 0 is False and the loop stops.\n\n\n\nQuestion 2. What is the output of the program?\ndata = [4, 0, 7, 0, 0, 2]\ncount = 0\nfor d in data:\n    if d == 0:\n        count += 1\nprint(count)\nA. 0\nB. 2\nC. 3\nD. 4\nE. 6\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. count increases only when d == 0: after items 4, 0, 7, 0, 0, 2 it is 0, 1, 1, 2, 3, 3. The program prints 3.\n\n\n\nQuestion 3. What is the output of the program?\nfor i in range(2, 9, 3):\n    print(i, end=\" \")\nA. 2 5\nB. 2 5 8\nC. 2 5 8 11\nD. 3 6 9\nE. 2 3 4 5 6 7 8\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. The values start at 2 and grow by 3: 2, 5, 8. The next value 11 is not below the stop value 9, and a value equal to the stop would also be excluded.\n\n\n\nQuestion 4. What is the output of the program?\nn = 0\ntotal = 0\nwhile n &lt; 4:\n    n += 1\n    if n == 2:\n        continue\n    total += n\nprint(total)\nA. 6\nB. 7\nC. 8\nD. 9\nE. 10\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. n is incremented before the if. For n = 1, 2, 3, 4 the total becomes 1, 1 (the continue skips the addition when n is 2), 4, 8. So the output is 8, which is 10 minus the skipped 2.\n\n\n\nQuestion 5. What is the output of the program?\nnums = [3, 9, 2, 9, 5]\nbest = nums[0]\nfor v in nums:\n    if v &gt; best:\n        best = v\nprint(best)\nA. 3\nB. 5\nC. 9\nD. 18\nE. 2\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. best starts at 3, becomes 9 at the second item, and stays 9 because the second 9 is not greater than 9. The program prints 9.\n\n\n\nQuestion 6. What is the output of the program?\nn = 1\ntotal = 0\nwhile n &lt;= 5:\n    if n % 2 == 0:\n        total += n\n    n += 1\nprint(total)\nA. 4\nB. 6\nC. 9\nD. 15\nE. 20\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. Only the even values 2 and 4 are added: total goes 0, 2, 2, 6, 6. See the trace table in section 1.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xii.html#summary",
+    "href": "xii.html#summary",
+    "title": "6  XII. Looping/Iteration – Perulangan",
+    "section": "6.8 Summary",
+    "text": "6.8 Summary\n\n\n\n\n\n\n\nTopic\nCheat sheet\n\n\n\n\nwhile\nwhile condition: repeats while the condition is True; unknown number of repetitions\n\n\nfor\nfor item in iterable: once per item (list, string, dict keys, range)\n\n\nrange\nrange(stop), range(start, stop), range(start, stop, step); stop is excluded; default start 0, step 1\n\n\nCounting\ncount = 0 before the loop, count += 1 when the condition matches\n\n\nSum\ntotal = 0 before the loop, total += x inside\n\n\nMaximum\nbest = items[0], then if x &gt; best: best = x\n\n\nbreak\nleave the loop immediately\n\n\ncontinue\nskip to the next iteration (a while goes back to the condition check)\n\n\nelse on a loop\nruns when the loop finishes normally, not after break\n\n\nDictionary\nfor k in d gives keys; for k, v in d.items() gives pairs\n\n\nTracing\nmake a trace table; write all variable values after every iteration; include the final False check\n\n\nAvoid\nno update of the loop variable (infinite loop), &lt; vs &lt;=, accumulator reset inside the loop",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>XII. Looping/Iteration – Perulangan</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html",
+    "href": "xiii.html",
+    "title": "7  XIII. Functions",
+    "section": "",
+    "text": "7.1 Learning objectives\nFunctions are used to:",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#learning-objectives",
+    "href": "xiii.html#learning-objectives",
+    "title": "7  XIII. Functions",
+    "section": "",
+    "text": "Define a function with def, call it, and pass arguments to its parameters (including default values).\nExplain local versus global variables and what return does, including the None result of a function without return.\nUse round() and understand why a rounded float still prints as 90.0; apply the early-return guard pattern.\nWrite a lambda correctly and use it with map(), sorted(), and list(...).\nRecognise common function errors (NameError, TypeError, SyntaxError, RecursionError) from their messages.\n\n\n\nDivide a large program into small parts\nSolve these parts one by one\nHide how each part is solved from the other parts, or even from the caller",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#define",
+    "href": "xiii.html#define",
+    "title": "7  XIII. Functions",
+    "section": "7.2 1. Define",
+    "text": "7.2 1. Define\n\nIn Python, a function is defined using the keyword def, followed by the name of the function, followed by ( ) which can be filled with parameters, and ends with a colon :\nA function must be defined before the line that executes the call. The def can come after another function that calls it, as long as it runs before that call is executed.\n\ndef greet(name):\n    print(f\"Hello, {name}!\")",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#calling-a-function",
+    "href": "xiii.html#calling-a-function",
+    "title": "7  XIII. Functions",
+    "section": "7.3 2. Calling a function",
+    "text": "7.3 2. Calling a function\nWrite the name of the function followed by ( ), with the necessary arguments (if any).\ngreet(\"Budi\")   # Hello, Budi!\nOutput:\nHello, Budi!",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#function-parameter",
+    "href": "xiii.html#function-parameter",
+    "title": "7  XIII. Functions",
+    "section": "7.4 3. Function parameter",
+    "text": "7.4 3. Function parameter\nA function can accept values from the caller, written inside ( ). If there is more than one, separate them with commas.\n\nParameter: the name in the def line. Argument: the value given in the call.\nA parameter can have a default value, which is used when the caller gives no argument.\n\ndef greet(name, greeting=\"Hello\"):   # name, greeting = parameters\n    print(f\"{greeting}, {name}!\")\n\n\ngreet(\"Budi\")                # Hello, Budi!   (default greeting)\ngreet(\"Budi\", \"Good morning\")  # arguments: \"Budi\", \"Good morning\"\nOutput:\nHello, Budi!\nGood morning, Budi!\nArguments can also be passed by keyword, so the order no longer matters:\ngreet(greeting=\"Hi\", name=\"Ani\")\nOutput:\nHi, Ani!\nVariables created inside a function are local and only exist while the function runs. Variables defined outside are global and can be read inside functions.\nrate = 0.05          # global\n\n\ndef interest(balance):\n    result = balance * rate   # result is local\n    return result\nA local variable cannot be used outside its function:\ndef f():\n    x = 5\n    return x\n\n\nprint(f())\nprint(x)\nOutput:\n5\nTraceback (most recent call last):\n  File \"demo.py\", line 7, in &lt;module&gt;\n    print(x)\nNameError: name 'x' is not defined\nAssigning to a name inside a function creates a new local variable; the global one is not changed:\nrate = 1\n\n\ndef h():\n    rate = 2   # a new local variable\n\n\nh()\nprint(rate)\nOutput:\n1",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#return",
+    "href": "xiii.html#return",
+    "title": "7  XIII. Functions",
+    "section": "7.5 4. Return",
+    "text": "7.5 4. Return\nThe return statement terminates the execution of the function and returns a value to the caller. Program control is transferred back to the caller. A function without return gives None. Several values can be returned at once; they arrive as a tuple.\ndef min_max(numbers):\n    return min(numbers), max(numbers)\n\n\nlow, high = min_max([3, 1, 4])\nprint(low, high)   # 1 4\nOutput:\n1 4\nWithout unpacking, the result is a single tuple:\nresult = min_max([3, 1, 4])\nprint(result)\nprint(type(result))\nOutput:\n(1, 4)\n&lt;class 'tuple'&gt;\n\n7.5.1 A function without return gives None\nIf no return is executed, the function gives None. This is a classic bug: the value was computed but never returned.\ndef double(x):\n    result = x * 2      # computed, but never returned\n\n\nprint(double(4))\nprint(double(4) + 1)\nOutput:\nNone\nTraceback (most recent call last):\n  File \"demo.py\", line 6, in &lt;module&gt;\n    print(double(4) + 1)\n          ~~~~~~~~~~~^~~\nTypeError: unsupported operand type(s) for +: 'NoneType' and 'int'\nAny line after an executed return never runs:\ndef f(x):\n    return x * 2\n    print(\"never printed\")\n\n\nprint(f(3))\nOutput:\n6\n\n\n7.5.2 round() and printing floats\nround(number, digits) rounds to the given number of decimals. The result of / is always a float, and round(x, 1) is still a float. So 90.0 stays 90.0 when printed, it does not become 90.\ndef percent(score, total):\n    return round(score / total * 100, 1)\n\n\np = percent(450, 500)\nprint(p)\nprint(type(p))\nprint(f\"Score: {p}%\")\nprint(f\"Score: {p:.0f}%\")        # format spec: 0 decimals\nprint(f\"Score: {int(p)}%\")       # convert to int\nprint(round(450 / 500 * 100))    # round() without digits gives an int\nOutput:\n90.0\n&lt;class 'float'&gt;\nScore: 90.0%\nScore: 90%\nScore: 90%\n90\nround() uses banker’s rounding (half to even) and binary floats are inexact, so some results can look surprising:\nprint(round(2.5), round(3.5))\nprint(round(2.675, 2))\nOutput:\n2 4\n2.67\n\n\n7.5.3 Early-return guard pattern\nCheck the “bad” input first and return immediately. The rest of the function then only handles the normal case.\ndef average(total, daya_input):\n    if daya_input == 0:      # guard: avoid division by zero\n        return 0\n    return total / daya_input\n\n\nprint(average(100, 4))\nprint(average(100, 0))\nOutput:\n25.0\n0\nWithout the guard, average(100, 0) would stop the program:\ndef bad(total, n):\n    return total / n\n\n\nprint(bad(100, 0))\nOutput:\nTraceback (most recent call last):\n  File \"demo.py\", line 5, in &lt;module&gt;\n    print(bad(100, 0))\n          ~~~^^^^^^^^\n  File \"demo.py\", line 2, in bad\n    return total / n\n           ~~~~~~^~~\nZeroDivisionError: division by zero",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#recursive-function",
+    "href": "xiii.html#recursive-function",
+    "title": "7  XIII. Functions",
+    "section": "7.6 5. Recursive function",
+    "text": "7.6 5. Recursive function\nA function that calls itself. It needs a base case to stop the recursion.\ndef factorial(n):\n    if n &lt;= 1:                 # base case\n        return 1\n    return n * factorial(n - 1)\n\n\nprint(factorial(5))   # 120\nOutput:\n120\nWithout a base case the function calls itself until Python stops it with RecursionError:\ndef broken(n):\n    return n * broken(n - 1)\n\n\ntry:\n    broken(3)\nexcept RecursionError as e:\n    print(type(e).__name__)\nOutput:\nRecursionError",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#lambda-function",
+    "href": "xiii.html#lambda-function",
+    "title": "7  XIII. Functions",
+    "section": "7.7 6. Lambda function",
+    "text": "7.7 6. Lambda function\n\nA lambda function is an anonymous function that can be defined in a single line.\nUseful for creating simple functions that do not need to be defined separately.\nUse lambda functions if we need very simple functions that are only used once.\nThe lambda function makes the code more concise and easy to read.\n\nsquare = lambda x: x ** 2\nprint(square(4))   # 16\n\nstudents = [(\"Ani\", 80), (\"Budi\", 75), (\"Cici\", 90)]\nprint(sorted(students, key=lambda s: s[1]))   # sorted by grade\nOutput:\n16\n[('Budi', 75), ('Ani', 80), ('Cici', 90)]\n\n7.7.1 Lambda needs a parameter\nThe syntax is lambda parameters: expression. The parameter names go between lambda and the colon, with no parentheses and no function name.\nohm_ke_kohm = lambda r: r / 1000     # one parameter: r\nprint(ohm_ke_kohm(4700))\nprint((lambda r: r / 1000)(2200))    # called directly, without a name\nOutput:\n4.7\n2.2\nlambda: r / 1000 has no parameters, so it takes no arguments. Passing one raises TypeError:\nf = lambda: r / 1000\nprint(f(4700))\nOutput:\nTraceback (most recent call last):\n  File \"demo.py\", line 2, in &lt;module&gt;\n    print(f(4700))\n          ~^^^^^^\nTypeError: &lt;lambda&gt;() takes 0 positional arguments but 1 was given\nA lambda is an expression: it must be assigned to a name or passed directly to another function. It cannot be given a name in the lambda line, and name(r) = ... is not a valid assignment either. Both are a SyntaxError:\nlambda ohm_ke_kohm(r): r / 1000\nOutput:\n  File \"demo.py\", line 1\n    lambda ohm_ke_kohm(r): r / 1000\n                      ^\nSyntaxError: invalid syntax\nohm_ke_kohm(r) = r / 1000\nOutput:\n  File \"demo.py\", line 1\n    ohm_ke_kohm(r) = r / 1000\n    ^^^^^^^^^^^^^^\nSyntaxError: cannot assign to function call here. Maybe you meant '==' instead of '='?\n\n\n7.7.2 map() with lambda\nmap(function, iterable) applies the function to every item. It returns a map object, not a list. Printing it shows only the object, so wrap it in list(...).\nresistors = [4700, 10000, 2200, 33000]   # ohm\n\nm = map(lambda r: r / 1000, resistors)\nprint(m)                                 # a map object, not the values\nprint(list(m))\nprint(list(map(lambda r: r / 1000, [4700, 10000, 2200, 33000])))\nOutput (the memory address differs on every run):\n&lt;map object at 0x000001BAB757FBC0&gt;\n[4.7, 10.0, 2.2, 33.0]\n[4.7, 10.0, 2.2, 33.0]\nNote that 10000 / 1000 is 10.0, a float, because / always gives a float. A lambda without a parameter fails inside map too:\nprint(list(map(lambda: 1, [1, 2])))\nOutput:\nTraceback (most recent call last):\n  File \"demo.py\", line 1, in &lt;module&gt;\n    print(list(map(lambda: 1, [1, 2])))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: &lt;lambda&gt;() takes 0 positional arguments but 1 was given",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#common-pitfalls",
+    "href": "xiii.html#common-pitfalls",
+    "title": "7  XIII. Functions",
+    "section": "7.8 Common pitfalls",
+    "text": "7.8 Common pitfalls\n\n\n\n\n\n\nWarning\n\n\n\nForgetting return. A function that only computes a value, without return, gives None. print(double(4)) prints None, and double(4) + 1 raises TypeError.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nExpecting 90 from round(x, 1). round(450 / 500 * 100, 1) is the float 90.0, so an f-string prints 90.0. Use {p:.0f}, int(p), or round(p) if an integer look is needed.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nlambda without a parameter. lambda: r / 1000 takes no arguments, so f(4700) or map(f, xs) raises TypeError. Write lambda r: r / 1000.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nNaming a lambda in its own line. lambda ohm_ke_kohm(r): ... and ohm_ke_kohm(r) = r / 1000 are both SyntaxError. Write ohm_ke_kohm = lambda r: r / 1000, or pass the lambda directly.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nPrinting a map object. print(map(...)) shows &lt;map object at 0x...&gt;. Wrap it: list(map(...)).\n\n\n\n\n\n\n\n\nWarning\n\n\n\nUsing a local variable outside its function. x created inside f() does not exist outside it (NameError). Return the value instead.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nNo base case in a recursive function. The function never stops and Python raises RecursionError.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#exercise-1",
+    "href": "xiii.html#exercise-1",
+    "title": "7  XIII. Functions",
+    "section": "7.9 7. Exercise 1",
+    "text": "7.9 7. Exercise 1\nA student dreams to travel abroad and decides to save money from his guitar teaching class. Initially, he has Rp1,000,000 in his bank account. The bank gives an interest of 0.05% per month based on the current balance of his account. His target is to reach Rp20,000,000. Write a Python function to calculate how many months it will take for the student to reach their target savings. The input of the program is how much the student will save per month and add to his account. The input dialog is in the main program, before calling the calculation function. The output of the program is the number of months needed to reach the goal.\nNote: each month the savings are deposited first, then the interest is applied to the new balance (same as chapter XII). The input is re-asked until it is positive, otherwise the loop would never end.\ndef calculate_months(monthly_savings, balance=1000000, target=20000000,\n                     interest_rate=0.0005):   # 0.05% per month\n    months = 0\n\n    while balance &lt; target:\n        months += 1\n        balance = (balance + monthly_savings) * (1 + interest_rate)\n\n    return months\n\n\n# Main program\nmonthly_savings = float(input(\"Enter the amount saved per month (Rp): \"))\nwhile monthly_savings &lt;= 0:\n    print(\"The amount must be greater than 0.\")\n    monthly_savings = float(input(\"Enter the amount saved per month (Rp): \"))\n\nmonths_needed = calculate_months(monthly_savings)\nprint(f\"It will take {months_needed} months to reach the target of Rp20,000,000.\")",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#exercise-2",
+    "href": "xiii.html#exercise-2",
+    "title": "7  XIII. Functions",
+    "section": "7.10 8. Exercise 2",
+    "text": "7.10 8. Exercise 2\nYou are a teacher who wants to create a program to help track student grades. The program should first ask how many students’ grades to input, then for each student, ask for their name and grades for three components: the mid-term test, the final exam, and the assignment. Store each student’s name and grades in a list, then calculate the average of the three grades for each student. Display a summary table with the student’s name, grades, and average, and finally, calculate and display the overall class average by averaging all students’ averages.\nImplement functions (can be more than 1 function) to accomplish this task.\ndef input_students(num_students):\n    students = []\n    for i in range(num_students):\n        print(f\"\\n--- Student {i + 1} ---\")\n        name = input(\"Enter student name: \")\n        midterm = float(input(\"Enter mid-term test grade: \"))\n        final_exam = float(input(\"Enter final exam grade: \"))\n        assignment = float(input(\"Enter assignment grade: \"))\n\n        # Store name and three grades in a list\n        students.append([name, midterm, final_exam, assignment])\n    return students\n\n\ndef calculate_student_average(midterm, final_exam, assignment):\n    return (midterm + final_exam + assignment) / 3\n\n\ndef calculate_class_average(averages):\n    if len(averages) == 0:\n        return 0\n    return sum(averages) / len(averages)\n\n\ndef display_summary(students):\n    print(\"\\n\" + \"=\" * 62)\n    print(f\"{'Name':&lt;18} {'Mid-Term':&gt;10} {'Final':&gt;10} {'Assignment':&gt;12} {'Average':&gt;8}\")\n    print(\"=\" * 62)\n\n    all_averages = []\n\n    for student in students:\n        name = student[0]\n        midterm = student[1]\n        final_exam = student[2]\n        assignment = student[3]\n\n        avg = calculate_student_average(midterm, final_exam, assignment)\n        all_averages.append(avg)\n\n        print(f\"{name:&lt;18} {midterm:&gt;10.2f} {final_exam:&gt;10.2f} {assignment:&gt;12.2f} {avg:&gt;8.2f}\")\n\n    print(\"=\" * 62)\n    class_avg = calculate_class_average(all_averages)\n    print(f\"Overall Class Average: {class_avg:.2f}\")\n\n\n# Main program\nnum_students = int(input(\"How many students' grades do you want to input? \"))\nstudent_list = input_students(num_students)\ndisplay_summary(student_list)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#self-check",
+    "href": "xiii.html#self-check",
+    "title": "7  XIII. Functions",
+    "section": "7.11 Self-check",
+    "text": "7.11 Self-check\nQuestion 1. What is the output of the program?\ndef pct(score, total):\n    return round(score / total * 100, 1)\n\n\nprint(f\"Result: {pct(450, 500)}%\")\n\nA. Result: 90%\nB. Result: 90.0%\nC. Result: 90.00%\nD. Result: 0.9%\nE. None\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. 450 / 500 * 100 is a float, and round(..., 1) keeps it a float, so the f-string prints 90.0. Verified output: Result: 90.0%.\n\n\n\nQuestion 2. The list data = [4700, 10000, 2200, 33000] is in ohm. Which code correctly prints [4.7, 10.0, 2.2, 33.0]?\n\nA. print(map(lambda r: r / 1000, data))\nB. print(list(map(lambda: r / 1000, data)))\nC. print(list(map(lambda r: r / 1000, data)))\nD. print(list(map(lambda ohm_ke_kohm(r): r / 1000, data)))\nE. print(list(map(lambda r: r / 1000), data))\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. A prints &lt;map object at 0x...&gt;. B raises TypeError (the lambda takes 0 arguments). D is a SyntaxError. E raises TypeError: map() must have at least two arguments. because the closing parenthesis is misplaced.\n\n\n\nQuestion 3. What is the output of the program?\ndef double(x):\n    result = x * 2\n\n\nprint(double(4))\n\nA. 8\nB. 4\nC. result\nD. None\nE. An error occurs\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nD. There is no return, so the function gives None. Verified output: None.\n\n\n\nQuestion 4. What is the output of the program?\ndef greet(name, greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\n\nprint(greet(\"Ani\", \"Hi\"))\nprint(greet(\"Budi\"))\n\nA. Hi, Ani! then Hello, Budi!\nB. Ani, Hi! then Budi, Hello!\nC. Hello, Ani! then Hello, Budi!\nD. Hi, Ani! then an error\nE. None twice\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nA. The second argument replaces the default; with one argument the default \"Hello\" is used.\n\n\n\nQuestion 5. What is the output of the program?\nx = 10\n\n\ndef f():\n    x = 5\n    return x * 2\n\n\nprint(f(), x)\n\nA. 10 5\nB. 10 10\nC. 50 10\nD. 5 5\nE. NameError\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. x = 5 inside f creates a local variable, so f() returns 10 and the global x stays 10. Verified output: 10 10.\n\n\n\nQuestion 6. What is the output of the program?\ndef total(n):\n    if n == 0:\n        return 0\n    return n + total(n - 1)\n\n\nprint(total(4))\n\nA. 4\nB. 6\nC. 10\nD. 24\nE. RecursionError\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. 4 + 3 + 2 + 1 + 0 = 10. The n == 0 base case stops the recursion. Verified output: 10.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiii.html#summary",
+    "href": "xiii.html#summary",
+    "title": "7  XIII. Functions",
+    "section": "7.12 Summary",
+    "text": "7.12 Summary\n\n\n\n\n\n\n\nTopic\nCheat sheet\n\n\n\n\nDefine / call\ndef name(params): … then name(args); define before the call runs\n\n\nDefaults\ndef f(a, b=1); keyword call f(b=2, a=0)\n\n\nScope\nLocal variables vanish after the call; assigning inside creates a new local\n\n\nReturn\nreturn ends the function; several values arrive as a tuple; no return gives None\n\n\nround(x, 1)\nStill a float: 90.0 prints as 90.0; use :.0f, int(), or round(x) for 90\n\n\nGuard\nif n == 0: return 0 at the top avoids ZeroDivisionError\n\n\nRecursion\nNeeds a base case, otherwise RecursionError\n\n\nLambda\nlambda r: r / 1000; needs a parameter; assign it or pass it directly\n\n\nLambda errors\nlambda: r + argument gives TypeError; lambda f(r): ... and f(r) = ... give SyntaxError\n\n\nmap\nlist(map(f, xs)); bare map prints &lt;map object at 0x...&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>XIII. Functions</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html",
+    "href": "xiv.html",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "",
+    "text": "8.1 Learning objectives\nA programming paradigm that focuses on using objects and classes to build programs.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#learning-objectives",
+    "href": "xiv.html#learning-objectives",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "",
+    "text": "Explain the difference between procedural programming and OOP, and name the four pillars of OOP.\nDefine a class with __init__, attributes, and methods, and create objects from it.\nDistinguish what a method returns from what it changes on the object (self).\nUse inheritance with super().__init__(...) and method overriding.\nRecognise and fix common errors: AttributeError, forgetting self, forgetting super().__init__(...).",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#procedural-vs-oop",
+    "href": "xiv.html#procedural-vs-oop",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.2 Procedural vs OOP",
+    "text": "8.2 Procedural vs OOP\nProcedural\n\nprocedural uses functions\nthere are variables and functions\nfunctions operate on data\n\nOOP\n\noop uses objects\nan object contains data and code\nobjects operate on their own data and selectively expose it to other objects",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#foundation",
+    "href": "xiv.html#foundation",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.3 Foundation",
+    "text": "8.3 Foundation\n\nclass: blueprint that defines the structure and behavior of the object\nobject: instance of a class with specific attribute values\nattribute: data owned by an object\nmethod: function defined within a class to perform operations on an object\n\nBy analogy:\n\nclass: car\nobject: blue car that can perform default car actions\nattribute: car color, shape, number of wheels\nmethod: drive, stop, turn\n\nMinimal example: one class, one object, one attribute, one method.\nclass Car:\n    def __init__(self, color):\n        self.color = color      # attribute\n\n    def drive(self):            # method\n        return f\"The {self.color} car is driving\"\n\nblue_car = Car(\"blue\")          # object (instance of Car)\nprint(blue_car.color)\nprint(blue_car.drive())\nOutput:\nblue\nThe blue car is driving",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#four-pillars-of-oop",
+    "href": "xiv.html#four-pillars-of-oop",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.4 Four pillars of OOP",
+    "text": "8.4 Four pillars of OOP\n\nEncapsulation: wrapping data and object behavior in a single unit.\nAbstraction: hiding implementation details from users.\nInheritance: creating a new class by inheriting the properties of an existing class.\nPolymorphism: the ability of objects to take on various shapes.\n\nEncapsulation. Data is kept inside the object and changed through methods. Python has no real private attributes; a leading underscore (_balance) is a convention meaning “internal, do not touch from outside”.\nclass Account:\n    def __init__(self, balance):\n        self._balance = balance\n\n    def deposit(self, amount):\n        if amount &gt; 0:\n            self._balance += amount\n\n    def get_balance(self):\n        return self._balance\nUsing it (this continues the class above). The invalid deposit is ignored, and _balance is still reachable from outside, because the underscore is only a convention:\nacc = Account(100)\nacc.deposit(50)\nacc.deposit(-20)       # ignored: amount must be &gt; 0\nprint(acc.get_balance())\nprint(acc._balance)\nOutput:\n150\n150\nAbstraction. The user calls a simple method and does not need to know how it works inside. (For forced abstract methods, see abc.ABC and @abstractmethod.)\nclass CoffeeMachine:\n    def make_coffee(self):  # the only method the user needs\n        self._heat_water()\n        self._brew()\n        print(\"Coffee is ready\")\n\n    def _heat_water(self):\n        pass\n\n    def _brew(self):\n        pass\nUsing it (continues the class above):\nCoffeeMachine().make_coffee()\nOutput:\nCoffee is ready\nPolymorphism. Different classes have the same method name but behave differently. See drive and display_info in Exercise 2, where Vehicle, Car, and Truck respond differently to the same call.\nclass Cat:\n    def speak(self):\n        print(\"Meow\")\n\nclass Dog:\n    def speak(self):\n        print(\"Woof\")\n\nfor animal in (Cat(), Dog()):\n    animal.speak()  # same call, different behavior\nOutput:\nMeow\nWoof",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#creating-a-class",
+    "href": "xiv.html#creating-a-class",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.5 Creating a class",
+    "text": "8.5 Creating a class\nclass Car:\n    pass\nAn empty class already works: calling it creates an object.\nclass Car:\n    pass\n\nc = Car()\nprint(type(c))\nprint(isinstance(c, Car))\nOutput:\n&lt;class '__main__.Car'&gt;\nTrue",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#adding-attributes-and-methods-to-a-class",
+    "href": "xiv.html#adding-attributes-and-methods-to-a-class",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.6 Adding attributes and methods to a class",
+    "text": "8.6 Adding attributes and methods to a class\n\n__init__: a special method called a constructor. Called when a new object is created\nself: a reference to the current object. Used to access class attributes and methods\n\nexample:\nclass Rectangle:\n    def __init__(self, length, width):\n        self.length = length\n        self.width = width\n\n    def area(self):\n        return self.length * self.width\n\n    def perimeter(self):\n        return 2 * (self.length + self.width)\n\nrectangle1 = Rectangle(5, 3)\narea = rectangle1.area()\nperimeter = rectangle1.perimeter()\nprint(f\"Area: {area}, Perimeter: {perimeter}\")\nOutput:\nArea: 15, Perimeter: 16",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#what-a-method-returns-vs-what-it-changes",
+    "href": "xiv.html#what-a-method-returns-vs-what-it-changes",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.7 What a method returns vs what it changes",
+    "text": "8.7 What a method returns vs what it changes\nA method can do two different things, and they are independent:\n\nReturn value: what the call evaluates to (return ...). If there is no return, the call evaluates to None. It only shows up on screen if you print it.\nSide effect: what the method changes on the object (self.attribute = ...). It stays on the object after the call, whether or not you print anything.\n\n\n\n\nMethod does…\nThe call evaluates to\nThe object afterwards\n\n\n\n\nself.x = 1 and no return\nNone\nx is changed\n\n\nreturn 1 and no assignment\n1\nunchanged\n\n\nboth\nthe returned value\nx is changed\n\n\n\nTrace example (an exam-style Konveyor class). jalankan(kecepatan) sets self.berjalan = True and returns a string when kecepatan &lt;= self.kecepatan_max. Otherwise it only returns a message and leaves berjalan as False.\nclass Konveyor:\n    def __init__(self, kecepatan_max):\n        self.kecepatan_max = kecepatan_max\n        self.berjalan = False\n\n    def jalankan(self, kecepatan):\n        if kecepatan &lt;= self.kecepatan_max:\n            self.berjalan = True                       # CHANGES the object\n            return f\"Konveyor berjalan pada {kecepatan} m/s\"   # RETURNS a value\n        return f\"Kecepatan {kecepatan} melebihi batas\"         # returns only; berjalan stays False\nCase 1: within the limit. Two print calls: the first shows the returned string, the second shows the changed attribute.\nk1 = Konveyor(3.0)\nprint(k1.jalankan(2.5))\nprint(k1.berjalan)\nOutput:\nKonveyor berjalan pada 2.5 m/s\nTrue\nCase 2: over the limit. The method still returns a string, but it changes nothing.\nk1 = Konveyor(3.0)\nprint(k1.jalankan(3.5))\nprint(k1.berjalan)\nOutput:\nKecepatan 3.5 melebihi batas\nFalse\nCase 3: order matters. Evaluating k1.berjalan before the call shows the old state.\nk1 = Konveyor(3.0)\nprint(k1.berjalan)         # before the call\nprint(k1.jalankan(2.5))\nprint(k1.berjalan)         # after the call\nOutput:\nFalse\nKonveyor berjalan pada 2.5 m/s\nTrue\nCase 4: the change happens even if you never print the return value.\nk1 = Konveyor(3.0)\nk1.jalankan(2.5)           # return value thrown away\nprint(k1.berjalan)\nOutput:\nTrue\nCase 5: a method with no return evaluates to None.\nclass Lamp:\n    def turn_on(self):\n        self.on = True       # changes the object, returns nothing\n\nlamp = Lamp()\nresult = lamp.turn_on()\nprint(result)\nprint(lamp.on)\nOutput:\nNone\nTrue",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#inheritance",
+    "href": "xiv.html#inheritance",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.8 Inheritance",
+    "text": "8.8 Inheritance\nInheritance allows a child class to inherit the attributes and methods of a parent class. super() returns the parent class, so super().__init__(...) runs the parent’s constructor and the child only adds its own attributes.\nclass Parent:\n    def __init__(self, attribute):\n        self.attribute = attribute\n\nclass Child(Parent):\n    def __init__(self, attribute, additional_attribute):\n        super().__init__(attribute)\n        self.additional_attribute = additional_attribute\nUsing it (continues the classes above):\nc = Child(\"from parent\", \"own\")\nprint(c.attribute)\nprint(c.additional_attribute)\nOutput:\nfrom parent\nown\nMethod overriding: a child class can redefine a method of the parent with the same name. super().method() can still call the parent’s version, as display_info does in Exercise 2.\nclass Animal:\n    def speak(self):\n        print(\"Some sound\")\n\nclass Dog(Animal):\n    def speak(self):  # overrides Animal.speak\n        super().speak()\n        print(\"Woof\")\n\nDog().speak()\nOutput:\nSome sound\nWoof",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#common-pitfalls",
+    "href": "xiv.html#common-pitfalls",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.9 Common pitfalls",
+    "text": "8.9 Common pitfalls\n\n\n\n\n\n\nWarningConfusing what a method returns with what it changes\n\n\n\nprint(obj.method()) shows the return value only. It does not show attributes the method changed, and a method without return prints None. To see the new state, print the attribute (after the call).\nclass Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self):\n        self.count += 1      # changes the object, returns nothing\n\nc = Counter()\nprint(c.add())\nprint(c.count)\nOutput:\nNone\n1\n\n\n\n\n\n\n\n\nWarningAttributeError: calling a method that is not defined\n\n\n\nPython looks the name up on the object and its classes. If it is not there (typo, or the method was never written), you get AttributeError on that line. The last line of the traceback is shown below (using the Konveyor class above).\nk1 = Konveyor(3.0)\nk1.berhenti()\nOutput:\nAttributeError: 'Konveyor' object has no attribute 'berhenti'\n\n\n\n\n\n\n\n\nWarningAttributeError: accessing an attribute that was never set in __init__\n\n\n\nAttributes only exist after something assigns them. If __init__ does not set it, and no method has run yet that does, reading it fails.\nclass Sensor:\n    def __init__(self):\n        self.name = \"S1\"\n\n    def measure(self):\n        self.value = 42      # only created when measure() runs\n\ns = Sensor()\nprint(s.name)\nprint(s.value)\nOutput:\nS1\nAttributeError: 'Sensor' object has no attribute 'value'\n\n\n\n\n\n\n\n\nWarningForgetting self\n\n\n\nTwo different mistakes. (1) Leaving self out of the method’s parameter list: Python still passes the object, so the call fails with TypeError.\nclass Counter:\n    def add():          # missing self\n        pass\n\nCounter().add()\nOutput:\nTypeError: Counter.add() takes 0 positional arguments but 1 was given\n\n\n\n\n\n\n\n\nWarningForgetting self. inside a method\n\n\n\n\nWriting berjalan = True instead of self.berjalan = True creates a throw-away local variable. There is no error, but the object does not change.\n\nclass Konveyor2:\n    def __init__(self):\n        self.berjalan = False\n\n    def jalankan(self):\n        berjalan = True       # BUG: local variable, not self.berjalan\n\nk = Konveyor2()\nk.jalankan()\nprint(k.berjalan)\nOutput:\nFalse\n\n\n\n\n\n\n\n\nWarningForgetting super().__init__(...) in a child class\n\n\n\nIf the child defines its own __init__ and does not call the parent’s, the parent’s attributes are never created. The error appears later, when you use them.\nclass Hewan:\n    def __init__(self, nama):\n        self.nama = nama\n\nclass Kucing(Hewan):\n    def __init__(self, nama, warna):\n        # super().__init__(nama)  &lt;- forgotten\n        self.warna = warna\n\nc = Kucing(\"Tom\", \"abu\")\nprint(c.warna)\nprint(c.nama)\nOutput:\nabu\nAttributeError: 'Kucing' object has no attribute 'nama'",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#exercise-1",
+    "href": "xiv.html#exercise-1",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.10 Exercise 1",
+    "text": "8.10 Exercise 1\n\nCreate a Python program using an object-oriented approach to simulate the behaviour and academic performance of a university student.\nThe attributes are Name, NPM, and Grade. The initial Grade is 50.\nThe available methods are come to class, self-study, doing assignment, practice, play game, watching movie, and cheat.\nWhenever he comes to class, self-studies, does assignments, or practices, his grade increases by 5 or 10 points (you can decide by yourself).\nWhenever he plays games or watches movies, the grade is reduced by 10 points.\nBut when he cheats, the grade is set to 0, regardless of the current value.\n\nclass UniversityStudent:\n    def __init__(self, name, npm):\n        self.name = name\n        self.npm = npm\n        self.grade = 50\n\n    def _change_grade(self, delta):\n        # keep the grade within 0..100\n        self.grade = max(0, min(100, self.grade + delta))\n\n    def come_to_class(self):\n        self._change_grade(5)\n        print(f\"{self.name} attended the class! Grade increased by 5 points.\")\n        print(f\"Current Grade: {self.grade}\")\n\n    def self_study(self):\n        self._change_grade(10)\n        print(f\"{self.name} did self-study! Grade increased by 10 points.\")\n        print(f\"Current Grade: {self.grade}\")\n\n    def do_assignment(self):\n        self._change_grade(10)\n        print(f\"{self.name} did the assignment! Grade increased by 10 points.\")\n        print(f\"Current Grade: {self.grade}\")\n\n    def practice(self):\n        self._change_grade(5)\n        print(f\"{self.name} practiced! Grade increased by 5 points.\")\n        print(f\"Current Grade: {self.grade}\")\n\n    def play_game(self):\n        self._change_grade(-10)\n        print(f\"{self.name} played a game! Grade reduced by 10 points.\")\n        print(f\"Current Grade: {self.grade}\")\n\n    def watch_movie(self):\n        self._change_grade(-10)\n        print(f\"{self.name} watched a movie! Grade reduced by 10 points.\")\n        print(f\"Current Grade: {self.grade}\")\n\n    def cheat(self):\n        self.grade = 0\n        print(f\"{self.name} cheated! Grade is now 0.\")\n\n\n# Main program\nprint(\"Welcome to the University Student Simulator!\\n\")\n\nname = input(\"Enter the student's name: \")\nnpm = input(\"Enter the student's NPM: \")\n\nstudent = UniversityStudent(name, npm)\nprint(f\"\\nStudent {student.name} (NPM: {student.npm}) is ready!\")\n\nprint(\"\\nChoose an action:\")\nprint(\"1. Come to class\")\nprint(\"2. Self-study\")\nprint(\"3. Do assignment\")\nprint(\"4. Practice\")\nprint(\"5. Play game\")\nprint(\"6. Watch movie\")\nprint(\"7. Cheat\")\nprint(\"8. Quit\")\n\nwhile True:\n    choice = input(\"\\nYour choice: \")\n\n    if choice == \"1\":\n        student.come_to_class()\n    elif choice == \"2\":\n        student.self_study()\n    elif choice == \"3\":\n        student.do_assignment()\n    elif choice == \"4\":\n        student.practice()\n    elif choice == \"5\":\n        student.play_game()\n    elif choice == \"6\":\n        student.watch_movie()\n    elif choice == \"7\":\n        student.cheat()\n        print(\"The student got caught cheating, so the simulation ends here.\")\n        break\n    elif choice == \"8\":\n        break\n    else:\n        print(\"Invalid choice. Please enter a number between 1 and 8.\")\n\nprint(f\"\\nSimulation ended. Final Grade: {student.grade}\")",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#exercise-2",
+    "href": "xiv.html#exercise-2",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.11 Exercise 2",
+    "text": "8.11 Exercise 2\nCreate a Python program using object-oriented programming to simulate a system managing different types of vehicles.\n\nDesign a base class Vehicle with attributes such as vehicle_id, brand, model, mileage, and fuel_level.\nCreate at least two derived classes (e.g., Car, Truck, Motorcycle) with additional unique attributes and methods.\nImplement functionality such as driving the vehicle (reducing fuel) and refuelling it. You can add others too.\nEnsure the derived classes demonstrate inheritance.\n\nclass Vehicle:\n    def __init__(self, vehicle_id, brand, model, mileage=0, fuel_level=100):\n        self.vehicle_id = vehicle_id\n        self.brand = brand\n        self.model = model\n        self.mileage = mileage\n        self.fuel_level = fuel_level\n\n    def drive(self, distance):\n        if distance &lt;= 0:\n            print(f\"[{self.vehicle_id}] Distance must be greater than 0.\")\n            return\n        fuel_needed = distance * 0.1\n        if self.fuel_level &gt;= fuel_needed:\n            self.mileage += distance\n            self.fuel_level -= fuel_needed\n            print(f\"[{self.vehicle_id}] {self.brand} {self.model} drove {distance} km. Fuel left: {self.fuel_level:.1f}%\")\n        else:\n            print(f\"[{self.vehicle_id}] Not enough fuel to drive {distance} km. Current fuel: {self.fuel_level:.1f}%\")\n\n    def refuel(self, amount):\n        if amount &lt;= 0:\n            print(f\"[{self.vehicle_id}] Fuel amount must be greater than 0.\")\n            return\n        self.fuel_level = min(100, self.fuel_level + amount)\n        print(f\"[{self.vehicle_id}] Refueled. Current fuel level: {self.fuel_level:.1f}%\")\n\n    def display_info(self):\n        print(f\"ID: {self.vehicle_id} | {self.brand} {self.model} | Mileage: {self.mileage} km | Fuel: {self.fuel_level:.1f}%\")\n\n\nclass Car(Vehicle):\n    def __init__(self, vehicle_id, brand, model, num_doors, mileage=0, fuel_level=100):\n        super().__init__(vehicle_id, brand, model, mileage, fuel_level)\n        self.num_doors = num_doors\n\n    def toggle_ac(self):\n        print(f\"[{self.vehicle_id}] Air conditioning turned on inside the {self.num_doors}-door {self.brand} {self.model}.\")\n\n    def display_info(self):\n        super().display_info()\n        print(f\"   Type: Car | Doors: {self.num_doors}\")\n\n\nclass Truck(Vehicle):\n    def __init__(self, vehicle_id, brand, model, cargo_capacity, mileage=0, fuel_level=100):\n        super().__init__(vehicle_id, brand, model, mileage, fuel_level)\n        self.cargo_capacity = cargo_capacity\n        self.current_load = 0\n\n    def load_cargo(self, weight):\n        if self.current_load + weight &lt;= self.cargo_capacity:\n            self.current_load += weight\n            print(f\"[{self.vehicle_id}] Loaded {weight} kg. Current cargo: {self.current_load}/{self.cargo_capacity} kg.\")\n        else:\n            print(f\"[{self.vehicle_id}] Cannot load {weight} kg. Exceeds max capacity of {self.cargo_capacity} kg.\")\n\n    def drive(self, distance):\n        if distance &lt;= 0:\n            print(f\"[{self.vehicle_id}] Distance must be greater than 0.\")\n            return\n        # Trucks consume more fuel, especially when carrying cargo\n        # (guard against ZeroDivisionError when capacity is 0)\n        load_ratio = self.current_load / self.cargo_capacity if self.cargo_capacity &gt; 0 else 0\n        fuel_needed = distance * (0.2 + load_ratio * 0.1)\n        if self.fuel_level &gt;= fuel_needed:\n            self.mileage += distance\n            self.fuel_level -= fuel_needed\n            print(f\"[{self.vehicle_id}] Truck drove {distance} km with {self.current_load} kg cargo. Fuel left: {self.fuel_level:.1f}%\")\n        else:\n            print(f\"[{self.vehicle_id}] Not enough fuel for the truck to drive {distance} km.\")\n\n    def display_info(self):\n        super().display_info()\n        print(f\"   Type: Truck | Cargo Load: {self.current_load}/{self.cargo_capacity} kg\")\n\n\nclass Motorcycle(Vehicle):\n    def __init__(self, vehicle_id, brand, model, has_sidecar=False, mileage=0, fuel_level=100):\n        super().__init__(vehicle_id, brand, model, mileage, fuel_level)\n        self.has_sidecar = has_sidecar\n\n    def wheelie(self):\n        if not self.has_sidecar and self.fuel_level &gt; 10:\n            print(f\"[{self.vehicle_id}] {self.brand} {self.model} pops a wheelie!\")\n        else:\n            print(f\"[{self.vehicle_id}] Cannot perform a wheelie right now.\")\n\n    def display_info(self):\n        super().display_info()\n        print(f\"   Type: Motorcycle | Sidecar: {'Yes' if self.has_sidecar else 'No'}\")\n\n\n# Main program simulation\nfleet = {\n    \"V01\": Car(\"V01\", \"Toyota\", \"Camry\", num_doors=4, mileage=12000, fuel_level=80),\n    \"V02\": Truck(\"V02\", \"Hino\", \"Ranger\", cargo_capacity=5000, mileage=45000, fuel_level=90),\n    \"V03\": Motorcycle(\"V03\", \"Yamaha\", \"MT-07\", has_sidecar=False, mileage=5000, fuel_level=60)\n}\n\nwhile True:\n    print(\"\\n=== Vehicle Management System ===\")\n    print(\"1. View all vehicles\")\n    print(\"2. Drive a vehicle\")\n    print(\"3. Refuel a vehicle\")\n    print(\"4. Use vehicle special action\")\n    print(\"5. Add a new vehicle\")\n    print(\"6. Quit\")\n\n    choice = input(\"Choose an option (1-6): \")\n\n    if choice == \"1\":\n        print(\"\\n--- Fleet Status ---\")\n        for vehicle in fleet.values():\n            vehicle.display_info()\n\n    elif choice == \"2\":\n        vid = input(\"Enter Vehicle ID: \").upper()\n        if vid in fleet:\n            try:\n                dist = float(input(\"Enter distance to drive (km): \"))\n            except ValueError:\n                print(\"Invalid number.\")\n                continue\n            fleet[vid].drive(dist)\n        else:\n            print(\"Vehicle ID not found.\")\n\n    elif choice == \"3\":\n        vid = input(\"Enter Vehicle ID: \").upper()\n        if vid in fleet:\n            try:\n                amt = float(input(\"Enter fuel amount to add (%): \"))\n            except ValueError:\n                print(\"Invalid number.\")\n                continue\n            fleet[vid].refuel(amt)\n        else:\n            print(\"Vehicle ID not found.\")\n\n    elif choice == \"4\":\n        vid = input(\"Enter Vehicle ID: \").upper()\n        if vid in fleet:\n            vehicle = fleet[vid]\n            if isinstance(vehicle, Car):\n                vehicle.toggle_ac()\n            elif isinstance(vehicle, Truck):\n                try:\n                    weight = float(input(\"Enter cargo weight to load (kg): \"))\n                except ValueError:\n                    print(\"Invalid number.\")\n                    continue\n                vehicle.load_cargo(weight)\n            elif isinstance(vehicle, Motorcycle):\n                vehicle.wheelie()\n        else:\n            print(\"Vehicle ID not found.\")\n\n    elif choice == \"5\":\n        vtype = input(\"Enter vehicle type (car/truck/motorcycle): \").lower()\n        vid = input(\"Enter new Vehicle ID: \").upper()\n        if vid in fleet:\n            print(\"Vehicle ID already exists.\")\n            continue\n        brand = input(\"Enter brand: \")\n        model = input(\"Enter model: \")\n\n        if vtype == \"car\":\n            try:\n                doors = int(input(\"Enter number of doors: \"))\n            except ValueError:\n                print(\"Invalid number.\")\n                continue\n            fleet[vid] = Car(vid, brand, model, doors)\n        elif vtype == \"truck\":\n            try:\n                cap = float(input(\"Enter cargo capacity (kg): \"))\n            except ValueError:\n                print(\"Invalid number.\")\n                continue\n            if cap &lt;= 0:\n                print(\"Cargo capacity must be greater than 0.\")\n                continue\n            fleet[vid] = Truck(vid, brand, model, cap)\n        elif vtype == \"motorcycle\":\n            sidecar = input(\"Has sidecar? (yes/no): \").lower() == \"yes\"\n            fleet[vid] = Motorcycle(vid, brand, model, sidecar)\n        else:\n            print(\"Invalid vehicle type.\")\n            continue\n        print(f\"Vehicle {vid} added to the fleet.\")\n\n    elif choice == \"6\":\n        print(\"Exiting Vehicle Management System.\")\n        break\n\n    else:\n        print(\"Invalid option. Please choose between 1 and 6.\")",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#self-check",
+    "href": "xiv.html#self-check",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.12 Self-check",
+    "text": "8.12 Self-check\nEach question asks: what is the output of the program?\nQuestion 1. What is the output of the program?\nk1 = Konveyor(3.0)\nprint(k1.jalankan(2.5))\nprint(k1.berjalan)\n\nA. None / True\nB. Konveyor berjalan pada 2.5 m/s / True\nC. Konveyor berjalan pada 2.5 m/s / False\nD. True / True\nE. Konveyor berjalan pada 2.5 m/s\n\n(Lines are separated by /.)\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nB. The first print shows the string returned by jalankan (2.5 &lt;= 3.0). The call also changed self.berjalan to True, which the second print shows. The class is the Konveyor class from the section on returns vs changes.\n\n\n\nQuestion 2. What is the output of the program?\nk1 = Konveyor(3.0)\nprint(k1.berjalan)\nprint(k1.jalankan(3.5))\nprint(k1.berjalan)\n\nA. False / Konveyor berjalan pada 3.5 m/s / True\nB. False / Kecepatan 3.5 melebihi batas / True\nC. True / Kecepatan 3.5 melebihi batas / False\nD. False / Kecepatan 3.5 melebihi batas / False\nE. None / Kecepatan 3.5 melebihi batas / False\n\n(Lines are separated by /.)\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nD. The first print runs before any call, so berjalan is still False. 3.5 is above the limit 3.0, so jalankan returns the message and does not change berjalan. The last print therefore shows False again.\n\n\n\nQuestion 3. What is the output of the program? (Konveyor as defined above.)\nk1 = Konveyor(3.0)\nk1.stop()\n\nA. NameError: name 'stop' is not defined\nB. TypeError: 'Konveyor' object is not callable\nC. AttributeError: 'Konveyor' object has no attribute 'stop'\nD. AttributeError: 'Konveyor' object has no attribute 'jalan'\nE. No output; the call is ignored\n\n(Lines are separated by /.)\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nC. Konveyor has no method or attribute called stop, so Python raises AttributeError naming the class and the missing name (only the last traceback line is shown).\n\n\n\nQuestion 4. What is the output of the program?\nclass Hewan:\n    def __init__(self, nama):\n        self.nama = nama\n\nclass Kucing(Hewan):\n    def __init__(self, nama, warna):\n        self.warna = warna\n\nc = Kucing(\"Tom\", \"abu\")\nprint(c.warna)\nprint(c.nama)\n\nA. abu / Tom\nB. abu / None\nC. Tom / abu\nD. AttributeError: 'Kucing' object has no attribute 'nama'\nE. abu / AttributeError: 'Kucing' object has no attribute 'nama'\n\n(Lines are separated by /.)\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nE. Kucing.__init__ never calls super().__init__(nama), so self.nama is never created. print(c.warna) works and prints abu, then reading c.nama raises AttributeError. Fix: add super().__init__(nama) as the first line of the child’s __init__.\n\n\n\nQuestion 5. What is the output of the program?\nclass Lampu:\n    def nyalakan(self):\n        self.menyala = True\n        print(\"ok\")\n\nl = Lampu()\nhasil = l.nyalakan()\nprint(hasil)\nprint(l.menyala)\n\nA. ok / None / True\nB. ok / True / True\nC. ok / None / False\nD. None / True\nE. ok / ok / True\n\n(Lines are separated by /.)\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nA. Calling l.nyalakan() prints ok (a side effect of print, not a return value) and sets menyala to True. There is no return, so hasil is None. The object changed, but the call returned nothing.\n\n\n\nQuestion 6. What is the output of the program?\nclass A:\n    def hi(self):\n        print(\"A\")\n\nclass B(A):\n    def hi(self):\n        super().hi()\n        print(\"B\")\n\nB().hi()\n\nA. B\nB. B / A\nC. A\nD. A / A\nE. A / B\n\n(Lines are separated by /.)\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nE. B.hi overrides A.hi, but it first calls the parent’s version through super().hi() (prints A) and then prints B.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  },
+  {
+    "objectID": "xiv.html#summary",
+    "href": "xiv.html#summary",
+    "title": "8  XIV. Object Oriented Programming",
+    "section": "8.13 Summary",
+    "text": "8.13 Summary\n\n\n\n\n\n\n\nConcept\nRemember\n\n\n\n\nclass / object\nclass = blueprint; object = instance with its own attribute values\n\n\n__init__(self, ...)\nconstructor, runs on Class(...); create attributes with self.name = ...\n\n\nself\nthe current object; first parameter of every method, and needed to read/write attributes\n\n\nmethod\nfunction inside a class; called as obj.method(args)\n\n\nreturn vs change\nreturn gives the call its value; self.x = ... changes the object. No return means None\n\n\norder\nprint(obj.attr) shows the state at that moment; before/after a call can differ\n\n\npillars\nencapsulation, abstraction, inheritance, polymorphism\n\n\ninheritance\nclass Child(Parent):; call super().__init__(...) first; override by redefining a method\n\n\nAttributeError\nmethod or attribute does not exist: typo, never defined, or never set in __init__ (e.g. missing super().__init__)\n\n\nTypeError on a method call\nusually a missing self in the definition\n\n\n_name\nconvention for “internal”; Python does not enforce it",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>XIV. Object Oriented Programming</span>"
+    ]
+  }
+]
