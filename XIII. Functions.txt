@@ -1,0 +1,146 @@
+XIII. Functions
+Functions is used to:
+ü Divide a large program into small parts
+ü These parts are solved one by one
+ü How to solve each part does not need to be known by other parts
+or even by the caller
+
+1. define
+• Functions must be defined before they are called.
+• In Python, a function is defined using the keyword def
+followed by the name of the function, followed by ( ) which
+can be filled with arguments, and ends with a colon ":"
+
+2. calling a function
+Name the function to
+call it, followed by ( ),
+along with the
+necessary arguments
+(if any)
+
+3. function parameter
+A function can accept an argument/value obtained from a function caller,
+written inside ( ), if more than one can be separated by commas
+
+4. return
+The return statement
+terminates the
+execution of the
+function and returns a
+value to the calling
+function.
+Program control is
+transferred to the caller
+function.
+
+5. recursive function
+a function that calls itself
+
+6. lambda function
+• A lambda function is an anonymous function that
+can be defined in a single line.
+• Useful for creating simple functions that don't
+need to be defined separately.
+• Use lambda functions if we need very simple
+functions that are only used once.
+• The lambda function makes the code more
+concise and easy to read.
+
+6. Exercise 1
+A student dreams to travel abroad and decides to save money from
+his guitar teaching class. Initially, he has Rp1,000,000 in his bank
+account. The bank gives an interest of 0.05% per month based on
+the current balance of his account. His target is to reach
+Rp20,000,000. Write a Python function to calculate how many
+months it will take for the student to reach their target savings. The
+input of the program is how much the student will save per month
+and add to his account. The input dialog is in the main program,
+before calling the calculation function. The output of the program is
+the number of months needed to reach the goal.
+
+```
+def calculate_months(monthly_savings):
+    balance = 1000000
+    target = 20000000
+    interest_rate = 0.0005  # 0.05% per month
+    months = 0
+
+    while balance < target:
+        months += 1
+        balance = (balance + monthly_savings) * (1 + interest_rate)
+
+    return months
+
+
+# Main program
+monthly_savings = float(input("Enter the amount saved per month (Rp): "))
+months_needed = calculate_months(monthly_savings)
+print(f"It will take {months_needed} months to reach the target of Rp20,000,000.")
+```
+
+7. Exercise 2
+You are a teacher who wants to create a program to help track
+student grades. The program should first ask how many students'
+grades to input, then for each student, ask for their name and grades
+for three components: the mid-term test, the final exam, and the
+assignment. Store each student's name and grades in a list, then
+calculate the average of the three grades for each student. Display a
+summary table with the student's name, grades, and average, and
+finally, calculate and display the overall class average by averaging
+all students' averages.
+Implement functions (can be more than 1 function) to accomplish this
+task. 
+
+```
+def input_students(num_students):
+    students = []
+    for i in range(num_students):
+        print(f"\n--- Student {i + 1} ---")
+        name = input("Enter student name: ")
+        midterm = float(input("Enter mid-term test grade: "))
+        final_exam = float(input("Enter final exam grade: "))
+        assignment = float(input("Enter assignment grade: "))
+
+        # Store name and three grades in a list
+        students.append([name, midterm, final_exam, assignment])
+    return students
+
+
+def calculate_student_average(midterm, final_exam, assignment):
+    return (midterm + final_exam + assignment) / 3
+
+
+def calculate_class_average(averages):
+    if len(averages) == 0:
+        return 0
+    return sum(averages) / len(averages)
+
+
+def display_summary(students):
+    print("\n" + "=" * 62)
+    print(f"{'Name':<18} {'Mid-Term':>10} {'Final':>10} {'Assignment':>12} {'Average':>8}")
+    print("=" * 62)
+
+    all_averages = []
+
+    for student in students:
+        name = student[0]
+        midterm = student[1]
+        final_exam = student[2]
+        assignment = student[3]
+
+        avg = calculate_student_average(midterm, final_exam, assignment)
+        all_averages.append(avg)
+
+        print(f"{name:<18} {midterm:>10.2f} {final_exam:>10.2f} {assignment:>12.2f} {avg:>8.2f}")
+
+    print("=" * 62)
+    class_avg = calculate_class_average(all_averages)
+    print(f"Overall Class Average: {class_avg:.2f}")
+
+
+# Main program
+num_students = int(input("How many students' grades do you want to input? "))
+student_list = input_students(num_students)
+display_summary(student_list)
+```

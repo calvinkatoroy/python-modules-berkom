@@ -1,0 +1,558 @@
+# IX. Introduction to Python & Basic Input-Output
+
+## Learning objectives
+
+- Explain what Python is and why a high-level language is easier to use than assembly or machine language.
+- Create variables with valid names and display them with `print()`.
+- Use the arithmetic operators `+ - * / // % **` and predict whether the result is an `int` or a `float`.
+- Read data with `input()`, remembering that it **always returns a string**, and convert it with `int()` or `float()`.
+- Recognize and fix the common errors (`TypeError`, `ValueError`, `NameError`, `SyntaxError`).
+
+## Why Python?
+
+Python is one of the high-level languages that's commonly used by programmers to create a program because it's easy to learn, has a huge community, supports cross-platform, and has a large ecosystem. 
+
+It is used to ease programmers in doing their job because low-level language (assembly language) and machine language (binary codes that can be written in hexadecimal code) are harder to understand.
+
+## Basic operations
+
+### print
+
+`print("[args]")` shows values on the screen. Several arguments are separated by commas, and `print` puts a space between them and ends with a new line automatically (no `;` needed like in C).
+
+```python
+print("[args]")
+print("Hello World!")
+```
+
+Output:
+
+```
+[args]
+Hello World!
+```
+
+### Variables
+
+A variable is a name that stores a value. Python picks the type from the value you assign.
+
+```python
+string = "string"
+integer = 10
+float_number = 10.00
+boolean = True # or False
+list_ = ["banana", 2, True]
+```
+
+Rules for variable name:
+
+- we can only use lowercase, uppercase, number and underscore to create variable's name
+- variable name can not start with number
+- case-sensitive
+- pick a name that is easy to read and understand
+- we can not use reserved words in Python as the name for variable
+
+Example when used with print:
+
+```python
+name = "Ferro"
+age = 38
+height = 175.54
+hobby = ["video games", "music", "sleep"]
+
+print("My name is", name, "and I am", age, "years old") # auto new line, doesn't need ';' like C
+print("I'm", height, "cm tall", "and my hobby is", hobby) # auto space between strings and variable too
+```
+
+Output:
+
+```
+My name is Ferro and I am 38 years old
+I'm 175.54 cm tall and my hobby is ['video games', 'music', 'sleep']
+```
+
+### Arithmetic operations
+
+| Operation | Operator | Example |
+|---|---|---|
+| addition | `a + b` | `17 + 5` gives `22` |
+| subtraction | `a - b` | `17 - 5` gives `12` |
+| multiplication | `a * b` | `17 * 5` gives `85` |
+| exponentiation | `a ** b` | `17 ** 5` gives `1419857` |
+| division | `a / b` | `17 / 5` gives `3.4` |
+| floor division (rounded down) | `a // b` | `17 // 5` gives `3` |
+| remainder (modulo) | `a % b` | `17 % 5` gives `2` |
+
+```python
+a = 17
+b = 5
+print(a + b)
+print(a - b)
+print(a * b)
+print(a ** b)
+print(a / b)
+print(a // b)
+print(a % b)
+```
+
+Output:
+
+```
+22
+12
+85
+1419857
+3.4
+3
+2
+```
+
+Remember: `/` **always returns a float**, even when the division is exact. `//` keeps an `int` when both operands are `int`.
+
+```python
+print(10 / 2)
+print(10 // 2)
+print(type(10 / 2))
+print(type(10 // 2))
+```
+
+Output:
+
+```
+5.0
+5
+<class 'float'>
+<class 'int'>
+```
+
+Some more cases worth knowing: `//` rounds **down** (toward negative infinity), `%` then follows so that `a == (a // b) * b + a % b`, `**` is evaluated right to left, and `**` binds tighter than `*` and `+`.
+
+```python
+print(7.5 // 2)
+print(-17 // 5)
+print(-17 % 5)
+print(2 ** 3 ** 2)
+print(2 + 3 * 4 ** 2)
+```
+
+Output:
+
+```
+3.0
+-4
+3
+512
+50
+```
+
+### input
+
+`input([args])` shows the optional prompt, waits for the user to type a line and press Enter, and returns what was typed **as a string** (`str`), even if the user typed digits.
+
+```python
+name = input("hello, what is your name? ") # default is string
+print(name)
+print(type(name))
+```
+
+Output (the user types `Ferro`):
+
+```
+hello, what is your name? Ferro
+Ferro
+<class 'str'>
+```
+
+We can use another type tho, by converting the string:
+
+```python
+number = int(input("Enter an integer: "))
+float_number = float(input("Enter a decimal number: "))
+```
+
+`int(...)` turns text such as `"7"` into the integer `7`; `float(...)` turns `"2.5"` into `2.5`. Without conversion, `+` joins two strings instead of adding numbers:
+
+```python
+x = input("x: ")
+y = input("y: ")
+print(x + y)
+print(int(x) + int(y))
+```
+
+Output (the user types `3` and `4`):
+
+```
+x: 3
+y: 4
+34
+7
+```
+
+## Exercise 1
+
+You are a new member of the computing club. Your first task is to
+create a program that can:
+
+- Ask and store a set of data (full name, nick name, age, height) from five different members
+- Display the data. The displayed data should be in sentence instead of just the response (e.g. "the name of the 1st member is Ferro Yudistira")
+- Calculate and display the average value from the data (age and height). The average value should be displayed within a sentence and not just the numeric value (e.g. "The average height of all members is 164.75cm")
+
+```python
+# input
+full_name_1 = input("Input 1st member's full name: ")
+nick_name_1 = input("Input 1st member's nick name: ")
+age_1 = int(input("Input 1st member's age: "))
+height_1 = float(input("Input 1st member's height: "))
+
+full_name_2 = input("Input 2nd member's full name: ")
+nick_name_2 = input("Input 2nd member's nick name: ")
+age_2 = int(input("Input 2nd member's age: "))
+height_2 = float(input("Input 2nd member's height: "))
+
+full_name_3 = input("Input 3rd member's full name: ")
+nick_name_3 = input("Input 3rd member's nick name: ")
+age_3 = int(input("Input 3rd member's age: "))
+height_3 = float(input("Input 3rd member's height: "))
+
+full_name_4 = input("Input 4th member's full name: ")
+nick_name_4 = input("Input 4th member's nick name: ")
+age_4 = int(input("Input 4th member's age: "))
+height_4 = float(input("Input 4th member's height: "))
+
+full_name_5 = input("Input 5th member's full name: ")
+nick_name_5 = input("Input 5th member's nick name: ")
+age_5 = int(input("Input 5th member's age: "))
+height_5 = float(input("Input 5th member's height: "))
+
+# display data
+print("The name of the 1st member is", full_name_1, "goes by", nick_name_1, "is", age_1, "years old and is", height_1, "cm tall.")
+print("The name of the 2nd member is", full_name_2, "goes by", nick_name_2, "is", age_2, "years old and is", height_2, "cm tall.")
+print("The name of the 3rd member is", full_name_3, "goes by", nick_name_3, "is", age_3, "years old and is", height_3, "cm tall.")
+print("The name of the 4th member is", full_name_4, "goes by", nick_name_4, "is", age_4, "years old and is", height_4, "cm tall.")
+print("The name of the 5th member is", full_name_5, "goes by", nick_name_5, "is", age_5, "years old and is", height_5, "cm tall.")
+
+# calculate and display stats of all
+average_age = (age_1 + age_2 + age_3 + age_4 + age_5) / 5
+average_height = (height_1 + height_2 + height_3 + height_4 + height_5) / 5
+
+print("The average age of all members is", average_age, "years old.")
+print("The average height of all members is", average_height, "cm tall.")
+```
+
+## Exercise 2
+
+Imagine a house that consists of two bedrooms, one bathroom, one living room, one kitchen and one garage. Create a program that can:
+
+- Ask and store a set of numeric data for each room in a house, which consists of
+    - numeric data (length, width, height)
+    - list of object inside the room (e.g. "mattress", "table", etc.)
+- Display the data for each room in the house. The data should be displayed in sentence
+- Calculate and display the area and volume for each room (in sentence)
+- Calculate and display the total area and volume for the house (in sentence)
+
+```python
+# --- 1. INPUT DATA ---
+print("--- Bedroom 1 ---")
+b1_l = float(input("Length: "))
+b1_w = float(input("Width: "))
+b1_h = float(input("Height: "))
+b1_obj = input("Objects inside (e.g. bed, desk): ")
+
+print("\n--- Bedroom 2 ---")
+b2_l = float(input("Length: "))
+b2_w = float(input("Width: "))
+b2_h = float(input("Height: "))
+b2_obj = input("Objects inside: ")
+
+print("\n--- Bathroom ---")
+bath_l = float(input("Length: "))
+bath_w = float(input("Width: "))
+bath_h = float(input("Height: "))
+bath_obj = input("Objects inside: ")
+
+print("\n--- Living Room ---")
+liv_l = float(input("Length: "))
+liv_w = float(input("Width: "))
+liv_h = float(input("Height: "))
+liv_obj = input("Objects inside: ")
+
+print("\n--- Kitchen ---")
+kit_l = float(input("Length: "))
+kit_w = float(input("Width: "))
+kit_h = float(input("Height: "))
+kit_obj = input("Objects inside: ")
+
+print("\n--- Garage ---")
+gar_l = float(input("Length: "))
+gar_w = float(input("Width: "))
+gar_h = float(input("Height: "))
+gar_obj = input("Objects inside: ")
+
+# --- 2. CALCULATIONS ---
+b1_area = b1_l * b1_w
+b1_vol = b1_area * b1_h
+
+b2_area = b2_l * b2_w
+b2_vol = b2_area * b2_h
+
+bath_area = bath_l * bath_w
+bath_vol = bath_area * bath_h
+
+liv_area = liv_l * liv_w
+liv_vol = liv_area * liv_h
+
+kit_area = kit_l * kit_w
+kit_vol = kit_area * kit_h
+
+gar_area = gar_l * gar_w
+gar_vol = gar_area * gar_h
+
+total_area = b1_area + b2_area + bath_area + liv_area + kit_area + gar_area
+total_vol = b1_vol + b2_vol + bath_vol + liv_vol + kit_vol + gar_vol
+
+# --- 3. DISPLAY OUTPUT ---
+print("\n================ HOUSE REPORT ================")
+print(f"Bedroom 1 is {b1_l}m by {b1_w}m by {b1_h}m and contains: {b1_obj}.")
+print(f"Bedroom 1 has an area of {b1_area} sq meters and a volume of {b1_vol} cubic meters.\n")
+
+print(f"Bedroom 2 is {b2_l}m by {b2_w}m by {b2_h}m and contains: {b2_obj}.")
+print(f"Bedroom 2 has an area of {b2_area} sq meters and a volume of {b2_vol} cubic meters.\n")
+
+print(f"The Bathroom is {bath_l}m by {bath_w}m by {bath_h}m and contains: {bath_obj}.")
+print(f"The Bathroom has an area of {bath_area} sq meters and a volume of {bath_vol} cubic meters.\n")
+
+print(f"The Living Room is {liv_l}m by {liv_w}m by {liv_h}m and contains: {liv_obj}.")
+print(f"The Living Room has an area of {liv_area} sq meters and a volume of {liv_vol} cubic meters.\n")
+
+print(f"The Kitchen is {kit_l}m by {kit_w}m by {kit_h}m and contains: {kit_obj}.")
+print(f"The Kitchen has an area of {kit_area} sq meters and a volume of {kit_vol} cubic meters.\n")
+
+print(f"The Garage is {gar_l}m by {gar_w}m by {gar_h}m and contains: {gar_obj}.")
+print(f"The Garage has an area of {gar_area} sq meters and a volume of {gar_vol} cubic meters.\n")
+
+print(f"The total area of the house is {total_area} sq meters, and the total volume is {total_vol} cubic meters.")
+```
+
+## Common pitfalls
+
+::: {.callout-warning}
+### `input()` returns a string, so calculations fail
+
+```python
+celsius = input("Celsius: ")
+print(celsius * 9 / 5 + 32)
+```
+
+Output (the user types `25`):
+
+```
+Celsius: 25
+Traceback (most recent call last):
+  File "temperature.py", line 2, in <module>
+    print(celsius * 9 / 5 + 32)
+          ~~~~~~~~~~~~^~~
+TypeError: unsupported operand type(s) for /: 'str' and 'int'
+```
+
+`celsius * 9` is legal: it repeats the string nine times (`"25"` becomes `"252525252525252525"`). The error only appears at `/ 5`, because a string cannot be divided. The fix is to convert the input first:
+
+```python
+celsius = float(input("Celsius: "))
+print(celsius * 9 / 5 + 32)
+```
+
+Output (the user types `25`):
+
+```
+Celsius: 25
+77.0
+```
+:::
+
+::: {.callout-warning}
+### Adding a string and a number
+
+```python
+age = input("Age: ")
+print(age + 1)
+```
+
+Output (the user types `20`):
+
+```
+Age: 20
+Traceback (most recent call last):
+  File "age.py", line 2, in <module>
+    print(age + 1)
+          ~~~~^~~
+TypeError: can only concatenate str (not "int") to str
+```
+
+Use `int(input(...))`, or write `int(age) + 1`.
+:::
+
+::: {.callout-warning}
+### `int()` cannot read a decimal text
+
+`int("2.5")` and `int("abc")` both fail with a `ValueError`. Use `float()` for decimal input.
+
+```python
+n = int(input("n: "))
+```
+
+Output (the user types `2.5`):
+
+```
+n: 2.5
+Traceback (most recent call last):
+  File "number.py", line 1, in <module>
+    n = int(input("n: "))
+ValueError: invalid literal for int() with base 10: '2.5'
+```
+:::
+
+::: {.callout-warning}
+### Variable names are case-sensitive
+
+```python
+Name = "Ferro"
+print("Hi", name)
+```
+
+Output:
+
+```
+Traceback (most recent call last):
+  File "greet.py", line 2, in <module>
+    print("Hi", name)
+                ^^^^
+NameError: name 'name' is not defined. Did you mean: 'Name'?
+```
+
+`Name` and `name` are two different variables. A name that starts with a digit (`2name = 1`) or is a reserved word (`class = 5`) causes a `SyntaxError` instead.
+:::
+
+::: {.callout-warning}
+### `/` always gives a float
+
+`10 / 2` is `5.0`, not `5`. If you need a whole number, use `//`. Also remember that `/` and `//` by zero raise `ZeroDivisionError`.
+:::
+
+## Self-check
+
+**1. What is the output of the program?**
+
+```python
+print(17 // 5, 17 % 5, 17 / 5)
+```
+
+A. `3 2 3`  
+B. `3 2 3.4`  
+C. `3.4 2 3`  
+D. `3 3 3.4`  
+E. `3.0 2.0 3.4`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** `//` is floor division (`3`), `%` is the remainder (`2`) and `/` is true division (`3.4`). Output: `3 2 3.4`.
+:::
+
+**2. What causes the error?**
+
+```python
+celsius = input("Celsius: ")
+print(celsius * 9 / 5 + 32)
+```
+
+A. `input()` cannot be used with a prompt  
+B. `celsius * 9` is not allowed in Python  
+C. `celsius` is a string, so `/ 5` raises a `TypeError`  
+D. `32` must be written as `32.0`  
+E. The variable name `celsius` is a reserved word
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** `input()` always returns a string. `celsius * 9` is legal (it repeats the string), but dividing a string by an integer raises `TypeError: unsupported operand type(s) for /: 'str' and 'int'`. The fix is `celsius = float(input("Celsius: "))`.
+:::
+
+**3. What is the output of the program?**
+
+```python
+print(10 / 2)
+print(10 // 2)
+```
+
+A. `5` and `5`  
+B. `5.0` and `5.0`  
+C. `5` and `5.0`  
+D. `5.0` and `5`  
+E. `2.5` and `2`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**D.** `/` always returns a float, so `10 / 2` is `5.0`. `//` on two integers returns an integer, so `10 // 2` is `5`.
+:::
+
+**4. What is the output of the program if the user types `5` and then `6`?**
+
+```python
+a = input("a: ")
+b = input("b: ")
+print(a + b)
+```
+
+A. `11`  
+B. `56`  
+C. `11.0`  
+D. `a + b`  
+E. a `TypeError`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Both values are strings, so `+` concatenates them: `"5" + "6"` is `"56"`. To add numbers, convert with `int()` first (which would give `11`).
+:::
+
+**5. What is the output of the program?**
+
+```python
+x = 2 ** 3 + 7 // 2 % 2
+print(x)
+```
+
+A. `9`  
+B. `8`  
+C. `10`  
+D. `12`  
+E. `9.0`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**A.** `2 ** 3` is `8`. `7 // 2` is `3`, and `3 % 2` is `1` (`//` and `%` have the same priority and go left to right). So `8 + 1` is `9`, an `int`.
+:::
+
+**6. What causes the error if the user types `2.5`?**
+
+```python
+n = int(input("n: "))
+print(n / 2)
+```
+
+A. `input()` returned a float  
+B. `int()` cannot convert the text `"2.5"`, so a `ValueError` is raised  
+C. `n / 2` divides by a string  
+D. `print` cannot show a float  
+E. The prompt `"n: "` is invalid
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** `int("2.5")` raises `ValueError: invalid literal for int() with base 10: '2.5'`. Use `float(input("n: "))` for decimal input. If the user types `8`, the program prints `4.0`.
+:::
+
+## Summary
+
+| Topic | Cheat sheet |
+|---|---|
+| Output | `print(a, b)` separates with a space and ends with a new line |
+| Variable names | letters, digits, `_`; not starting with a digit; case-sensitive; no reserved words |
+| Input | `input("prompt")` **always returns `str`** |
+| Conversion | `int(text)` for whole numbers, `float(text)` for decimals; `int("2.5")` fails |
+| `/` | true division, **always `float`**: `10 / 2` is `5.0`, `17 / 5` is `3.4` |
+| `//` | floor division: `17 // 5` is `3`, `-17 // 5` is `-4` |
+| `%` | remainder: `17 % 5` is `2` |
+| `**` | power, right to left: `2 ** 3 ** 2` is `512` |
+| `str * n` | repeats the string (legal), `str + int` is a `TypeError` |
+| Typical errors | `TypeError` (mixing `str` and numbers), `ValueError` (bad conversion), `NameError` (wrong name or case), `SyntaxError` (bad name or syntax) |

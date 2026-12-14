@@ -1,0 +1,701 @@
+# XI. List, Tuple, Dictionary
+
+## Learning objectives
+
+- Create lists, tuples and dictionaries, and explain which of them are mutable.
+- Access elements by index (positive and negative) or by key.
+- Use slicing `data[start:stop:step]` and remember that the stop index is excluded.
+- Change collections with list methods and dictionary updates, and recognise when a tuple refuses to change.
+- Predict the output or the error (`IndexError`, `TypeError`, `ValueError`, `KeyError`) of short programs.
+
+## 1. List
+
+- multiple or collection of items in single variable
+- similar with "array" in other programming language
+- It can contain different type of data (e.g. combination of string and integer)
+- the elements in a list is mutable/changeable
+- syntax:
+
+```python
+list_name = [ value_1, value_2, value_3 ]
+myData = [ "Ferro", "Yudistira", 175 ]
+```
+
+### List index
+
+- a number that indicate position of a certain element of a list
+- The first element in the list count as index 0
+- We can access/use each element in a list by specified its index inside a square brackets[...]
+- Syntax to print second element in a list:
+
+```python
+print(list_name[1])
+print(myData[1])
+```
+
+- We can also do the opposite by count the index from the right (end), in which the last item on the list count as index[-1]
+- So if we want to print the last item in the list, the syntax is:
+
+```python
+print(list_name[-1])
+print(myData[-1])
+```
+
+Example:
+
+```python
+myData = ["Ferro", "Yudistira", 175]
+print(myData[1])
+print(myData[-1])
+```
+
+Output:
+
+```
+Yudistira
+175
+```
+
+### Slicing
+
+- A slice takes a part of a list (or tuple) and returns a new list (or tuple)
+- Syntax: `data[start:stop:step]`
+- `start` is included, but `stop` is **excluded** (the slice stops just before the stop index)
+- If `start` is omitted it starts from the beginning, if `stop` is omitted it goes to the end, and `step` defaults to 1
+
+Index diagram for `data = [5, 10, 15, 20, 25, 30]`:
+
+```text
+value:             5    10    15    20    25    30
+positive index:    0     1     2     3     4     5
+negative index:   -6    -5    -4    -3    -2    -1
+```
+
+```python
+data = [5, 10, 15, 20, 25, 30]
+print(data[1:4])
+print(data[:3])
+print(data[3:])
+print(data[::2])
+print(data[-1])
+print(data[-3:])
+print(data[::-1])
+```
+
+Output:
+
+```
+[10, 15, 20]
+[5, 10, 15]
+[20, 25, 30]
+[5, 15, 25]
+30
+[20, 25, 30]
+[30, 25, 20, 15, 10, 5]
+```
+
+- `data[1:4]` takes index 1, 2, 3 (index 4 is the stop, so it is not included)
+- `data[:3]` takes the first three elements (index 0, 1, 2)
+- `data[3:]` takes everything from index 3 to the end
+- `data[::2]` takes every second element
+- `data[-1]` is a single index (not a slice), so it returns one element, not a list
+- `data[-3:]` takes the last three elements
+- `data[::-1]` with a negative step walks backwards, which reverses the list
+
+A slice never raises an error when it goes beyond the list, it just returns what exists:
+
+```python
+data = [5, 10, 15, 20, 25, 30]
+print(data[1:100])
+print(data[4:2])
+```
+
+Output:
+
+```
+[10, 15, 20, 25, 30]
+[]
+```
+
+### List method
+
+- There are a set of built-in methods that we can use to perform a certain task with a list in Python.
+- Some of them are append(), insert(), extend(), remove(), and pop()
+- append(): adds item/value at the end of the list
+
+```python
+list_name.append(value)
+```
+
+- insert(): adds item/value at a certain position
+
+```python
+list_name.insert(1, value)
+```
+
+- extend(): adds a list at the end of another list
+
+```python
+list_name_1.extend(list_name_2)
+list_name_1.extend( [ item1, item2, item3 ] )
+```
+
+- remove(): removes the first item with the specified value
+
+```python
+list_name.remove(value)
+```
+
+- pop(): remove a certain element with specified index. Without argument, it removes the last item
+
+```python
+list_name.pop(index)
+list_name.pop()
+```
+
+Example (each line changes the same list):
+
+```python
+myData = ["Ferro", "Yudistira", 175]
+myData.append("UI")
+print(myData)
+myData.insert(1, "Budi")
+print(myData)
+myData.extend([1, 2])
+print(myData)
+myData.remove("Budi")
+print(myData)
+print(myData.pop())
+print(myData.pop(0))
+print(myData)
+```
+
+Output:
+
+```
+['Ferro', 'Yudistira', 175, 'UI']
+['Ferro', 'Budi', 'Yudistira', 175, 'UI']
+['Ferro', 'Budi', 'Yudistira', 175, 'UI', 1, 2]
+['Ferro', 'Yudistira', 175, 'UI', 1, 2]
+2
+Ferro
+['Yudistira', 175, 'UI', 1]
+```
+
+## 2. Tuple
+
+- multiple or collection of items in single variable (similar with list)
+- It also can contain different type of data (e.g. combination of string and integer)
+- However, the elements in a tuple is immutable/unchangeable
+- syntax:
+
+```python
+tuple_name = ( value_1, value_2, value_3 )
+myData = ( "Ferro", "Yudistira", 175 )
+```
+
+- Tuple with a single element needs a trailing comma, otherwise it is not a tuple:
+
+```python
+single = (1,)
+```
+
+```python
+print(type((1,)))
+print(type((1)))
+```
+
+Output:
+
+```
+<class 'tuple'>
+<class 'int'>
+```
+
+- The way index work in tuple is the same with list
+- We can access a certain element of tuple by specified its index
+- We can count the index from the left (index [0]) or from the right (index [-1])
+- syntax to print the first and last element in tuple is the following:
+
+```python
+print(tuple_name[0])
+print(tuple_name[-1])
+```
+
+- Slicing works the same way as in a list, and returns a tuple
+
+### Unpacking and immutability
+
+- Unpacking assigns each element of a tuple to its own variable, in order
+- The number of variables must match the number of elements
+- The elements cannot be changed after the tuple is created
+
+```python
+titik = (3.0, 4.0, 5.0)
+x, y, z = titik
+print(x, y, z)
+print(titik[1:])
+x = 9.0
+print(titik)
+titik[0] = 4.0
+```
+
+Output:
+
+```
+3.0 4.0 5.0
+(4.0, 5.0)
+(3.0, 4.0, 5.0)
+Traceback (most recent call last):
+  File "titik.py", line 7, in <module>
+    titik[0] = 4.0
+    ~~~~~^^^
+TypeError: 'tuple' object does not support item assignment
+```
+
+- `x, y, z = titik` copies the values into three separate variables
+- `x = 9.0` only rebinds the variable `x`; the tuple `titik` is not affected (the reverse is also true: x, y and z are independent copies of the numbers)
+- `titik[0] = 4.0` tries to change the tuple itself, so Python raises `TypeError`
+
+Unpacking into the wrong number of variables raises `ValueError`:
+
+```python
+titik = (3.0, 4.0, 5.0)
+a, b = titik
+```
+
+Output:
+
+```
+Traceback (most recent call last):
+  File "titik2.py", line 2, in <module>
+    a, b = titik
+    ^^^^
+ValueError: too many values to unpack (expected 2, got 3)
+```
+
+## 3. Dictionary
+
+- collection that store data in the form of key : value pairs
+- Hence, we need to specify the key for each value instead of numbered index on list and tuple
+- Elements of dictionary is mutable/changeable
+- Syntax for dictionary in Python:
+
+```python
+myDictionary = {key1 : value1, key2 : value2, key3 : value3}
+myData = {"first" : "Ferro", "last": "Yudistira", "height": 175}
+```
+
+- Access a value by its key:
+
+```python
+print(myData["first"])
+```
+
+- Add a new key, or update the value of an existing key:
+
+```python
+myData["age"] = 20
+myData["height"] = 180
+```
+
+- get(): access a value by key, returns None (no error) if the key does not exist
+
+```python
+myData.get("first")
+```
+
+- keys(), values(), items(): get all keys, all values, or all key-value pairs
+
+```python
+myData.keys()
+myData.values()
+myData.items()
+```
+
+### Updating a dictionary
+
+- Assigning to an existing key changes its value
+- Assigning to a new key adds a new pair
+- The old value can be used to compute the new one: `d['rpm'] = d['rpm'] + 50`
+
+```python
+mesin = {"merk": "Honda", "rpm": 1000}
+mesin["rpm"] = 1200
+print(mesin)
+mesin["warna"] = "merah"
+print(mesin)
+mesin["rpm"] = mesin["rpm"] + 50
+print(mesin)
+print(mesin.get("tahun"))
+print(mesin.keys())
+print(mesin.values())
+print(mesin.items())
+```
+
+Output:
+
+```
+{'merk': 'Honda', 'rpm': 1200}
+{'merk': 'Honda', 'rpm': 1200, 'warna': 'merah'}
+{'merk': 'Honda', 'rpm': 1250, 'warna': 'merah'}
+None
+dict_keys(['merk', 'rpm', 'warna'])
+dict_values(['Honda', 1250, 'merah'])
+dict_items([('merk', 'Honda'), ('rpm', 1250), ('warna', 'merah')])
+```
+
+Reading a missing key with square brackets raises `KeyError`, while `get()` returns `None`:
+
+```python
+mesin = {"merk": "Honda", "rpm": 1250, "warna": "merah"}
+print(mesin["tahun"])
+```
+
+Output:
+
+```
+Traceback (most recent call last):
+  File "mesin.py", line 2, in <module>
+    print(mesin["tahun"])
+          ~~~~~^^^^^^^^^
+KeyError: 'tahun'
+```
+
+## Common pitfalls
+
+::: {.callout-warning}
+### Off-by-one on the slice stop
+
+The stop index is excluded. `data[1:4]` gives three elements (index 1, 2, 3), not four. The number of elements is `stop - start`. To include the element at index 4, write `data[1:5]`.
+:::
+
+::: {.callout-warning}
+### IndexError for a single index, but never for a slice
+
+With `data = [5, 10, 15, 20, 25, 30]`, the valid indices are 0 to 5 (and -1 to -6). A single out-of-range index raises an error, while a slice silently returns what exists.
+
+```python
+data = [5, 10, 15, 20, 25, 30]
+print(data[2:10])
+print(data[6])
+```
+
+Output:
+
+```
+[15, 20, 25, 30]
+Traceback (most recent call last):
+  File "idx.py", line 3, in <module>
+    print(data[6])
+          ~~~~^^^
+IndexError: list index out of range
+```
+:::
+
+::: {.callout-warning}
+### A tuple cannot be changed
+
+`titik[0] = 4.0` raises `TypeError: 'tuple' object does not support item assignment`. Changing a separate variable such as `x` never changes the tuple either. If you need to change the data, use a list.
+:::
+
+::: {.callout-warning}
+### Wrong number of variables when unpacking
+
+`a, b = titik` with a 3-element tuple raises `ValueError: too many values to unpack (expected 2, got 3)`. The number of variables must equal the number of elements.
+:::
+
+::: {.callout-warning}
+### Missing key and the one-element tuple
+
+`d["tahun"]` raises `KeyError` when the key does not exist; use `d.get("tahun")` to get `None` instead. Also, `(1)` is just the integer 1; a one-element tuple needs the trailing comma: `(1,)`.
+:::
+
+## 4. Exercise 1
+
+- Ask for a personal data, which consist of: first name, last/family name, date of birth (date and month), and status (student/guest). Do this for two person
+- Compile all data for each person into one list (separate list for person 1 & 2)
+- Access the list and compare the data based on these following condition:
+    - Check whether the first letter from both first and last/family name of both person is the same or not
+        - If both the same, display: "Your name are 100% match"
+        - If only first or last name, display: "Your name are 50% match"
+    - Check whether the date of birth is the same or not
+        - If the date is the same, display: "Both of you were born on (the date)"
+        - If the date is different, display the message to tell the difference
+    - Check whether the status is the same or not
+        - If the status is the same (student), display: "Both of you are student at Universitas Indonesia"
+        - If the status is different, display the message to tell the difference
+    - If all data (name, date of birth, status) is the same, display: "You are destiny to be a best friend". If it is not, then display: "You are still friend"
+
+```python
+# 1. Input personal data for Person 1
+print("--- Person 1 ---")
+first_name_1 = input("First name: ").strip()
+last_name_1 = input("Last/family name: ").strip()
+dob_1 = input("Date of birth (date and month): ").strip()
+status_1 = input("Status (student/guest): ").strip()
+
+# 1. Input personal data for Person 2
+print("\n--- Person 2 ---")
+first_name_2 = input("First name: ").strip()
+last_name_2 = input("Last/family name: ").strip()
+dob_2 = input("Date of birth (date and month): ").strip()
+status_2 = input("Status (student/guest): ").strip()
+
+# 2. Compile data into separate lists
+person_1 = [first_name_1, last_name_1, dob_1, status_1]
+person_2 = [first_name_2, last_name_2, dob_2, status_2]
+
+print("\n--- Comparison Results ---")
+
+# 3a. Compare first letters of first name and last name
+# Assumption: "name match" = matching initials (used for the final 'best friend' check)
+# [:1] gives "" for an empty name (no error); lower() makes it case-insensitive
+f1, f2 = person_1[0][:1].lower(), person_2[0][:1].lower()
+l1, l2 = person_1[1][:1].lower(), person_2[1][:1].lower()
+first_initial_match = f1 != "" and f1 == f2
+last_initial_match = l1 != "" and l1 == l2
+
+if first_initial_match and last_initial_match:
+    print("Your name are 100% match")
+    name_match = True
+elif first_initial_match or last_initial_match:
+    print("Your name are 50% match")
+    name_match = False
+else:
+    print("Your name are 0% match")
+    name_match = False
+
+# 3b. Compare date of birth
+if person_1[2].lower() == person_2[2].lower():
+    print(f"Both of you were born on {person_1[2]}")
+    dob_match = True
+else:
+    print(f"Your date of birth is different ({person_1[2]} vs {person_2[2]})")
+    dob_match = False
+
+# 3c. Compare status
+if person_1[3].lower() == person_2[3].lower():
+    if person_1[3].lower() == "student":
+        print("Both of you are student at Universitas Indonesia")
+    else:
+        print("Both of you are guest")
+    status_match = True
+else:
+    print(f"Your status is different ({person_1[3]} vs {person_2[3]})")
+    status_match = False
+
+# 3d. Check if all data matches
+if name_match and dob_match and status_match:
+    print("You are destiny to be a best friend")
+else:
+    print("You are still friend")
+```
+
+## 5. Exercise 2
+
+Import random (built-in module to generate random number):
+
+```python
+import random
+
+random.randint(a, b)
+```
+
+- random.randint(a, b) gives a random integer from a to b (both included)
+
+Task:
+
+- Ask for a customer data, which consist of: name, date of birth, month of birth. Compile all the data into one dictionary and display the data
+- Access the customer dictionary and check the date of birth
+    - if it is an odd number then assign status as an "odd customer"
+    - if it is an even number then assign status as an "even customer"
+    - Add the status to the customer dictionary and display the updated data
+- Generate a random number (e.g. from 1 to 4). Compare/evaluate the random number and customer status
+    - If the random number and the status is an even number:
+        - The even customer get a 30% discount
+        - Add the discount to the customer dictionary
+        - Display the message to inform about the lucky random number and the discount
+    - If the random number and the status is an odd number
+        - The odd customer get a 30% discount
+        - Add the discount to the customer dictionary
+        - Display the message to inform about the lucky random number and the discount
+    - If the random number and status do not match
+        - The customer get a 0 discount
+        - Add the discount to the customer dictionary
+        - Display the message
+
+```python
+import random
+
+# 1. Ask for customer data and compile into a dictionary
+name = input("Enter customer name: ")
+dob = int(input("Enter date of birth (1-31): "))
+mob = input("Enter month of birth: ")
+
+customer = {
+    "name": name,
+    "date_of_birth": dob,
+    "month_of_birth": mob
+}
+
+print("\n--- Customer Data ---")
+print(customer)
+
+# 2. Check if date of birth is odd or even, then update dictionary
+if customer["date_of_birth"] % 2 == 0:
+    customer["status"] = "even customer"
+else:
+    customer["status"] = "odd customer"
+
+print("\n--- Updated Customer Data ---")
+print(customer)
+
+# 3. Generate a random number from 1 to 4 and evaluate against status
+lucky_number = random.randint(1, 4)
+print(f"\nGenerated lucky number: {lucky_number}")
+
+# discount is stored as a number (0.3 / 0) and printed as a percentage
+if lucky_number % 2 == 0 and customer["status"] == "even customer":
+    customer["discount"] = 0.3
+    print(f"Congratulations! The lucky number {lucky_number} is even, matching your status. You get a {customer['discount']:.0%} discount!")
+elif lucky_number % 2 != 0 and customer["status"] == "odd customer":
+    customer["discount"] = 0.3
+    print(f"Congratulations! The lucky number {lucky_number} is odd, matching your status. You get a {customer['discount']:.0%} discount!")
+else:
+    customer["discount"] = 0
+    print(f"Sorry, the lucky number {lucky_number} does not match your status ({customer['status']}). You get a {customer['discount']:.0%} discount.")
+
+print("\n--- Final Customer Data ---")
+print(customer)
+```
+
+## Self-check
+
+**Question 1.** What is the output of this program?
+
+```python
+data = [5, 10, 15, 20, 25, 30]
+print(data[::2][1:])
+```
+
+- A. `[10, 20, 30]`
+- B. `[15, 25]`
+- C. `[5, 15, 25]`
+- D. `[10, 15, 20, 25]`
+- E. `IndexError`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** `data[::2]` is `[5, 15, 25]`. Then `[1:]` starts from index 1 of that new list, which gives `[15, 25]`.
+:::
+
+**Question 2.** What is the output of this program?
+
+```python
+data = [5, 10, 15, 20, 25, 30]
+print(data[1:4])
+print(data[-3:])
+```
+
+- A. `[10, 15, 20, 25]` and `[20, 25, 30]`
+- B. `[10, 15, 20]` and `[20, 25, 30]`
+- C. `[10, 15, 20]` and `[15, 20, 25]`
+- D. `[5, 10, 15]` and `[20, 25, 30]`
+- E. `[10, 15]` and `[25, 30]`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** The stop index 4 is excluded, so `data[1:4]` is `[10, 15, 20]`. `data[-3:]` is the last three elements, `[20, 25, 30]`.
+:::
+
+**Question 3.** What is the output of this program?
+
+```python
+d = {"rpm": 1000}
+d["rpm"] = d["rpm"] + 50
+d["gear"] = 3
+print(d)
+```
+
+- A. `{'rpm': 1000, 'gear': 3}`
+- B. `{'rpm': 50, 'gear': 3}`
+- C. `{'rpm': 1050, 'gear': 3}`
+- D. `{'rpm': 1050}`
+- E. `KeyError`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** The first assignment replaces the old value 1000 by 1000 + 50 = 1050. The second assignment adds the new key `gear`.
+:::
+
+**Question 4.** What happens when this code runs?
+
+```python
+titik = (3.0, 4.0, 5.0)
+x, y, z = titik
+x = 9.0
+print(titik[0], x)
+```
+
+- A. It prints `9.0 9.0`
+- B. It prints `3.0 9.0`
+- C. It prints `3.0 3.0`
+- D. `TypeError`, because a tuple cannot be unpacked
+- E. `ValueError`, because x is changed
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** `x = 9.0` only changes the variable `x`. The tuple is untouched, so `titik[0]` is still `3.0`. (Writing `titik[0] = 9.0` instead would raise `TypeError: 'tuple' object does not support item assignment`.)
+:::
+
+**Question 5.** What is the output of this program?
+
+```python
+nums = [1, 2, 3]
+nums.append(4)
+nums.insert(0, 0)
+nums.pop()
+print(nums)
+```
+
+- A. `[0, 1, 2, 3, 4]`
+- B. `[1, 2, 3]`
+- C. `[0, 1, 2, 3]`
+- D. `[1, 2, 3, 4]`
+- E. `[4, 1, 2, 3]`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** After `append(4)` the list is `[1, 2, 3, 4]`; `insert(0, 0)` gives `[0, 1, 2, 3, 4]`; `pop()` removes the last item (4).
+:::
+
+**Question 6.** What happens when this code runs?
+
+```python
+data = [5, 10, 15, 20, 25, 30]
+print(data[2:10])
+print(data[6])
+```
+
+- A. It prints `[15, 20, 25, 30]`, then raises `IndexError`
+- B. It raises `IndexError` on the first print
+- C. It prints `[15, 20, 25, 30]` and `None`
+- D. It prints `[15, 20, 25, 30]` and `30`
+- E. It prints `[]` and then raises `IndexError`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**A.** A slice that goes beyond the end just returns the existing elements. A single index 6 does not exist (valid: 0 to 5), so `IndexError: list index out of range` is raised.
+:::
+
+## Summary
+
+| Item | List | Tuple | Dictionary |
+|---|---|---|---|
+| Syntax | `[1, 2, 3]` | `(1, 2, 3)` | `{"a": 1}` |
+| Mutable | yes | no | yes |
+| Access | `x[0]`, `x[-1]` | `x[0]`, `x[-1]` | `x["key"]` |
+| Slicing | yes | yes | no |
+
+- Slice: `data[start:stop:step]`, the stop index is excluded. `data[1:4]` is index 1, 2, 3.
+- Omitted parts: `data[:3]` first three, `data[3:]` from index 3, `data[::2]` every second, `data[::-1]` reversed.
+- Single index out of range raises `IndexError`; a slice never raises.
+- List methods: `append(v)` at the end, `insert(i, v)` at position, `extend(list)` add many, `remove(v)` first match, `pop()` / `pop(i)` remove and return.
+- Tuple: unpacking `x, y, z = t` needs the right number of variables (`ValueError` otherwise); `t[0] = v` raises `TypeError`; one element needs a comma `(1,)`.
+- Dictionary: `d[k] = v` updates or adds, `d[k] = d[k] + 50` uses the old value, `d.get(k)` returns `None` if missing, `d[k]` raises `KeyError`.
+- `keys()`, `values()`, `items()` return all keys, values, or pairs.

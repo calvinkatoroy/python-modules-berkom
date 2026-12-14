@@ -1,0 +1,350 @@
+# Flowchart & Pseudocode
+
+## Learning objectives
+
+- Name the four basic flowchart symbols and say what each one is used for.
+- Explain why only a decision diamond can branch, and draw a compound condition as ONE diamond.
+- Write and read pseudocode with `SET`, `INPUT`, `OUTPUT`, `IF/THEN`, `ELSE IF`, `ELSE`, `FOR setiap ... IN ... / ENDFOR`, `WHILE ... ENDWHILE`.
+- Translate pseudocode to Python and trace it step by step.
+- Tell separate `IF` statements apart from an `IF / ELSE IF / ELSE` chain.
+
+## Flowchart symbols
+
+| Symbol | Shape | Use | Branches out? |
+|---|---|---|---|
+| Terminal | rounded / oval | `Start`, `End` | no |
+| Process | rectangle | a calculation or assignment (`SET total = total + x`) | no (one exit) |
+| Input / Output | parallelogram | `INPUT a`, `OUTPUT result` | no (one exit) |
+| Decision | diamond | a yes/no question (`a > b ?`) | **yes**, 2 exits (Yes / No) |
+
+Rules: one Start, at least one End; arrows show the flow; **only a decision diamond has more than one outgoing arrow**. A process or input box never "chooses" a path.
+
+### Compound condition = one diamond
+
+"Stop the conveyor if the sensor detects an object OR speed > 2." The `OR` lives *inside* a single diamond. Both outcomes of "Yes" go to the same single Stop process.
+
+```{mermaid}
+flowchart TD
+    A([Start]) --> B[/INPUT sensor, speed/]
+    B --> C{sensor detects object<br/>OR speed > 2 ?}
+    C -- Yes --> D[Stop conveyor]
+    C -- No --> E[Keep running]
+    D --> F([End])
+    E --> F
+```
+
+Do NOT draw two diamonds with two separate Stop boxes for this; the question is one test with one answer.
+
+```python
+sensor_detects = False
+speed = 3
+if sensor_detects or speed > 2:
+    print("Stop")
+else:
+    print("Run")
+```
+
+Output:
+
+```
+Stop
+```
+
+### Max of two (decision)
+
+```{mermaid}
+flowchart TD
+    A([Start]) --> B[/INPUT a, b/]
+    B --> C{a > b ?}
+    C -- Yes --> D[/OUTPUT a/]
+    C -- No --> E[/OUTPUT b/]
+    D --> F([End])
+    E --> F
+```
+
+```python
+a = 7
+b = 12
+if a > b:
+    print("max =", a)
+else:
+    print("max =", b)
+```
+
+Output:
+
+```
+max = 12
+```
+
+### Loop
+
+A loop is a diamond whose "Yes" arrow goes back up. Sum of 1 to 4:
+
+```{mermaid}
+flowchart TD
+    A([Start]) --> B[SET total = 0<br/>SET count = 1]
+    B --> C{count <= 4 ?}
+    C -- Yes --> D[SET total = total + count<br/>SET count = count + 1]
+    D --> C
+    C -- No --> E[/OUTPUT total/]
+    E --> F([End])
+```
+
+```python
+count = 1
+total = 0
+while count <= 4:
+    total = total + count
+    count = count + 1
+print(total)
+```
+
+Output:
+
+```
+10
+```
+
+## Pseudocode conventions
+
+| Pseudocode | Python |
+|---|---|
+| `SET x = 5` | `x = 5` |
+| `INPUT x` | `x = input()` (or a given value) |
+| `OUTPUT x` | `print(x)` |
+| `IF c THEN ... ELSE IF c2 THEN ... ELSE ...` | `if c: ... elif c2: ... else: ...` |
+| `FOR setiap t IN temps ... ENDFOR` | `for t in temps:` |
+| `WHILE c ... ENDWHILE` | `while c:` |
+
+Pseudocode:
+
+```
+SET temps = [31, 45, 28, 52]
+SET hot = 0
+FOR setiap t IN temps
+    IF t > 40 THEN
+        SET hot = hot + 1
+    ENDIF
+ENDFOR
+OUTPUT hot
+```
+
+Python:
+
+```python
+temps = [31, 45, 28, 52]
+hot = 0
+for t in temps:
+    if t > 40:
+        hot = hot + 1
+print(hot)
+```
+
+Output:
+
+```
+2
+```
+
+## Separate IFs vs an IF / ELSE IF / ELSE chain
+
+Classify a battery voltage: `>= 12.0` PENUH, `10.0` up to (not including) `12.0` SEDANG, otherwise LEMAH.
+
+**Chain (correct):** after one branch runs, the rest are skipped.
+
+```python
+v = 12.5
+if v >= 12.0:
+    print("PENUH")
+elif v >= 10.0:
+    print("SEDANG")
+else:
+    print("LEMAH")
+```
+
+Output:
+
+```
+PENUH
+```
+
+**Separate IFs (bug):** every `IF` is tested independently, and the `ELSE` attaches only to the last one.
+
+```python
+v = 12.5
+if v >= 12.0:
+    print("PENUH")
+if v >= 10.0:
+    print("SEDANG")
+else:
+    print("LEMAH")
+```
+
+Output:
+
+```
+PENUH
+SEDANG
+```
+
+`12.5` satisfies both `>= 12.0` and `>= 10.0`, so two lines print.
+
+## Tracing: average of a list
+
+```
+SET data = [10, 20, 30, 40]
+SET total = 0
+SET count = 0
+FOR setiap x IN data
+    SET total = total + x
+    SET count = count + 1
+ENDFOR
+SET average = total / count
+OUTPUT average
+```
+
+| x | total | count |
+|---|---|---|
+| (start) | 0 | 0 |
+| 10 | 10 | 1 |
+| 20 | 30 | 2 |
+| 30 | 60 | 3 |
+| 40 | 100 | 4 |
+
+`average = 100 / 4`.
+
+```python
+data = [10, 20, 30, 40]
+total = 0
+count = 0
+for x in data:
+    total = total + x
+    count = count + 1
+    print(x, total, count)
+average = total / count
+print(average)
+```
+
+Output:
+
+```
+10 10 1
+20 30 2
+30 60 3
+40 100 4
+25.0
+```
+
+The result is `25.0`, not `25`: `/` always returns a float in Python.
+
+## Common pitfalls
+
+::: {.callout-warning}
+**Two Stop boxes for one OR.** "A OR B" is one decision diamond with the OR inside, not two diamonds feeding duplicate Stop processes.
+:::
+
+::: {.callout-warning}
+**Branching from a process box.** Only a diamond may have two exits. A rectangle or parallelogram has exactly one outgoing arrow.
+:::
+
+::: {.callout-warning}
+**Separate IFs where a chain is needed.** Overlapping ranges (`>= 12` and `>= 10`) make several branches fire. Use `ELSE IF` for mutually exclusive classes.
+:::
+
+::: {.callout-warning}
+**Forgetting to update the loop variable.** A `WHILE count <= 4` without `SET count = count + 1` never ends.
+:::
+
+::: {.callout-warning}
+**Expecting an integer from `/`.** `100 / 4` is `25.0`; use `//` only if a whole number is wanted.
+:::
+
+## Self-check
+
+**Q1.** A conveyor must stop when "sensor detects object OR speed > 4". Which flowchart element holds this test?
+
+A. Two parallelograms, one per condition
+B. One process rectangle containing the OR
+C. One decision diamond containing the OR, leading to a single Stop process
+D. Two decision diamonds, each with its own Stop process
+E. A terminal oval
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** A compound condition is one question, so one diamond; only a diamond branches. (D duplicates the Stop; B and A cannot branch.)
+:::
+
+**Q2.** What is the output?
+
+```
+SET d = [6, 9, 12, 15]
+SET total = 0
+SET count = 0
+FOR setiap x IN d
+    SET total = total + x
+    SET count = count + 1
+ENDFOR
+OUTPUT total / count
+```
+
+A. 10  B. 10.5  C. 42  D. 4  E. 42.0
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** total = 42, count = 4, and `42 / 4` is `10.5` (verified by running the Python equivalent: `42 4 10.5`).
+:::
+
+**Q3.** With these separate IF statements, what is printed for `v = 11.5`?
+
+```python
+v = 11.5
+if v >= 12.0:
+    print("PENUH")
+if v >= 10.0:
+    print("SEDANG")
+if v >= 8.0:
+    print("LEMAH")
+```
+
+A. SEDANG  B. PENUH  C. SEDANG then LEMAH  D. LEMAH  E. Nothing
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** `11.5 >= 12.0` is false; `11.5 >= 10.0` and `11.5 >= 8.0` are both true, so two lines print: `SEDANG`, `LEMAH`. An `ELSE IF` chain would print only `SEDANG`.
+:::
+
+**Q4.** Which pseudocode correctly prints exactly one label for any voltage?
+
+A. three separate `IF`s with `>= 12.0`, `>= 10.0`, `>= 0`
+B. `IF >= 12.0 ... ELSE IF >= 10.0 ... ELSE ...`
+C. `IF >= 10.0 ... ELSE IF >= 12.0 ... ELSE ...` and expect PENUH for 12.5
+D. `WHILE v >= 12.0 ...`
+E. `FOR setiap v IN 12.0 ...`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** A chain stops after the first true test, ordered from the strictest bound. In C, `12.5 >= 10.0` matches first, so SEDANG would print instead of PENUH.
+:::
+
+**Q5.** What is printed?
+
+```python
+x = 5
+if x > 3: print("A")
+elif x > 1: print("B")
+if x > 4: print("C")
+```
+
+A. A  B. A then C  C. A, B, C  D. C  E. B
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** The first `if/elif` is one chain: `x > 3` is true, so `A` prints and `elif` is skipped. The last `if` is separate and `5 > 4` is true, so `C` prints. Output: `A` then `C`.
+:::
+
+## Summary
+
+| Topic | Remember |
+|---|---|
+| Symbols | oval = Start/End, rectangle = process, parallelogram = INPUT/OUTPUT, diamond = decision |
+| Branching | only a diamond has 2 exits (Yes / No) |
+| Compound condition | ONE diamond with `OR` / `AND` inside; one Stop process |
+| Chain vs separate | `ELSE IF` = mutually exclusive; separate `IF`s all run (12.5 gives PENUH and SEDANG) |
+| Loops | `FOR setiap ... IN ... ENDFOR` = `for`; `WHILE ... ENDWHILE` = `while` |
+| Average | `total / count`; `[10,20,30,40]` gives `25.0` |

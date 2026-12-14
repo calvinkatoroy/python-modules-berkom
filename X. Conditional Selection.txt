@@ -1,0 +1,132 @@
+X. Conditional Selection
+1. It is a way to run/execute (or skip) a block of codes based on a certain condition
+
+2. Comparison Operator
+- more than: a > b
+- less than: a < b
+- equal to: a == b
+- not equal to: a != b
+- more than or equal: a >= b
+- less than or equal: a <= b
+
+3. structure
+if [condition]:
+# if condition met break (go to next block), if false go to elif or else
+elif [condition]:
+# if condition met break (go to next block), if false go to else
+else :
+# if all condition is false
+
+we can also use these structure
+[task1] if [condition1] else [task2] if [condition2] else [task3] if [condition3]
+
+4. and & or
+we can use and & or if there should be both (and) or either (or) conditions met
+
+5. Exercise 1
+Write a program to calculate the total cost that should be pay when a person
+purchase a furniture, which include
+1. Furniture price and weight
+2. Tax
+a. price >= 15.000.000 (10%)
+b. price >= 10.000.000 (7,5%)
+c. price < 10.000.000 (5%)
+3. Shipping cost
+a. weight >= 30 kg = Rp. 200.000
+b. weight >= 20 kg = Rp. 150.000
+c. weight < 20 kg = Rp. 100.000
+4. Discount
+a. 5% discount for price >= Rp. 20.000.000 and weight >= 40 kg
+b. 3% discount for price >= Rp. 20.000.000 or weight >= 40 kg
+All data (price, tax, shipping cost, discount) and result (total cost) should be
+displayed/informed to the customer in sentences.
+
+```
+# 1. Input furniture price and weight
+price = float(input("Enter the furniture price (Rp): "))
+weight = float(input("Enter the furniture weight (kg): "))
+
+# 2. Calculate tax based on price
+if price >= 15000000:
+    tax = price * 0.10
+elif price >= 10000000:
+    tax = price * 0.075
+else:
+    tax = price * 0.05
+
+# 3. Calculate shipping cost based on weight
+if weight >= 30:
+    shipping_cost = 200000
+elif weight >= 20:
+    shipping_cost = 150000
+else:
+    shipping_cost = 100000
+
+# 4. Calculate discount based on price and weight
+if price >= 20000000 and weight >= 40:
+    discount = price * 0.05
+elif price >= 20000000 or weight >= 40:
+    discount = price * 0.03
+else:
+    discount = 0
+
+# Calculate final total cost
+total_cost = price + tax + shipping_cost - discount
+
+# Display all details to the customer in sentences
+print("\n--- Purchase Summary ---")
+print(f"The base price of the furniture is Rp. {price:,.2f}.")
+print(f"The applicable tax for your purchase is Rp. {tax:,.2f}.")
+print(f"Based on a weight of {weight} kg, the shipping cost is Rp. {shipping_cost:,.2f}.")
+print(f"You received a discount of Rp. {discount:,.2f}.")
+print(f"The final total cost you need to pay is Rp. {total_cost:,.2f}.")
+```
+
+6. Exercise 2
+Write a program to check the data for a person that want to register to the
+computing club. The program should able to:
+1. Ask for the data (full name, status (guest or student), and age)
+2. Evaluate the data to check whether the person is eligible to register as a
+new member or not. The condition to be count as eligible is the person
+should be a student and older than 21
+3. If the person is eligible, display the message that they are eligible, and
+then ask to enter the username and password. The condition for
+username and password is
+a. username: the first letter of the username should be the same with
+the full name
+b. password: the password should be at least eight (8) character
+c. Both condition should be fulfilled, if it is not, display the message
+to correct the mistake
+4. If the person is not eligible, then display the message
+
+```
+# 1. Ask for applicant data
+full_name = input("Enter your full name: ").strip()
+status = input("Enter your status (guest or student): ").strip().lower()
+age = int(input("Enter your age: "))
+
+# 2. Check eligibility (must be a student and older than 21)
+if status == "student" and age > 21:
+    print("You are eligible to register as a new member of the computing club.")
+
+    # 3. Ask for username and password
+    username = input("Enter your username: ").strip()
+    password = input("Enter your password: ")
+
+    # Check username (first letter matches full name) and password (at least 8 characters)
+    valid_username = len(username) > 0 and len(full_name) > 0 and username[0].lower() == full_name[0].lower()
+    valid_password = len(password) >= 8
+
+    if valid_username and valid_password:
+        print("Registration successful! Welcome to the computing club.")
+    else:
+        print("Registration failed. Please fix the following mistake(s):")
+        if not valid_username:
+            print("- The first letter of your username must match the first letter of your full name.")
+        if not valid_password:
+            print("- Your password must be at least 8 characters long.")
+
+# 4. Display message if not eligible
+else:
+    print("Sorry, you are not eligible to register. Only students older than 21 can join.")
+```

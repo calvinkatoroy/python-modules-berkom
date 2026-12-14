@@ -1,0 +1,1001 @@
+# XIV. Object Oriented Programming
+
+A programming paradigm that focuses on using objects and classes to build programs.
+
+## Learning objectives
+
+- Explain the difference between procedural programming and OOP, and name the four pillars of OOP.
+- Define a class with `__init__`, attributes, and methods, and create objects from it.
+- Distinguish what a method **returns** from what it **changes** on the object (`self`).
+- Use inheritance with `super().__init__(...)` and method overriding.
+- Recognise and fix common errors: `AttributeError`, forgetting `self`, forgetting `super().__init__(...)`.
+
+## Procedural vs OOP
+
+**Procedural**
+
+- procedural uses functions
+- there are variables and functions
+- functions operate on data
+
+**OOP**
+
+- oop uses objects
+- an object contains data and code
+- objects operate on their own data and selectively expose it to other objects
+
+## Foundation
+
+- class: blueprint that defines the structure and behavior of the object
+- object: instance of a class with specific attribute values
+- attribute: data owned by an object
+- method: function defined within a class to perform operations on an object
+
+By analogy:
+
+- class: car
+- object: blue car that can perform default car actions
+- attribute: car color, shape, number of wheels
+- method: drive, stop, turn
+
+Minimal example: one class, one object, one attribute, one method.
+
+```python
+class Car:
+    def __init__(self, color):
+        self.color = color      # attribute
+
+    def drive(self):            # method
+        return f"The {self.color} car is driving"
+
+blue_car = Car("blue")          # object (instance of Car)
+print(blue_car.color)
+print(blue_car.drive())
+```
+
+Output:
+
+```
+blue
+The blue car is driving
+```
+
+## Four pillars of OOP
+
+- Encapsulation: wrapping data and object behavior in a single unit.
+- Abstraction: hiding implementation details from users.
+- Inheritance: creating a new class by inheriting the properties of an existing class.
+- Polymorphism: the ability of objects to take on various shapes.
+
+Encapsulation. Data is kept inside the object and changed through methods. Python has no real private attributes; a leading underscore (`_balance`) is a convention meaning "internal, do not touch from outside".
+
+```python
+class Account:
+    def __init__(self, balance):
+        self._balance = balance
+
+    def deposit(self, amount):
+        if amount > 0:
+            self._balance += amount
+
+    def get_balance(self):
+        return self._balance
+```
+
+Using it (this continues the class above). The invalid deposit is ignored, and `_balance` is still reachable from outside, because the underscore is only a convention:
+
+```python
+acc = Account(100)
+acc.deposit(50)
+acc.deposit(-20)       # ignored: amount must be > 0
+print(acc.get_balance())
+print(acc._balance)
+```
+
+Output:
+
+```
+150
+150
+```
+
+Abstraction. The user calls a simple method and does not need to know how it works inside. (For forced abstract methods, see `abc.ABC` and `@abstractmethod`.)
+
+```python
+class CoffeeMachine:
+    def make_coffee(self):  # the only method the user needs
+        self._heat_water()
+        self._brew()
+        print("Coffee is ready")
+
+    def _heat_water(self):
+        pass
+
+    def _brew(self):
+        pass
+```
+
+Using it (continues the class above):
+
+```python
+CoffeeMachine().make_coffee()
+```
+
+Output:
+
+```
+Coffee is ready
+```
+
+Polymorphism. Different classes have the same method name but behave differently. See `drive` and `display_info` in Exercise 2, where `Vehicle`, `Car`, and `Truck` respond differently to the same call.
+
+```python
+class Cat:
+    def speak(self):
+        print("Meow")
+
+class Dog:
+    def speak(self):
+        print("Woof")
+
+for animal in (Cat(), Dog()):
+    animal.speak()  # same call, different behavior
+```
+
+Output:
+
+```
+Meow
+Woof
+```
+
+## Creating a class
+
+```python
+class Car:
+    pass
+```
+
+An empty class already works: calling it creates an object.
+
+```python
+class Car:
+    pass
+
+c = Car()
+print(type(c))
+print(isinstance(c, Car))
+```
+
+Output:
+
+```
+<class '__main__.Car'>
+True
+```
+
+## Adding attributes and methods to a class
+
+- `__init__`: a special method called a constructor. Called when a new object is created
+- `self`: a reference to the current object. Used to access class attributes and methods
+
+example:
+
+```python
+class Rectangle:
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+
+rectangle1 = Rectangle(5, 3)
+area = rectangle1.area()
+perimeter = rectangle1.perimeter()
+print(f"Area: {area}, Perimeter: {perimeter}")
+```
+
+Output:
+
+```
+Area: 15, Perimeter: 16
+```
+
+## What a method returns vs what it changes
+
+A method can do two different things, and they are independent:
+
+- **Return value**: what the call evaluates to (`return ...`). If there is no `return`, the call evaluates to `None`. It only shows up on screen if you `print` it.
+- **Side effect**: what the method changes on the object (`self.attribute = ...`). It stays on the object after the call, whether or not you print anything.
+
+| Method does... | The call evaluates to | The object afterwards |
+|---|---|---|
+| `self.x = 1` and no `return` | `None` | `x` is changed |
+| `return 1` and no assignment | `1` | unchanged |
+| both | the returned value | `x` is changed |
+
+Trace example (an exam-style `Konveyor` class). `jalankan(kecepatan)` sets `self.berjalan = True` **and** returns a string when `kecepatan <= self.kecepatan_max`. Otherwise it only returns a message and leaves `berjalan` as `False`.
+
+```python
+class Konveyor:
+    def __init__(self, kecepatan_max):
+        self.kecepatan_max = kecepatan_max
+        self.berjalan = False
+
+    def jalankan(self, kecepatan):
+        if kecepatan <= self.kecepatan_max:
+            self.berjalan = True                       # CHANGES the object
+            return f"Konveyor berjalan pada {kecepatan} m/s"   # RETURNS a value
+        return f"Kecepatan {kecepatan} melebihi batas"         # returns only; berjalan stays False
+```
+
+Case 1: within the limit. Two `print` calls: the first shows the **returned** string, the second shows the **changed** attribute.
+
+```python
+k1 = Konveyor(3.0)
+print(k1.jalankan(2.5))
+print(k1.berjalan)
+```
+
+Output:
+
+```
+Konveyor berjalan pada 2.5 m/s
+True
+```
+
+Case 2: over the limit. The method still returns a string, but it changes nothing.
+
+```python
+k1 = Konveyor(3.0)
+print(k1.jalankan(3.5))
+print(k1.berjalan)
+```
+
+Output:
+
+```
+Kecepatan 3.5 melebihi batas
+False
+```
+
+Case 3: order matters. Evaluating `k1.berjalan` **before** the call shows the old state.
+
+```python
+k1 = Konveyor(3.0)
+print(k1.berjalan)         # before the call
+print(k1.jalankan(2.5))
+print(k1.berjalan)         # after the call
+```
+
+Output:
+
+```
+False
+Konveyor berjalan pada 2.5 m/s
+True
+```
+
+Case 4: the change happens even if you never print the return value.
+
+```python
+k1 = Konveyor(3.0)
+k1.jalankan(2.5)           # return value thrown away
+print(k1.berjalan)
+```
+
+Output:
+
+```
+True
+```
+
+Case 5: a method with no `return` evaluates to `None`.
+
+```python
+class Lamp:
+    def turn_on(self):
+        self.on = True       # changes the object, returns nothing
+
+lamp = Lamp()
+result = lamp.turn_on()
+print(result)
+print(lamp.on)
+```
+
+Output:
+
+```
+None
+True
+```
+
+## Inheritance
+
+Inheritance allows a child class to inherit the attributes and methods of a parent class. `super()` returns the parent class, so `super().__init__(...)` runs the parent's constructor and the child only adds its own attributes.
+
+```python
+class Parent:
+    def __init__(self, attribute):
+        self.attribute = attribute
+
+class Child(Parent):
+    def __init__(self, attribute, additional_attribute):
+        super().__init__(attribute)
+        self.additional_attribute = additional_attribute
+```
+
+Using it (continues the classes above):
+
+```python
+c = Child("from parent", "own")
+print(c.attribute)
+print(c.additional_attribute)
+```
+
+Output:
+
+```
+from parent
+own
+```
+
+Method overriding: a child class can redefine a method of the parent with the same name. `super().method()` can still call the parent's version, as `display_info` does in Exercise 2.
+
+```python
+class Animal:
+    def speak(self):
+        print("Some sound")
+
+class Dog(Animal):
+    def speak(self):  # overrides Animal.speak
+        super().speak()
+        print("Woof")
+
+Dog().speak()
+```
+
+Output:
+
+```
+Some sound
+Woof
+```
+
+## Common pitfalls
+
+::: {.callout-warning}
+## Confusing what a method returns with what it changes
+
+`print(obj.method())` shows the **return value** only. It does not show attributes the method changed, and a method without `return` prints `None`. To see the new state, print the attribute (after the call).
+
+```python
+class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def add(self):
+        self.count += 1      # changes the object, returns nothing
+
+c = Counter()
+print(c.add())
+print(c.count)
+```
+
+Output:
+
+```
+None
+1
+```
+
+:::
+
+::: {.callout-warning}
+## AttributeError: calling a method that is not defined
+
+Python looks the name up on the object and its classes. If it is not there (typo, or the method was never written), you get `AttributeError` on that line. The last line of the traceback is shown below (using the `Konveyor` class above).
+
+```python
+k1 = Konveyor(3.0)
+k1.berhenti()
+```
+
+Output:
+
+```
+AttributeError: 'Konveyor' object has no attribute 'berhenti'
+```
+
+:::
+
+::: {.callout-warning}
+## AttributeError: accessing an attribute that was never set in `__init__`
+
+Attributes only exist after something assigns them. If `__init__` does not set it, and no method has run yet that does, reading it fails.
+
+```python
+class Sensor:
+    def __init__(self):
+        self.name = "S1"
+
+    def measure(self):
+        self.value = 42      # only created when measure() runs
+
+s = Sensor()
+print(s.name)
+print(s.value)
+```
+
+Output:
+
+```
+S1
+AttributeError: 'Sensor' object has no attribute 'value'
+```
+
+:::
+
+::: {.callout-warning}
+## Forgetting `self`
+
+Two different mistakes. (1) Leaving `self` out of the method's parameter list: Python still passes the object, so the call fails with `TypeError`.
+
+```python
+class Counter:
+    def add():          # missing self
+        pass
+
+Counter().add()
+```
+
+Output:
+
+```
+TypeError: Counter.add() takes 0 positional arguments but 1 was given
+```
+
+:::
+
+::: {.callout-warning}
+## Forgetting `self.` inside a method
+
+(2) Writing `berjalan = True` instead of `self.berjalan = True` creates a throw-away local variable. There is no error, but the object does not change.
+
+```python
+class Konveyor2:
+    def __init__(self):
+        self.berjalan = False
+
+    def jalankan(self):
+        berjalan = True       # BUG: local variable, not self.berjalan
+
+k = Konveyor2()
+k.jalankan()
+print(k.berjalan)
+```
+
+Output:
+
+```
+False
+```
+
+:::
+
+::: {.callout-warning}
+## Forgetting `super().__init__(...)` in a child class
+
+If the child defines its own `__init__` and does not call the parent's, the parent's attributes are never created. The error appears later, when you use them.
+
+```python
+class Hewan:
+    def __init__(self, nama):
+        self.nama = nama
+
+class Kucing(Hewan):
+    def __init__(self, nama, warna):
+        # super().__init__(nama)  <- forgotten
+        self.warna = warna
+
+c = Kucing("Tom", "abu")
+print(c.warna)
+print(c.nama)
+```
+
+Output:
+
+```
+abu
+AttributeError: 'Kucing' object has no attribute 'nama'
+```
+
+:::
+
+## Exercise 1
+
+- Create a Python program using an object-oriented approach to simulate the behaviour and academic performance of a university student.
+- The attributes are Name, NPM, and Grade. The initial Grade is 50.
+- The available methods are come to class, self-study, doing assignment, practice, play game, watching movie, and cheat.
+- Whenever he comes to class, self-studies, does assignments, or practices, his grade increases by 5 or 10 points (you can decide by yourself).
+- Whenever he plays games or watches movies, the grade is reduced by 10 points.
+- But when he cheats, the grade is set to 0, regardless of the current value.
+
+```python
+class UniversityStudent:
+    def __init__(self, name, npm):
+        self.name = name
+        self.npm = npm
+        self.grade = 50
+
+    def _change_grade(self, delta):
+        # keep the grade within 0..100
+        self.grade = max(0, min(100, self.grade + delta))
+
+    def come_to_class(self):
+        self._change_grade(5)
+        print(f"{self.name} attended the class! Grade increased by 5 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def self_study(self):
+        self._change_grade(10)
+        print(f"{self.name} did self-study! Grade increased by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def do_assignment(self):
+        self._change_grade(10)
+        print(f"{self.name} did the assignment! Grade increased by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def practice(self):
+        self._change_grade(5)
+        print(f"{self.name} practiced! Grade increased by 5 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def play_game(self):
+        self._change_grade(-10)
+        print(f"{self.name} played a game! Grade reduced by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def watch_movie(self):
+        self._change_grade(-10)
+        print(f"{self.name} watched a movie! Grade reduced by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def cheat(self):
+        self.grade = 0
+        print(f"{self.name} cheated! Grade is now 0.")
+
+
+# Main program
+print("Welcome to the University Student Simulator!\n")
+
+name = input("Enter the student's name: ")
+npm = input("Enter the student's NPM: ")
+
+student = UniversityStudent(name, npm)
+print(f"\nStudent {student.name} (NPM: {student.npm}) is ready!")
+
+print("\nChoose an action:")
+print("1. Come to class")
+print("2. Self-study")
+print("3. Do assignment")
+print("4. Practice")
+print("5. Play game")
+print("6. Watch movie")
+print("7. Cheat")
+print("8. Quit")
+
+while True:
+    choice = input("\nYour choice: ")
+
+    if choice == "1":
+        student.come_to_class()
+    elif choice == "2":
+        student.self_study()
+    elif choice == "3":
+        student.do_assignment()
+    elif choice == "4":
+        student.practice()
+    elif choice == "5":
+        student.play_game()
+    elif choice == "6":
+        student.watch_movie()
+    elif choice == "7":
+        student.cheat()
+        print("The student got caught cheating, so the simulation ends here.")
+        break
+    elif choice == "8":
+        break
+    else:
+        print("Invalid choice. Please enter a number between 1 and 8.")
+
+print(f"\nSimulation ended. Final Grade: {student.grade}")
+```
+
+## Exercise 2
+
+Create a Python program using object-oriented programming to simulate a system managing different types of vehicles.
+
+- Design a base class `Vehicle` with attributes such as `vehicle_id`, `brand`, `model`, `mileage`, and `fuel_level`.
+- Create at least two derived classes (e.g., `Car`, `Truck`, `Motorcycle`) with additional unique attributes and methods.
+- Implement functionality such as driving the vehicle (reducing fuel) and refuelling it. You can add others too.
+- Ensure the derived classes demonstrate inheritance.
+
+```python
+class Vehicle:
+    def __init__(self, vehicle_id, brand, model, mileage=0, fuel_level=100):
+        self.vehicle_id = vehicle_id
+        self.brand = brand
+        self.model = model
+        self.mileage = mileage
+        self.fuel_level = fuel_level
+
+    def drive(self, distance):
+        if distance <= 0:
+            print(f"[{self.vehicle_id}] Distance must be greater than 0.")
+            return
+        fuel_needed = distance * 0.1
+        if self.fuel_level >= fuel_needed:
+            self.mileage += distance
+            self.fuel_level -= fuel_needed
+            print(f"[{self.vehicle_id}] {self.brand} {self.model} drove {distance} km. Fuel left: {self.fuel_level:.1f}%")
+        else:
+            print(f"[{self.vehicle_id}] Not enough fuel to drive {distance} km. Current fuel: {self.fuel_level:.1f}%")
+
+    def refuel(self, amount):
+        if amount <= 0:
+            print(f"[{self.vehicle_id}] Fuel amount must be greater than 0.")
+            return
+        self.fuel_level = min(100, self.fuel_level + amount)
+        print(f"[{self.vehicle_id}] Refueled. Current fuel level: {self.fuel_level:.1f}%")
+
+    def display_info(self):
+        print(f"ID: {self.vehicle_id} | {self.brand} {self.model} | Mileage: {self.mileage} km | Fuel: {self.fuel_level:.1f}%")
+
+
+class Car(Vehicle):
+    def __init__(self, vehicle_id, brand, model, num_doors, mileage=0, fuel_level=100):
+        super().__init__(vehicle_id, brand, model, mileage, fuel_level)
+        self.num_doors = num_doors
+
+    def toggle_ac(self):
+        print(f"[{self.vehicle_id}] Air conditioning turned on inside the {self.num_doors}-door {self.brand} {self.model}.")
+
+    def display_info(self):
+        super().display_info()
+        print(f"   Type: Car | Doors: {self.num_doors}")
+
+
+class Truck(Vehicle):
+    def __init__(self, vehicle_id, brand, model, cargo_capacity, mileage=0, fuel_level=100):
+        super().__init__(vehicle_id, brand, model, mileage, fuel_level)
+        self.cargo_capacity = cargo_capacity
+        self.current_load = 0
+
+    def load_cargo(self, weight):
+        if self.current_load + weight <= self.cargo_capacity:
+            self.current_load += weight
+            print(f"[{self.vehicle_id}] Loaded {weight} kg. Current cargo: {self.current_load}/{self.cargo_capacity} kg.")
+        else:
+            print(f"[{self.vehicle_id}] Cannot load {weight} kg. Exceeds max capacity of {self.cargo_capacity} kg.")
+
+    def drive(self, distance):
+        if distance <= 0:
+            print(f"[{self.vehicle_id}] Distance must be greater than 0.")
+            return
+        # Trucks consume more fuel, especially when carrying cargo
+        # (guard against ZeroDivisionError when capacity is 0)
+        load_ratio = self.current_load / self.cargo_capacity if self.cargo_capacity > 0 else 0
+        fuel_needed = distance * (0.2 + load_ratio * 0.1)
+        if self.fuel_level >= fuel_needed:
+            self.mileage += distance
+            self.fuel_level -= fuel_needed
+            print(f"[{self.vehicle_id}] Truck drove {distance} km with {self.current_load} kg cargo. Fuel left: {self.fuel_level:.1f}%")
+        else:
+            print(f"[{self.vehicle_id}] Not enough fuel for the truck to drive {distance} km.")
+
+    def display_info(self):
+        super().display_info()
+        print(f"   Type: Truck | Cargo Load: {self.current_load}/{self.cargo_capacity} kg")
+
+
+class Motorcycle(Vehicle):
+    def __init__(self, vehicle_id, brand, model, has_sidecar=False, mileage=0, fuel_level=100):
+        super().__init__(vehicle_id, brand, model, mileage, fuel_level)
+        self.has_sidecar = has_sidecar
+
+    def wheelie(self):
+        if not self.has_sidecar and self.fuel_level > 10:
+            print(f"[{self.vehicle_id}] {self.brand} {self.model} pops a wheelie!")
+        else:
+            print(f"[{self.vehicle_id}] Cannot perform a wheelie right now.")
+
+    def display_info(self):
+        super().display_info()
+        print(f"   Type: Motorcycle | Sidecar: {'Yes' if self.has_sidecar else 'No'}")
+
+
+# Main program simulation
+fleet = {
+    "V01": Car("V01", "Toyota", "Camry", num_doors=4, mileage=12000, fuel_level=80),
+    "V02": Truck("V02", "Hino", "Ranger", cargo_capacity=5000, mileage=45000, fuel_level=90),
+    "V03": Motorcycle("V03", "Yamaha", "MT-07", has_sidecar=False, mileage=5000, fuel_level=60)
+}
+
+while True:
+    print("\n=== Vehicle Management System ===")
+    print("1. View all vehicles")
+    print("2. Drive a vehicle")
+    print("3. Refuel a vehicle")
+    print("4. Use vehicle special action")
+    print("5. Add a new vehicle")
+    print("6. Quit")
+
+    choice = input("Choose an option (1-6): ")
+
+    if choice == "1":
+        print("\n--- Fleet Status ---")
+        for vehicle in fleet.values():
+            vehicle.display_info()
+
+    elif choice == "2":
+        vid = input("Enter Vehicle ID: ").upper()
+        if vid in fleet:
+            try:
+                dist = float(input("Enter distance to drive (km): "))
+            except ValueError:
+                print("Invalid number.")
+                continue
+            fleet[vid].drive(dist)
+        else:
+            print("Vehicle ID not found.")
+
+    elif choice == "3":
+        vid = input("Enter Vehicle ID: ").upper()
+        if vid in fleet:
+            try:
+                amt = float(input("Enter fuel amount to add (%): "))
+            except ValueError:
+                print("Invalid number.")
+                continue
+            fleet[vid].refuel(amt)
+        else:
+            print("Vehicle ID not found.")
+
+    elif choice == "4":
+        vid = input("Enter Vehicle ID: ").upper()
+        if vid in fleet:
+            vehicle = fleet[vid]
+            if isinstance(vehicle, Car):
+                vehicle.toggle_ac()
+            elif isinstance(vehicle, Truck):
+                try:
+                    weight = float(input("Enter cargo weight to load (kg): "))
+                except ValueError:
+                    print("Invalid number.")
+                    continue
+                vehicle.load_cargo(weight)
+            elif isinstance(vehicle, Motorcycle):
+                vehicle.wheelie()
+        else:
+            print("Vehicle ID not found.")
+
+    elif choice == "5":
+        vtype = input("Enter vehicle type (car/truck/motorcycle): ").lower()
+        vid = input("Enter new Vehicle ID: ").upper()
+        if vid in fleet:
+            print("Vehicle ID already exists.")
+            continue
+        brand = input("Enter brand: ")
+        model = input("Enter model: ")
+
+        if vtype == "car":
+            try:
+                doors = int(input("Enter number of doors: "))
+            except ValueError:
+                print("Invalid number.")
+                continue
+            fleet[vid] = Car(vid, brand, model, doors)
+        elif vtype == "truck":
+            try:
+                cap = float(input("Enter cargo capacity (kg): "))
+            except ValueError:
+                print("Invalid number.")
+                continue
+            if cap <= 0:
+                print("Cargo capacity must be greater than 0.")
+                continue
+            fleet[vid] = Truck(vid, brand, model, cap)
+        elif vtype == "motorcycle":
+            sidecar = input("Has sidecar? (yes/no): ").lower() == "yes"
+            fleet[vid] = Motorcycle(vid, brand, model, sidecar)
+        else:
+            print("Invalid vehicle type.")
+            continue
+        print(f"Vehicle {vid} added to the fleet.")
+
+    elif choice == "6":
+        print("Exiting Vehicle Management System.")
+        break
+
+    else:
+        print("Invalid option. Please choose between 1 and 6.")
+```
+
+## Self-check
+
+Each question asks: what is the output of the program?
+
+**Question 1.** What is the output of the program?
+
+```python
+k1 = Konveyor(3.0)
+print(k1.jalankan(2.5))
+print(k1.berjalan)
+```
+
+- A. `None / True`
+- B. `Konveyor berjalan pada 2.5 m/s / True`
+- C. `Konveyor berjalan pada 2.5 m/s / False`
+- D. `True / True`
+- E. `Konveyor berjalan pada 2.5 m/s`
+
+(Lines are separated by ` / `.)
+
+::: {.callout-tip collapse="true" title="Answer"}
+
+**B.** The first `print` shows the string **returned** by `jalankan` (2.5 <= 3.0). The call also **changed** `self.berjalan` to `True`, which the second `print` shows. The class is the `Konveyor` class from the section on returns vs changes.
+
+:::
+
+**Question 2.** What is the output of the program?
+
+```python
+k1 = Konveyor(3.0)
+print(k1.berjalan)
+print(k1.jalankan(3.5))
+print(k1.berjalan)
+```
+
+- A. `False / Konveyor berjalan pada 3.5 m/s / True`
+- B. `False / Kecepatan 3.5 melebihi batas / True`
+- C. `True / Kecepatan 3.5 melebihi batas / False`
+- D. `False / Kecepatan 3.5 melebihi batas / False`
+- E. `None / Kecepatan 3.5 melebihi batas / False`
+
+(Lines are separated by ` / `.)
+
+::: {.callout-tip collapse="true" title="Answer"}
+
+**D.** The first `print` runs before any call, so `berjalan` is still `False`. 3.5 is above the limit 3.0, so `jalankan` returns the message and does **not** change `berjalan`. The last `print` therefore shows `False` again.
+
+:::
+
+**Question 3.** What is the output of the program? (`Konveyor` as defined above.)
+
+```python
+k1 = Konveyor(3.0)
+k1.stop()
+```
+
+- A. `NameError: name 'stop' is not defined`
+- B. `TypeError: 'Konveyor' object is not callable`
+- C. `AttributeError: 'Konveyor' object has no attribute 'stop'`
+- D. `AttributeError: 'Konveyor' object has no attribute 'jalan'`
+- E. `No output; the call is ignored`
+
+(Lines are separated by ` / `.)
+
+::: {.callout-tip collapse="true" title="Answer"}
+
+**C.** `Konveyor` has no method or attribute called `stop`, so Python raises `AttributeError` naming the class and the missing name (only the last traceback line is shown).
+
+:::
+
+**Question 4.** What is the output of the program?
+
+```python
+class Hewan:
+    def __init__(self, nama):
+        self.nama = nama
+
+class Kucing(Hewan):
+    def __init__(self, nama, warna):
+        self.warna = warna
+
+c = Kucing("Tom", "abu")
+print(c.warna)
+print(c.nama)
+```
+
+- A. `abu / Tom`
+- B. `abu / None`
+- C. `Tom / abu`
+- D. `AttributeError: 'Kucing' object has no attribute 'nama'`
+- E. `abu / AttributeError: 'Kucing' object has no attribute 'nama'`
+
+(Lines are separated by ` / `.)
+
+::: {.callout-tip collapse="true" title="Answer"}
+
+**E.** `Kucing.__init__` never calls `super().__init__(nama)`, so `self.nama` is never created. `print(c.warna)` works and prints `abu`, then reading `c.nama` raises `AttributeError`. Fix: add `super().__init__(nama)` as the first line of the child's `__init__`.
+
+:::
+
+**Question 5.** What is the output of the program?
+
+```python
+class Lampu:
+    def nyalakan(self):
+        self.menyala = True
+        print("ok")
+
+l = Lampu()
+hasil = l.nyalakan()
+print(hasil)
+print(l.menyala)
+```
+
+- A. `ok / None / True`
+- B. `ok / True / True`
+- C. `ok / None / False`
+- D. `None / True`
+- E. `ok / ok / True`
+
+(Lines are separated by ` / `.)
+
+::: {.callout-tip collapse="true" title="Answer"}
+
+**A.** Calling `l.nyalakan()` prints `ok` (a side effect of `print`, not a return value) and sets `menyala` to `True`. There is no `return`, so `hasil` is `None`. The object changed, but the call returned nothing.
+
+:::
+
+**Question 6.** What is the output of the program?
+
+```python
+class A:
+    def hi(self):
+        print("A")
+
+class B(A):
+    def hi(self):
+        super().hi()
+        print("B")
+
+B().hi()
+```
+
+- A. `B`
+- B. `B / A`
+- C. `A`
+- D. `A / A`
+- E. `A / B`
+
+(Lines are separated by ` / `.)
+
+::: {.callout-tip collapse="true" title="Answer"}
+
+**E.** `B.hi` overrides `A.hi`, but it first calls the parent's version through `super().hi()` (prints `A`) and then prints `B`.
+
+:::
+
+## Summary
+
+| Concept | Remember |
+|---|---|
+| class / object | class = blueprint; object = instance with its own attribute values |
+| `__init__(self, ...)` | constructor, runs on `Class(...)`; create attributes with `self.name = ...` |
+| `self` | the current object; first parameter of every method, and needed to read/write attributes |
+| method | function inside a class; called as `obj.method(args)` |
+| return vs change | `return` gives the call its value; `self.x = ...` changes the object. No `return` means `None` |
+| order | `print(obj.attr)` shows the state at that moment; before/after a call can differ |
+| pillars | encapsulation, abstraction, inheritance, polymorphism |
+| inheritance | `class Child(Parent):`; call `super().__init__(...)` first; override by redefining a method |
+| `AttributeError` | method or attribute does not exist: typo, never defined, or never set in `__init__` (e.g. missing `super().__init__`) |
+| `TypeError` on a method call | usually a missing `self` in the definition |
+| `_name` | convention for "internal"; Python does not enforce it |

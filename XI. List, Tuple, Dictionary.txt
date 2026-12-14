@@ -1,0 +1,199 @@
+XI. List, Tuple, Dictionary
+1. List
+● multiple or collection of items in single variable
+● similar with ‘array’ in other programming language
+● It can contain different type of data (e.g. combination of string and  integer)
+● the elements in a list is mutable/changeable
+● syntax:
+list_name = [ value_1, value_2, value_3 ]
+myData = [ “Ferro”, “Yudistira”, 175 ]
+
+- list index
+● a number that indicate position of a certain element of a list
+● The first element in the list count as index 0
+● We can access/use each element in a list by specify its index inside a square brackets[...]
+● Syntax to print second element in a list:
+print(list_name[1])
+print(myData[1])
+
+● We can also do the opposite by count the index from the right (end), in which the last item on the list count as index[-1]
+● So of we want to print the last item in the list, the syntax is:
+print(list_name[-1])
+print(myData[-1])
+
+- list method
+● There are a set of built-in methods that we can use to perform a certain task with a list in Python. 
+● Some of them area append(), insert(), extend(), remove(), and pop()
+● append(): adds item/value at the end of the list list_name.append(value)
+● insert(): adds item/value at a certain position list_name.insert(1, value) ● extend(): adds a list at the end of another list
+list_name_1.extend(list_name_2)
+list_name_1.extend( [ item1, item2, item3 ] )
+● remove(): removes the first item with the specify value list_name.remove(value)
+● pop(): remove a certain element with specify index list_name.pop(index)
+
+2. tuple
+● multiple or collection of items in single variable (similar with ist)
+● It also can contain different type of data(e.g. combination of string and integer)
+● However, the elements in a list is immutable/unchangeable
+● syntax:
+tuple_name = ( value_1, value_2, value_3 )
+myData = ( “Ferro”, “Yudistira”, 175 )
+● The way index work in tuple is the same with list
+● We can access a certain element of tuple by specify its index
+● We can count the index from the left (index [0]) or from the right (index [-1])
+● syntax to print the first and last element in tuple is the following:
+print(tuple_name[0])
+print(tuple_name[-1])
+
+3. Dictionary
+● collection that store data in the form of key : value pairs
+● Hence, we need to specify the key for each value instead of numbered
+index on list and tuple
+● Elements of dictionary is mutable/changeable
+● Syntax for dictionary in Python:
+myDictionary = {key1 : value1, key2 : value2, key3 : value3}
+myData = {“first” : “Ferro”, “last”: ”Yudistira”, “height”: 175}
+
+4. Exercise 1
+● Ask for a personal data, which consist of: first name, last/family name, date of birth
+(date and month), and status (student/guest). Do this for two person
+● Compile all data for each person into one list (separate list for person 1 & 2)
+● Access the list and compare the data based on these following condition:
+○ Check whether the first letter from both first and last/family name of both
+person is the same or not
+■ If both the same, display: “Your name are 100% match”
+■ If only first or last name, display: “Your name are 50% match”
+○ Check whether the date of birth is the same or not
+■ If the date is the same, display: “Both of you were born on (the date)”
+■ If the name is different, display the message to tell the difference
+○ Check whether the status is the same or not
+■ If the status is different, display: “Both of you are student at Universitas
+Indonesia”
+■ If the status is different, display the message to tell the difference
+○ If all data (name, date of birth, status) is the same, display: “You are destiny to
+be a best friend”. If it is not, then display: “You are still friend
+
+```
+# 1. Input personal data for Person 1
+print("--- Person 1 ---")
+first_name_1 = input("First name: ")
+last_name_1 = input("Last/family name: ")
+dob_1 = input("Date of birth (date and month): ")
+status_1 = input("Status (student/guest): ")
+
+# 1. Input personal data for Person 2
+print("\n--- Person 2 ---")
+first_name_2 = input("First name: ")
+last_name_2 = input("Last/family name: ")
+dob_2 = input("Date of birth (date and month): ")
+status_2 = input("Status (student/guest): ")
+
+# 2. Compile data into separate lists
+person_1 = [first_name_1, last_name_1, dob_1, status_1]
+person_2 = [first_name_2, last_name_2, dob_2, status_2]
+
+print("\n--- Comparison Results ---")
+
+# 3a. Compare first letters of first name and last name
+first_initial_match = person_1[0][0] == person_2[0][0]
+last_initial_match = person_1[1][0] == person_2[1][0]
+
+if first_initial_match and last_initial_match:
+    print("Your name are 100% match")
+    name_match = True
+elif first_initial_match or last_initial_match:
+    print("Your name are 50% match")
+    name_match = False
+else:
+    print("Your name are 0% match")
+    name_match = False
+
+# 3b. Compare date of birth
+if person_1[2] == person_2[2]:
+    print(f"Both of you were born on {person_1[2]}")
+    dob_match = True
+else:
+    print(f"Your date of birth is different ({person_1[2]} vs {person_2[2]})")
+    dob_match = False
+
+# 3c. Compare status
+if person_1[3] == person_2[3]:
+    if person_1[3] == "student":
+        print("Both of you are student at Universitas Indonesia")
+    else:
+        print("Both of you are guest")
+    status_match = True
+else:
+    print(f"Your status is different ({person_1[3]} vs {person_2[3]})")
+    status_match = False
+
+# 3d. Check if all data matches
+if name_match and dob_match and status_match:
+    print("You are destiny to be a best friend")
+else:
+    print("You are still friend")
+```
+
+5. Exercise 2
+● Ask for a customer data, which consist of: name, date of birth, month of birth. Compile all the data into one
+dictionary and display the data
+● Access the customer dictionary and check the date of birth
+○ if it is an odd number then assign status as an “odd customer”
+○ if it is an even number then assign status as an “even customer”
+○ Add the status to the customer dictionary and display the updated data
+● Generate a random number (e.g. from 1 to 4). Compare/evaluate the random number and customer status○ If the random number and the status is an even number:
+■ The even customer get a 30% discount
+■ Add the discount to the customer dictionary
+■ Display the message to inform about the lucky random number and the discount
+○ If the random number and the status is an odd number
+■ The odd customer get a 30% discount
+■ Add the discount to the customer dictionary
+■ Display the message to inform about the lucky random number and the discount
+○ If the random number and status do not match
+■ The customer get a 0 discount
+■ Add the discount to the customer dictionary
+■ Display the message 
+
+```
+import random
+
+# 1. Ask for customer data and compile into a dictionary
+name = input("Enter customer name: ")
+dob = int(input("Enter date of birth (1-31): "))
+mob = input("Enter month of birth: ")
+
+customer = {
+    "name": name,
+    "date_of_birth": dob,
+    "month_of_birth": mob
+}
+
+print("\n--- Customer Data ---")
+print(customer)
+
+# 2. Check if date of birth is odd or even, then update dictionary
+if customer["date_of_birth"] % 2 == 0:
+    customer["status"] = "even customer"
+else:
+    customer["status"] = "odd customer"
+
+print("\n--- Updated Customer Data ---")
+print(customer)
+
+# 3. Generate a random number from 1 to 4 and evaluate against status
+lucky_number = random.randint(1, 4)
+print(f"\nGenerated lucky number: {lucky_number}")
+
+if lucky_number % 2 == 0 and customer["status"] == "even customer":
+    customer["discount"] = "30%"
+    print(f"Congratulations! The lucky number {lucky_number} is even, matching your status. You get a 30% discount!")
+elif lucky_number % 2 != 0 and customer["status"] == "odd customer":
+    customer["discount"] = "30%"
+    print(f"Congratulations! The lucky number {lucky_number} is odd, matching your status. You get a 30% discount!")
+else:
+    customer["discount"] = "0%"
+    print(f"Sorry, the lucky number {lucky_number} does not match your status ({customer['status']}). You get a 0% discount.")
+
+print("\n--- Final Customer Data ---")
+print(customer)
+```

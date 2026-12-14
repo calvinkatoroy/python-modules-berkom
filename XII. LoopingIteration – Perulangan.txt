@@ -1,0 +1,114 @@
+XII. Looping/Iteration – Perulangan
+1. While
+can be used majority
+
+- format
+while [conditions checked]:
+	# as long as conditions true, execute these lines
+
+Condition checking usually involves COMPARISON OPERATORS that is why the symbol is DECISION
+
+WHILE can be combined with BREAK, CONTINUE, or ELSE
+
+- Determining when the loops stops
+* Counter controlled
+This loop structure uses counter variables. It is called a definite loop because the number of loops is known before the loop starts executing
+
+* Sentinel controlled
+Loop will be executed as long as there is no specific value (sentinel) is entered. It is called an indefinite loop because the number of loops is unknown before the loop starts executing
+
+2. For
+The loop structure using FOR in Python is more commonly used for "iterations" on list, dictionary, tuple, set or string data structures. Although it can still be used for counter-controlled loops problem
+
+- format
+for [iterator variable] in [list, tuple, dictionary, string]:
+	# as long as conditions true, execute these lines
+
+- range(start, stop, step)
+DEFINITE LOOP USING FOR CAN BE DONE BY UTILIZING THE RANGE ( ) FUNCTION
+start (optional): start number, def: 0
+stop: stop number (but not included)
+step: increse or decrease number, def: 1
+
+3. Exercise 1
+A student dreams to travel abroad and decides to save money from
+his guitar teaching class. Initially, he has Rp1,000,000 in his bank
+account. The bank gives an interest of 0.05% per month based on
+the current balance of his account. His target is to reach
+Rp20,000,000. Write a Python program to calculate how many
+months it will take for the student to reach their target savings. The
+input of the program is how much the student will save per month
+and add to his account. The program should also display the savings
+balance at the end of each month to help the student monitor their
+progress.
+
+```
+balance = 1000000
+interest = 0.0005
+target = 20000000
+months = 0
+
+saving_per_month = float(input("How much would you save per month? "))
+
+while balance < target:
+    balance = (balance + saving_per_month) + (balance * interest)
+    months = months + 1
+    print(f"Month {months} balance: {balance:,.2f}")
+
+print(f"You've collected {balance:,.2f} in just {months} months!")
+```
+
+4. Exercise 2
+You are a teacher who wants to create a program to help track
+student grades. The program should first ask how many students'
+grades to input, then for each student, ask for their name and grades
+for three components: the mid-term test, the final exam, and the
+assignment. Store each student's name and grades in a list, then
+calculate the average of the three grades for each student. Display a
+summary table with the student's name, grades, and average, and
+finally, calculate and display the overall class average by averaging
+all students' averages.
+Use FOR and any data structure that you think suitable for this task 
+
+```
+students_count = int(input("How many students would you like to input? "))
+
+students_name = []
+students_midterm_grade = []
+students_final_grade = []
+students_assignment_grade = []
+students_average = []
+
+# Input data using a FOR loop
+for count in range(students_count):
+    print(f"\n--- Student {count + 1} ---")
+    name = input(f"Student {count + 1} Name: ")
+    midterm = float(input("Midterm Grade: "))
+    final = float(input("Final Grade: "))
+    assignment = float(input("Assignment Grade: "))
+
+    # Calculate individual student average
+    avg = (midterm + final + assignment) / 3
+
+    # Store data into the lists using .append()
+    students_name.append(name)
+    students_midterm_grade.append(midterm)
+    students_final_grade.append(final)
+    students_assignment_grade.append(assignment)
+    students_average.append(avg)
+
+# Display summary table using a FOR loop
+print("\n--- Summary Table ---")
+print(f"{'Name':<15} {'Midterm':>10} {'Final':>10} {'Assignment':>12} {'Average':>10}")
+
+for i in range(students_count):
+    print(f"{students_name[i]:<15} {students_midterm_grade[i]:>10.2f} {students_final_grade[i]:>10.2f} {students_assignment_grade[i]:>12.2f} {students_average[i]:>10.2f}")
+
+# Calculate overall class average by averaging all students' averages
+total_averages = 0
+for avg in students_average:
+    total_averages += avg
+
+overall_class_average = total_averages / students_count
+print(f"\nOverall Class Average: {overall_class_average:.2f}")
+```

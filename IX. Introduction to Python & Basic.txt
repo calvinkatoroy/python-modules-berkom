@@ -1,0 +1,197 @@
+IX. Introduction to Python & Basic Input-Output
+1. Python is one of high-level language that's commonly used by programmer to create a program because it's easy to learn, has a huge community, supports cross platforms, and has a large ecosystem. 
+
+It is used to ease programmers in doing their job because low-level language (assembly language) and machine language (binary codes that can be written in hexadecimal code) are harder to understand.
+
+2. Basic operations
+- print: print("[args]")
+ex: print ("Hello World!")
+
+- variable
+* String = "string"
+* Integer = 10
+* Float = 10.00
+* Boolean = True/False
+* List = ["banana", 2, True]
+
+● we can only use lowercase, uppercase, number and underscore to create variable’s name
+● variable name can not start with number
+● case-sensitive
+● pick a name the easy to read and understand
+● we can not use reserved words in Python as the name for variable
+
+example when used with print:
+```
+name = "Ferro"
+age = 38
+height = 175.54
+hobby = ["video games", "music", sleep"]
+
+print("My name is", name, "and I am", age, "years old") # auto new line, doesn't need ';' like C
+print("I'm", height, "cm tall", "and my hobby is", hobby) # auto space between strings and variable too
+```
+
+- arthmetic operation
+* addition: a + b
+* substraction: a - b
+* multiplication: a * b
+* exponentiation: a ** b
+* division: a / b
+* remainder: a % b
+
+- input: input([args])
+name = input(“hello, what is your name?”) # default is string
+
+we can use another type tho:
+number = int(input([args]))
+float_number = float(input([args]))
+
+3. Exercise 1
+You are new member for the computing club. your first task is to
+create a program that can:
+● Ask and store a set of data (full name, nick name, age, height)
+from five different members
+● Display the data. The displayed data should be in sentence
+instead of just the response (e.g. “the name of the 1st member is
+Ferro Yudistira”)
+● Calculate and display the average value from the data (age and
+height). The average value should be display within a sentence
+and not just the numeric value (e.g. “The average height of all
+members is 164.75cm”)
+
+```
+# input
+full_name_1 = input("Input 1st member's full name")
+nick_name_1 = input("Input 1st member's full name")
+age_1 = int(input("Input 1st member's full name"))
+height_1 = float(input("Input 1st member's full name"))
+
+full_name_2 = input("Input 2nd member's full name")
+nick_name_2 = input("Input 2nd member's full name")
+age_2 = int(input("Input 2nd member's full name"))
+height_2 = float(input("Input 2nd member's full name"))
+
+full_name_3 = input("Input 3rd member's full name")
+nick_name_3 = input("Input 3rd member's full name")
+age_3 = int(input("Input 3rd member's full name"))
+height_3 = float(input("Input 3rd member's full name"))
+
+full_name_4 = input("Input 4th member's full name")
+nick_name_4 = input("Input 4th member's full name")
+age_4 = int(input("Input 4th member's full name"))
+height_4 = float(input("Input 4th member's full name"))
+
+full_name_5 = input("Input 5th member's full name")
+nick_name_5 = input("Input 5th member's full name")
+age_5 = int(input("Input 5th member's full name"))
+height_5 = float(input("Input 5th member's full name"))
+
+# display data
+print("The name of the 1st member is", full_name_1, "goes by", nick_name_1, "is", age_1, "years old and is", height_1, "cm tall.")
+print("The name of the 2nd member is", full_name_2, "goes by", nick_name_2, "is", age_2, "years old and is", height_2, "cm tall.")
+print("The name of the 3rd member is", full_name_3, "goes by", nick_name_3, "is", age_3, "years old and is", height_3, "cm tall.")
+print("The name of the 4th member is", full_name_4, "goes by", nick_name_4, "is", age_4, "years old and is", height_4, "cm tall.")
+print("The name of the 5th member is", full_name_5, "goes by", nick_name_5, "is", age_5, "years old and is", height_5, "cm tall.")
+
+# calculate and display stats oof all
+average_age = (age_1 + age_2 + age_3 + age_4 + age_5) / 5
+average_height = (height_1 + height_2 + height_3 + height_4 + height_5) / 5
+
+print("The average age of all members is", average_age, "years old.")
+print("The average height of all members is", average_height, "cm tall.")
+```
+
+4. Exercise 2
+Imagine a house that consist of two bedrooms, one bathroom, one living room, one kitchen and one garage. Create a program that can:
+● Ask and store a set of numeric data for each room in a house, which consist of
+○ numeric data (length, width, height)
+○ list of object inside the rom (e.g. “mattress”, “table”, etc.)
+● Display the data for each room in the house. The data should be
+displayed in sentence
+● Calculate and display the area and volume for each room (in
+sentence)
+● Calculate and display the total area and volume for the house (in
+sentence)
+
+```
+# --- 1. INPUT DATA ---
+print("--- Bedroom 1 ---")
+b1_l = float(input("Length: "))
+b1_w = float(input("Width: "))
+b1_h = float(input("Height: "))
+b1_obj = input("Objects inside (e.g. bed, desk): ")
+
+print("\n--- Bedroom 2 ---")
+b2_l = float(input("Length: "))
+b2_w = float(input("Width: "))
+b2_h = float(input("Height: "))
+b2_obj = input("Objects inside: ")
+
+print("\n--- Bathroom ---")
+bath_l = float(input("Length: "))
+bath_w = float(input("Width: "))
+bath_h = float(input("Height: "))
+bath_obj = input("Objects inside: ")
+
+print("\n--- Living Room ---")
+liv_l = float(input("Length: "))
+liv_w = float(input("Width: "))
+liv_h = float(input("Height: "))
+liv_obj = input("Objects inside: ")
+
+print("\n--- Kitchen ---")
+kit_l = float(input("Length: "))
+kit_w = float(input("Width: "))
+kit_h = float(input("Height: "))
+kit_obj = input("Objects inside: ")
+
+print("\n--- Garage ---")
+gar_l = float(input("Length: "))
+gar_w = float(input("Width: "))
+gar_h = float(input("Height: "))
+gar_obj = input("Objects inside: ")
+
+# --- 2. CALCULATIONS ---
+b1_area = b1_l * b1_w
+b1_vol = b1_area * b1_h
+
+b2_area = b2_l * b2_w
+b2_vol = b2_area * b2_h
+
+bath_area = bath_l * bath_w
+bath_vol = bath_area * bath_h
+
+liv_area = liv_l * liv_w
+liv_vol = liv_area * liv_h
+
+kit_area = kit_l * kit_w
+kit_vol = kit_area * kit_h
+
+gar_area = gar_l * gar_w
+gar_vol = gar_area * gar_h
+
+total_area = b1_area + b2_area + bath_area + liv_area + kit_area + gar_area
+total_vol = b1_vol + b2_vol + bath_vol + liv_vol + kit_vol + gar_vol
+
+# --- 3. DISPLAY OUTPUT ---
+print("\n================ HOUSE REPORT ================")
+print(f"Bedroom 1 is {b1_l}m by {b1_w}m by {b1_h}m and contains: {b1_obj}.")
+print(f"Bedroom 1 has an area of {b1_area} sq meters and a volume of {b1_vol} cubic meters.\n")
+
+print(f"Bedroom 2 is {b2_l}m by {b2_w}m by {b2_h}m and contains: {b2_obj}.")
+print(f"Bedroom 2 has an area of {b2_area} sq meters and a volume of {b2_vol} cubic meters.\n")
+
+print(f"The Bathroom is {bath_l}m by {bath_w}m by {bath_h}m and contains: {bath_obj}.")
+print(f"The Bathroom has an area of {bath_area} sq meters and a volume of {bath_vol} cubic meters.\n")
+
+print(f"The Living Room is {liv_l}m by {liv_w}m by {liv_h}m and contains: {liv_obj}.")
+print(f"The Living Room has an area of {liv_area} sq meters and a volume of {liv_vol} cubic meters.\n")
+
+print(f"The Kitchen is {kit_l}m by {kit_w}m by {kit_h}m and contains: {kit_obj}.")
+print(f"The Kitchen has an area of {kit_area} sq meters and a volume of {kit_vol} cubic meters.\n")
+
+print(f"The Garage is {gar_l}m by {gar_w}m by {gar_h}m and contains: {gar_obj}.")
+print(f"The Garage has an area of {gar_area} sq meters and a volume of {gar_vol} cubic meters.\n")
+
+print(f"The total area of the house is {total_area} sq meters, and the total volume is {total_vol} cubic meters.")
+```

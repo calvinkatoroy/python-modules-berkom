@@ -1,0 +1,590 @@
+# XII. Looping/Iteration – Perulangan
+
+## Learning objectives
+
+After studying this chapter you should be able to:
+
+- choose between `while` (unknown number of repetitions) and `for` (walk through a sequence or `range`)
+- trace a `while` loop by hand with a trace table, writing the variable values after every iteration
+- use accumulators in a `for` loop: a counter, a running sum, and a maximum
+- use `range(start, stop, step)` correctly, knowing that `stop` is excluded
+- avoid classic loop bugs: infinite loops and off-by-one errors
+
+## 1. While
+
+WHILE is used when the number of iterations is not known in advance (or for counter/sentinel loops).
+
+Format:
+
+```python
+while condition:
+    # as long as the condition is True, execute these lines
+    statements
+```
+
+Condition checking usually involves COMPARISON OPERATORS. That is why, in a flowchart, the condition check is drawn as a DECISION (diamond) symbol.
+
+A `while` loop needs three things: a variable that starts with a value, a condition that uses it, and a statement inside the loop that changes it.
+
+```python
+count = 1
+while count <= 3:
+    print("Round", count)
+    count = count + 1
+print("Done, count is now", count)
+```
+
+Output:
+
+```
+Round 1
+Round 2
+Round 3
+Done, count is now 4
+```
+
+WHILE can be combined with BREAK, CONTINUE, or ELSE:
+
+- `break`: leave the loop immediately
+- `continue`: skip the rest of the current iteration and go back to the condition check
+- `else`: runs once when the condition becomes False (it is skipped if the loop ended by `break`)
+
+```python
+n = 0
+while n < 10:
+    n = n + 1
+    if n == 3:
+        continue  # skip printing 3
+    if n == 6:
+        break     # stop the loop at 6
+    print(n)
+else:
+    print("finished without break")  # not printed here, because of break
+```
+
+Output:
+
+```
+1
+2
+4
+5
+```
+
+The `else` line is not printed because the loop ended with `break`. Without a `break`, the `else` part runs once at the end:
+
+```python
+n = 0
+while n < 3:
+    n = n + 1
+else:
+    print("finished without break")
+```
+
+Output:
+
+```
+finished without break
+```
+
+### Determining when the loop stops
+
+Counter controlled: this loop structure uses counter variables. It is called a definite loop because the number of loops is known before the loop starts executing.
+
+Sentinel controlled: the loop will be executed as long as no specific value (sentinel) is entered. It is called an indefinite loop because the number of loops is unknown before the loop starts executing.
+
+```python
+# sentinel-controlled: stop when the user types "stop"
+total = 0
+word = input("Enter a number (or 'stop'): ")
+while word != "stop":
+    total = total + float(word)
+    word = input("Enter a number (or 'stop'): ")
+print(f"Total: {total}")
+```
+
+### Tracing a while loop by hand
+
+Exam questions often ask "What is the output of the program?" for a `while` loop. Do not guess: build a TRACE TABLE. Make one column for every variable and one for every condition, and add one row per iteration. The habit to learn is: **write the variable values after every iteration.**
+
+```python
+n = 1
+total = 0
+while n <= 5:
+    if n % 2 == 0:
+        total += n
+    n += 1
+print(total)
+```
+
+Trace table (the starting values are `n = 1`, `total = 0`):
+
+| Iteration | n | condition `n <= 5` | `n % 2 == 0` | total | n after |
+|---|---|---|---|---|---|
+| 1 | 1 | True | False | 0 | 2 |
+| 2 | 2 | True | True | 2 | 3 |
+| 3 | 3 | True | False | 2 | 4 |
+| 4 | 4 | True | True | 6 | 5 |
+| 5 | 5 | True | False | 6 | 6 |
+| check | 6 | False | not evaluated | 6 | loop stops |
+
+When `n` becomes 6, the condition `n <= 5` is False, so the loop body is not executed again and the program continues with `print(total)`.
+
+Output:
+
+```
+6
+```
+
+Steps to trace any loop:
+
+1. Write down the starting values of all variables.
+2. Check the condition. If it is False, stop; if it is True, run the body.
+3. Run the body line by line and update the table.
+4. Write the new values of all variables, then go back to step 2.
+
+## 2. For
+
+The loop structure using FOR in Python is more commonly used for "iterations" on list, dictionary, tuple, set or string data structures. Although it can still be used for counter-controlled loops problem.
+
+Format:
+
+```python
+for item in iterable:
+    # execute these lines once for each item in the iterable
+    statements
+```
+
+- iterable: list, tuple, dictionary, set, string, or range()
+- iterating a dictionary gives its keys; use `.items()` to get key/value pairs
+
+```python
+grades = {"Ani": 80, "Budi": 90}
+for name in grades:                 # keys only
+    print(name)
+for name, grade in grades.items():  # key and value
+    print(name, grade)
+```
+
+Output:
+
+```
+Ani
+Budi
+Ani 80
+Budi 90
+```
+
+### range(start, stop, step)
+
+DEFINITE LOOP USING FOR CAN BE DONE BY UTILIZING THE RANGE ( ) FUNCTION
+
+- start (optional): start number, def: 0
+- stop: stop number (but not included)
+- step (optional): increase or decrease number, def: 1
+- one-argument form: `range(5)` gives 0, 1, 2, 3, 4
+- negative step counts down: `range(10, 0, -2)` gives 10, 8, 6, 4, 2
+
+```python
+for i in range(5):
+    print(i, end=" ")      # 0 1 2 3 4
+print()
+for i in range(10, 0, -2):
+    print(i, end=" ")      # 10 8 6 4 2
+print()
+for i in range(1, 5):
+    print(i, end=" ")      # 1 2 3 4 (5 is NOT included)
+print()
+```
+
+Output:
+
+```
+0 1 2 3 4 
+10 8 6 4 2 
+1 2 3 4 
+```
+
+### Accumulators: counting, sum, and maximum
+
+An accumulator is a variable that is created before the loop and updated inside the loop. Three patterns appear again and again.
+
+Counting: `counter = 0` before the loop, `counter += 1` each time the condition matches. Example: count the zeros in `[15, 0, 8, 0, 3, 0, 12]`.
+
+```python
+numbers = [15, 0, 8, 0, 3, 0, 12]
+zeros = 0
+for x in numbers:
+    if x == 0:
+        zeros += 1
+print(zeros)
+```
+
+Output:
+
+```
+3
+```
+
+Trace it the same way as a `while` loop: `x` takes the values 15, 0, 8, 0, 3, 0, 12 and `zeros` becomes 0, 1, 1, 2, 2, 3, 3 after each item.
+
+Sum and maximum: start the sum at 0, and start the maximum with the first item of the list (not with 0, which would fail for negative numbers).
+
+```python
+numbers = [15, 0, 8, 0, 3, 0, 12]
+total = 0
+for x in numbers:
+    total += x
+print("sum:", total)
+biggest = numbers[0]
+for x in numbers:
+    if x > biggest:
+        biggest = x
+print("max:", biggest)
+print("average:", total / len(numbers))
+```
+
+Output:
+
+```
+sum: 38
+max: 15
+average: 5.428571428571429
+```
+
+## Common pitfalls
+
+::: {.callout-warning}
+**Forgetting to update the loop variable (infinite loop).** If nothing inside a `while` body changes the variable used in the condition, the condition never becomes False and the program never ends. Always ask: "which line makes the condition False eventually?" In the example below, `n += 1` is missing, so it would print 1 forever (stop it with Ctrl+C). The correct version is:
+
+```python
+n = 1
+while n <= 3:
+    print(n)
+    n += 1
+```
+
+Output:
+
+```
+1
+2
+3
+```
+:::
+
+::: {.callout-warning}
+**Off-by-one with `<` vs `<=`.** `n < 5` stops before 5, while `n <= 5` includes 5. Test the boundary value by hand before trusting the condition.
+
+```python
+n = 1
+while n < 5:
+    print(n, end=" ")
+    n += 1
+print()
+n = 1
+while n <= 5:
+    print(n, end=" ")
+    n += 1
+print()
+```
+
+Output:
+
+```
+1 2 3 4 
+1 2 3 4 5 
+```
+:::
+
+::: {.callout-warning}
+**`range` stop is excluded.** `range(1, 5)` gives 1, 2, 3, 4, so to include 5 you must write `range(1, 6)`. The number of values is `stop - start` (for step 1).
+
+```python
+for i in range(1, 5):
+    print(i, end=" ")
+print()
+for i in range(1, 6):
+    print(i, end=" ")
+print()
+```
+
+Output:
+
+```
+1 2 3 4 
+1 2 3 4 5 
+```
+:::
+
+::: {.callout-warning}
+**Resetting the accumulator inside the loop.** The line `total = 0` must be placed before the loop. If it is inside the loop, the total starts again in every iteration.
+
+```python
+total = 0
+for i in range(3):
+    total = 0      # wrong place: erases the previous result
+    total += i
+print(total)
+total = 0          # correct place: before the loop
+for i in range(3):
+    total += i
+print(total)
+```
+
+Output:
+
+```
+2
+3
+```
+:::
+
+::: {.callout-warning}
+**Skipping the trace.** Guessing the output of a loop is the most common cause of lost marks. Always write the values of all variables after every iteration, and do not forget the last check where the condition becomes False.
+:::
+
+## 3. Exercise 1
+
+A student dreams to travel abroad and decides to save money from
+his guitar teaching class. Initially, he has Rp1,000,000 in his bank
+account. The bank gives an interest of 0.05% per month based on
+the current balance of his account. His target is to reach
+Rp20,000,000. Write a Python program to calculate how many
+months it will take for the student to reach his target savings. The
+input of the program is how much the student will save per month
+and add to his account. The program should also display the savings
+balance at the end of each month to help the student monitor his
+progress.
+
+Assumption: the monthly saving is deposited first, then interest applies to the balance after the deposit (same formula as chapter XIII).
+
+```python
+balance = 1000000
+interest = 0.0005
+target = 20000000
+months = 0
+
+saving_per_month = float(input("How much would you save per month? "))
+
+# guard: a saving <= 0 would make the loop run forever
+while saving_per_month <= 0:
+    print("Saving per month must be greater than 0.")
+    saving_per_month = float(input("How much would you save per month? "))
+
+while balance < target:
+    balance = (balance + saving_per_month) * (1 + interest)
+    months = months + 1
+    print(f"Month {months} balance: {balance:,.2f}")
+
+print(f"You've collected {balance:,.2f} in just {months} months!")
+```
+
+## 4. Exercise 2
+
+You are a teacher who wants to create a program to help track
+student grades. The program should first ask how many students'
+grades to input, then for each student, ask for their name and grades
+for three components: the mid-term test, the final exam, and the
+assignment. Store each student's name and grades in a list, then
+calculate the average of the three grades for each student. Display a
+summary table with the student's name, grades, and average, and
+finally, calculate and display the overall class average by averaging
+all students' averages.
+Use FOR and any data structure that you think suitable for this task.
+
+```python
+students_count = int(input("How many students would you like to input? "))
+
+# guard: at least 1 student is needed (also avoids division by zero later)
+while students_count <= 0:
+    print("Number of students must be greater than 0.")
+    students_count = int(input("How many students would you like to input? "))
+
+students_name = []
+students_midterm_grade = []
+students_final_grade = []
+students_assignment_grade = []
+students_average = []
+
+# Input data using a FOR loop
+for count in range(students_count):
+    print(f"\n--- Student {count + 1} ---")
+    name = input(f"Student {count + 1} Name: ")
+    midterm = float(input("Midterm Grade: "))
+    final = float(input("Final Grade: "))
+    assignment = float(input("Assignment Grade: "))
+
+    # Calculate individual student average
+    avg = (midterm + final + assignment) / 3
+
+    # Store data into the lists using .append()
+    students_name.append(name)
+    students_midterm_grade.append(midterm)
+    students_final_grade.append(final)
+    students_assignment_grade.append(assignment)
+    students_average.append(avg)
+
+# Display summary table using a FOR loop
+print("\n--- Summary Table ---")
+print(f"{'Name':<15} {'Midterm':>10} {'Final':>10} {'Assignment':>12} {'Average':>10}")
+
+for i in range(students_count):
+    print(f"{students_name[i]:<15} {students_midterm_grade[i]:>10.2f} {students_final_grade[i]:>10.2f} {students_assignment_grade[i]:>12.2f} {students_average[i]:>10.2f}")
+
+# Calculate overall class average by averaging all students' averages
+total_averages = 0
+for student_avg in students_average:
+    total_averages += student_avg
+
+overall_class_average = total_averages / students_count
+print(f"\nOverall Class Average: {overall_class_average:.2f}")
+```
+
+## Self-check
+
+::: {.callout-note}
+For each question, build a trace table or write the values on paper before choosing an answer.
+:::
+
+**Question 1.** What is the output of the program?
+
+```python
+x = 10
+steps = 0
+while x > 0:
+    x -= 3
+    steps += 1
+print(x, steps)
+```
+
+A. `1 3`  
+B. `-2 4`  
+C. `0 4`  
+D. `-2 3`  
+E. `1 4`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Trace: x = 10 (steps 0) -> 7 (1) -> 4 (2) -> 1 (3) -> -2 (4). With x = 1 the condition `x > 0` is still True, so one more iteration runs, giving x = -2 and steps = 4. Then `-2 > 0` is False and the loop stops.
+:::
+
+**Question 2.** What is the output of the program?
+
+```python
+data = [4, 0, 7, 0, 0, 2]
+count = 0
+for d in data:
+    if d == 0:
+        count += 1
+print(count)
+```
+
+A. `0`  
+B. `2`  
+C. `3`  
+D. `4`  
+E. `6`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** `count` increases only when `d == 0`: after items 4, 0, 7, 0, 0, 2 it is 0, 1, 1, 2, 3, 3. The program prints 3.
+:::
+
+**Question 3.** What is the output of the program?
+
+```python
+for i in range(2, 9, 3):
+    print(i, end=" ")
+```
+
+A. `2 5`  
+B. `2 5 8`  
+C. `2 5 8 11`  
+D. `3 6 9`  
+E. `2 3 4 5 6 7 8`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** The values start at 2 and grow by 3: 2, 5, 8. The next value 11 is not below the stop value 9, and a value equal to the stop would also be excluded.
+:::
+
+**Question 4.** What is the output of the program?
+
+```python
+n = 0
+total = 0
+while n < 4:
+    n += 1
+    if n == 2:
+        continue
+    total += n
+print(total)
+```
+
+A. `6`  
+B. `7`  
+C. `8`  
+D. `9`  
+E. `10`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** `n` is incremented before the `if`. For n = 1, 2, 3, 4 the total becomes 1, 1 (the `continue` skips the addition when n is 2), 4, 8. So the output is 8, which is 10 minus the skipped 2.
+:::
+
+**Question 5.** What is the output of the program?
+
+```python
+nums = [3, 9, 2, 9, 5]
+best = nums[0]
+for v in nums:
+    if v > best:
+        best = v
+print(best)
+```
+
+A. `3`  
+B. `5`  
+C. `9`  
+D. `18`  
+E. `2`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** `best` starts at 3, becomes 9 at the second item, and stays 9 because the second 9 is not greater than 9. The program prints 9.
+:::
+
+**Question 6.** What is the output of the program?
+
+```python
+n = 1
+total = 0
+while n <= 5:
+    if n % 2 == 0:
+        total += n
+    n += 1
+print(total)
+```
+
+A. `4`  
+B. `6`  
+C. `9`  
+D. `15`  
+E. `20`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Only the even values 2 and 4 are added: total goes 0, 2, 2, 6, 6. See the trace table in section 1.
+:::
+
+## Summary
+
+| Topic | Cheat sheet |
+|---|---|
+| `while` | `while condition:` repeats while the condition is True; unknown number of repetitions |
+| `for` | `for item in iterable:` once per item (list, string, dict keys, `range`) |
+| `range` | `range(stop)`, `range(start, stop)`, `range(start, stop, step)`; stop is excluded; default start 0, step 1 |
+| Counting | `count = 0` before the loop, `count += 1` when the condition matches |
+| Sum | `total = 0` before the loop, `total += x` inside |
+| Maximum | `best = items[0]`, then `if x > best: best = x` |
+| `break` | leave the loop immediately |
+| `continue` | skip to the next iteration (a `while` goes back to the condition check) |
+| `else` on a loop | runs when the loop finishes normally, not after `break` |
+| Dictionary | `for k in d` gives keys; `for k, v in d.items()` gives pairs |
+| Tracing | make a trace table; write all variable values after every iteration; include the final False check |
+| Avoid | no update of the loop variable (infinite loop), `<` vs `<=`, accumulator reset inside the loop |

@@ -1,0 +1,783 @@
+# X. Conditional Selection
+
+## Learning objectives
+
+After this chapter you should be able to:
+
+- Write comparison conditions and combine them with `and`, `or`, and `not`.
+- Choose between `if`/`elif`/`else` chains and separate `if` statements, and explain which branches run.
+- Predict the result of a compound condition using the precedence `not` > `and` > `or`, and add parentheses where needed.
+- Use the one-line conditional expression (`A if cond else B`).
+- Turn a written specification (tax, shipping, eligibility rules) into a correct conditional program.
+
+## What is conditional selection?
+
+Conditional selection runs (or skips) a block of code based on a certain condition. A condition is any expression that evaluates to `True` or `False`.
+
+## Comparison operators
+
+| Meaning | Operator |
+|---|---|
+| more than | `a > b` |
+| less than | `a < b` |
+| equal to | `a == b` |
+| not equal to | `a != b` |
+| more than or equal | `a >= b` |
+| less than or equal | `a <= b` |
+
+```python
+a = 7
+b = 3
+print(a > b)
+print(a < b)
+print(a == b)
+print(a != b)
+print(a >= 7)
+print(a <= 6)
+```
+
+Output:
+
+```
+True
+False
+False
+True
+True
+False
+```
+
+## Structure of if, elif, and else
+
+```python
+if [condition]:
+    # if the condition is met, run this block and skip the remaining branches
+    pass
+elif [condition]:
+    # if the condition is met, run this block and skip the remaining branches
+    # if false, go to the next elif or else
+    pass
+else:
+    # if all conditions are false
+    pass
+```
+
+A block is defined by the colon and the indentation. `elif` and `else` are optional; `else` never has a condition.
+
+```python
+temperature = 35
+if temperature > 30:
+    print("Hot")
+else:
+    print("Not hot")
+print("Done")
+```
+
+Output:
+
+```
+Hot
+Done
+```
+
+The last line is not indented, so it runs no matter which branch was chosen.
+
+## An if/elif/else chain stops at the first true branch
+
+Python tests the conditions from top to bottom. As soon as one is true, its block runs and the **rest of the chain is skipped**, even if later conditions would also be true.
+
+```python
+rpm = 2800
+if rpm < 1000:
+    print("RENDAH")
+elif rpm < 2000:
+    print("SEDANG")
+elif rpm < 3000:
+    print("TINGGI")
+else:
+    print("BAHAYA")
+```
+
+Output:
+
+```
+TINGGI
+```
+
+With `rpm = 2800`, the first two conditions are false and the third is true, so `TINGGI` is printed and `else` is never reached. To see the skipping, use a value for which several conditions are true:
+
+```python
+rpm = 500
+if rpm < 1000:
+    print("branch 1: rpm < 1000")
+elif rpm < 2000:
+    print("branch 2: rpm < 2000")
+elif rpm < 3000:
+    print("branch 3: rpm < 3000")
+```
+
+Output:
+
+```
+branch 1: rpm < 1000
+```
+
+All three conditions are true for 500, but only the first block runs. Because of this, the **order of the conditions matters**: put the most specific (or most restrictive) test first.
+
+## Separate if statements versus an elif chain
+
+Each plain `if` is an independent question. An `elif` belongs to the `if` above it and is only checked when everything before it in the chain was false.
+
+```python
+rpm = 500
+
+print("Separate if statements:")
+if rpm < 1000:
+    print("  branch 1")
+if rpm < 2000:
+    print("  branch 2")
+if rpm < 3000:
+    print("  branch 3")
+
+print("elif chain:")
+if rpm < 1000:
+    print("  branch 1")
+elif rpm < 2000:
+    print("  branch 2")
+elif rpm < 3000:
+    print("  branch 3")
+```
+
+Output:
+
+```
+Separate if statements:
+  branch 1
+  branch 2
+  branch 3
+elif chain:
+  branch 1
+```
+
+Use an `elif` chain when the cases are mutually exclusive (exactly one outcome). Use separate `if` statements when several things can be true at once and each should act independently. A new `if` always starts a new chain:
+
+```python
+x = 5
+if x > 3:
+    print("A")
+elif x > 1:
+    print("B")
+if x > 4:
+    print("C")
+else:
+    print("D")
+```
+
+Output:
+
+```
+A
+C
+```
+
+## One-line conditional expression
+
+We can also use this one-line structure (the final `else` is required)
+
+```python
+[task1] if [condition1] else [task2] if [condition2] else [task3]
+```
+
+Example:
+
+```python
+score = 75
+grade = "A" if score >= 80 else "B" if score >= 70 else "C"
+print(grade)
+```
+
+Output:
+
+```
+B
+```
+
+## and, or, and not
+
+We can use `and` & `or` if both (and) or either (or) conditions must be met. `not` reverses a condition.
+
+- `A and B` is true only when both are true.
+- `A or B` is true when at least one is true.
+- `not A` is true when `A` is false.
+
+```python
+age = 25
+is_student = True
+print(age > 21 and is_student)
+print(age > 30 or is_student)
+print(not is_student)
+print(age > 30 and is_student)
+print(age > 30 or not is_student)
+```
+
+Output:
+
+```
+True
+True
+False
+False
+False
+```
+
+A range check can be written in the chained form `1 < x < 10`, which means the same as `1 < x and x < 10`:
+
+```python
+x = 5
+print(1 < x < 10)
+print(1 < x and x < 10)
+print(10 < x < 20)
+```
+
+Output:
+
+```
+True
+True
+False
+```
+
+## Operator precedence
+
+When a condition mixes operators, Python evaluates them in this order (highest first):
+
+1. Comparisons (`<`, `>`, `==`, `!=`, `<=`, `>=`)
+2. `not`
+3. `and`
+4. `or`
+
+So `not` binds tightest, then `and`, then `or`. In particular, **`and` binds tighter than `or`**, exactly like multiplication before addition. Parentheses override the order.
+
+```python
+print(True or False and False)
+print((True or False) and False)
+print(not True or True)
+print(not (True or True))
+print(not False and False)
+```
+
+Output:
+
+```
+True
+False
+True
+False
+False
+```
+
+- `True or False and False` is `True or (False and False)`, which is `True`.
+- `(True or False) and False` forces the `or` first, giving `False`.
+- `not True or True` is `(not True) or True`, which is `True`.
+- `not (True or True)` negates the whole group, giving `False`.
+
+The same effect appears in real conditions:
+
+```python
+a = 8
+b = 1
+if a > 5 or b > 5 and a + b > 20:
+    print("P")
+else:
+    print("Q")
+if (a > 5 or b > 5) and a + b > 20:
+    print("R")
+else:
+    print("S")
+```
+
+Output:
+
+```
+P
+S
+```
+
+The first condition means `a > 5 or (b > 5 and a + b > 20)`, which is true because `a > 5`. With parentheses the `or` group is true but `a + b > 20` is false, so the whole condition is false.
+
+## Worked example: warehouse alarm
+
+Rule: the alarm sounds when the door is open **and** it is outside working hours (before 08:00 **or** after 17:00) **and** no employee is registered.
+
+The hour test needs parentheses, because two of the three parts are joined by `and` and the hour test uses `or`:
+
+```python
+door_open = True
+hour = 6
+registered = False
+
+if door_open and (hour < 8 or hour > 17) and not registered:
+    print("ALARM")
+else:
+    print("Quiet")
+```
+
+Output:
+
+```
+ALARM
+```
+
+We compare the correct condition with two wrong versions on several situations. The correct one is `door_open and (hour < 8 or hour > 17) and not registered`. Wrong version 1 joins everything with `or`. Wrong version 2 is the same as the correct one without parentheses.
+
+```python
+def alarm_v1(door_open, hour, registered):
+    # correct
+    return door_open and (hour < 8 or hour > 17) and not registered
+
+def alarm_v2(door_open, hour, registered):
+    # wrong: all "or"
+    return door_open or hour < 8 or hour > 17 or not registered
+
+def alarm_v3(door_open, hour, registered):
+    # wrong: missing parentheses
+    return door_open and hour < 8 or hour > 17 and not registered
+
+cases = [
+    (True, 6, False),
+    (True, 12, False),
+    (True, 20, False),
+    (True, 6, True),
+    (False, 6, False),
+    (False, 20, False),
+    (False, 20, True),
+    (False, 12, True),
+]
+print("door  hour  registered | correct  all-or  no-parens")
+for d, h, r in cases:
+    print(f"{str(d):5} {h:4}  {str(r):10} | {str(alarm_v1(d,h,r)):7}  {str(alarm_v2(d,h,r)):6}  {alarm_v3(d,h,r)}")
+```
+
+Output:
+
+```
+door  hour  registered | correct  all-or  no-parens
+True     6  False      | True     True    True
+True    12  False      | False    True    False
+True    20  False      | True     True    True
+True     6  True       | False    True    True
+False    6  False      | False    True    False
+False   20  False      | False    True    True
+False   20  True       | False    True    False
+False   12  True       | False    False   False
+```
+
+Reading the table:
+
+- The "all-or" version fires in almost every row, including a closed door (rows 5 to 7). It is wrong whenever one condition alone is enough to trigger it.
+- The "no-parens" version is wrong in row 4 (an employee is registered, yet it sounds) and row 6 (the door is closed, yet it sounds). Without parentheses, `hour > 17 and not registered` becomes a separate alternative that does not depend on the door.
+
+The same wrong results as plain `if` statements, for a closed door at 20:00 with nobody registered (the correct answer is `Quiet`):
+
+```python
+door_open = False
+hour = 20
+registered = False
+
+# Wrong version 1: everything joined with "or"
+if door_open or hour < 8 or hour > 17 or not registered:
+    print("ALARM")
+else:
+    print("Quiet")
+
+# Wrong version 2: missing parentheses
+if door_open and hour < 8 or hour > 17 and not registered:
+    print("ALARM")
+else:
+    print("Quiet")
+
+# Correct version
+if door_open and (hour < 8 or hour > 17) and not registered:
+    print("ALARM")
+else:
+    print("Quiet")
+```
+
+Output:
+
+```
+ALARM
+ALARM
+Quiet
+```
+
+## Common pitfalls
+
+::: {.callout-warning}
+**Wrong order of conditions in an elif chain.** The first true branch wins, so testing the broad condition first hides the narrower ones. With `rpm = 500`:
+
+```python
+rpm = 500
+if rpm < 3000:
+    print("TINGGI")
+elif rpm < 2000:
+    print("SEDANG")
+elif rpm < 1000:
+    print("RENDAH")
+```
+
+Output:
+
+```
+TINGGI
+```
+
+`SEDANG` and `RENDAH` can never be reached. Test the smallest range first.
+:::
+
+::: {.callout-warning}
+**Using `if` where `elif` is needed (or the reverse).** Separate `if` statements all run when several conditions are true; an `elif` chain runs only one block. Decide whether the cases exclude each other.
+:::
+
+::: {.callout-warning}
+**Forgetting that `and` binds tighter than `or`.** `A and B or C` means `(A and B) or C`. If you meant `A and (B or C)`, write the parentheses. When in doubt, add them; they cost nothing.
+:::
+
+::: {.callout-warning}
+**Writing `x == 1 or 2`.** The right-hand part `2` is a non-zero number, which counts as true, so the condition is always true. Compare each value or use `in`:
+
+```python
+x = 3
+if x == 1 or 2:
+    print("matched")
+if x in (1, 2):
+    print("in")
+else:
+    print("not in")
+print(bool(x == 1 or 2))
+```
+
+Output:
+
+```
+matched
+not in
+True
+```
+:::
+
+::: {.callout-warning}
+**Using `=` instead of `==`.** `=` assigns, `==` compares. Writing `if x = 5:` is a `SyntaxError`; use `if x == 5:`.
+:::
+
+::: {.callout-warning}
+**Comparing floats and mixed types.** Floating-point numbers are not exact, and a string never equals a number:
+
+```python
+print(0.1 + 0.2 == 0.3)
+print(round(0.1 + 0.2, 2) == 0.3)
+age = "20"
+print(age == 20)
+print(int(age) == 20)
+```
+
+Output:
+
+```
+False
+True
+False
+True
+```
+
+Round the float (or compare with a small tolerance) and convert `input()` text with `int()` or `float()` before comparing.
+:::
+
+## Exercise 1
+Write a program to calculate the total cost that should be paid when a person
+purchases a piece of furniture, which includes
+
+1. Furniture price and weight
+2. Tax
+a. price >= 15.000.000 (10%)
+b. price >= 10.000.000 (7,5%)
+c. price < 10.000.000 (5%)
+3. Shipping cost
+a. weight >= 30 kg = Rp. 200.000
+b. weight >= 20 kg = Rp. 150.000
+c. weight < 20 kg = Rp. 100.000
+4. Discount
+a. 5% discount for price >= Rp. 20.000.000 and weight >= 40 kg
+b. 3% discount for price >= Rp. 20.000.000 or weight >= 40 kg
+All data (price, tax, shipping cost, discount) and the result (total cost) should be
+displayed to the customer in sentences.
+
+Assumption: tax and discount are both calculated from the furniture price (not from each other).
+
+```python
+# 1. Input furniture price and weight
+price = float(input("Enter the furniture price (Rp): "))
+weight = float(input("Enter the furniture weight (kg): "))
+
+# 2. Calculate tax based on price
+if price >= 15000000:
+    tax = price * 0.10
+elif price >= 10000000:
+    tax = price * 0.075
+else:
+    tax = price * 0.05
+
+# 3. Calculate shipping cost based on weight
+if weight >= 30:
+    shipping_cost = 200000
+elif weight >= 20:
+    shipping_cost = 150000
+else:
+    shipping_cost = 100000
+
+# 4. Calculate discount based on price and weight
+if price >= 20000000 and weight >= 40:
+    discount = price * 0.05
+elif price >= 20000000 or weight >= 40:
+    discount = price * 0.03
+else:
+    discount = 0
+
+# Calculate final total cost
+total_cost = price + tax + shipping_cost - discount
+
+# Display all details to the customer in sentences
+print("\n--- Purchase Summary ---")
+print(f"The base price of the furniture is Rp. {price:,.2f}.")
+print(f"The applicable tax for your purchase is Rp. {tax:,.2f}.")
+print(f"Based on a weight of {weight} kg, the shipping cost is Rp. {shipping_cost:,.2f}.")
+print(f"You received a discount of Rp. {discount:,.2f}.")
+print(f"The final total cost you need to pay is Rp. {total_cost:,.2f}.")
+```
+
+## Exercise 2
+Write a program to check the data of a person who wants to register for the
+computing club. The program should be able to:
+
+1. Ask for the data (full name, status (guest or student), and age)
+2. Evaluate the data to check whether the person is eligible to register as a
+new member or not. To be counted as eligible, the person
+must be a student and older than 21
+3. If the person is eligible, display a message saying so, and
+then ask them to enter a username and password. The conditions for the
+username and password are
+a. username: the first letter of the username should be the same as that of
+the full name
+b. password: the password should be at least eight (8) characters
+c. Both conditions should be fulfilled; if not, display a message
+asking them to correct the mistake
+4. If the person is not eligible, display a message saying so
+
+```python
+# 1. Ask for applicant data
+full_name = input("Enter your full name: ").strip()
+status = input("Enter your status (guest or student): ").strip().lower()
+age = int(input("Enter your age: "))
+
+# 2. Check eligibility (must be a student and older than 21)
+if status == "student" and age > 21:
+    print("You are eligible to register as a new member of the computing club.")
+
+    # 3. Ask for username and password
+    username = input("Enter your username: ").strip()
+    password = input("Enter your password: ")
+
+    # Check username (first letter matches full name) and password (at least 8 characters)
+    valid_username = len(username) > 0 and len(full_name) > 0 and username[0].lower() == full_name[0].lower()
+    valid_password = len(password) >= 8
+
+    if valid_username and valid_password:
+        print("Registration successful! Welcome to the computing club.")
+    else:
+        print("Registration failed. Please fix the following mistake(s):")
+        if not valid_username:
+            print("- The first letter of your username must match the first letter of your full name.")
+        if not valid_password:
+            print("- Your password must be at least 8 characters long.")
+
+# 4. Display message if not eligible
+else:
+    print("Sorry, you are not eligible to register. Only students older than 21 can join.")
+```
+
+## Self-check
+
+**Question 1.** What is the output of the program?
+
+```python
+score = 85
+if score >= 60:
+    print("C")
+elif score >= 70:
+    print("B")
+elif score >= 80:
+    print("A")
+```
+
+A. `A`
+
+B. `B`
+
+C. `C`
+
+D. `A`, `B`, and `C` on separate lines
+
+E. Nothing is printed
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** `85 >= 60` is true, so `C` is printed and the rest of the chain is skipped, even though the later conditions are also true.
+:::
+
+**Question 2.** What is the output of the program?
+
+```python
+x = 5
+if x > 3:
+    print("A")
+elif x > 1:
+    print("B")
+if x > 4:
+    print("C")
+else:
+    print("D")
+```
+
+A. `A`
+
+B. `A` then `C`
+
+C. `A`, `B`, then `C`
+
+D. `A`, `B`, then `D`
+
+E. `B` then `C`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** The first chain is `if`/`elif`, which stops at `A`. The second `if` starts a new chain: `x > 4` is true, so `C` is printed.
+:::
+
+**Question 3.** What is the output of the program?
+
+```python
+rpm = 2800
+if rpm < 1000:
+    print("RENDAH")
+if rpm < 3000:
+    print("TINGGI")
+if rpm < 4000:
+    print("BAHAYA")
+else:
+    print("AMAN")
+```
+
+A. `TINGGI`
+
+B. `TINGGI` then `BAHAYA`
+
+C. `TINGGI` then `AMAN`
+
+D. `RENDAH`, `TINGGI`, then `BAHAYA`
+
+E. `BAHAYA`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** These are separate `if` statements, so each is tested. The first is false; the second and third are true. The `else` belongs only to the third `if`, so `AMAN` is not printed.
+:::
+
+**Question 4.** What is the output of the program?
+
+```python
+a = 8
+b = 1
+if a > 5 or b > 5 and a + b > 20:
+    print("P")
+else:
+    print("Q")
+if (a > 5 or b > 5) and a + b > 20:
+    print("R")
+else:
+    print("S")
+```
+
+A. `P` then `R`
+
+B. `P` then `S`
+
+C. `Q` then `R`
+
+D. `Q` then `S`
+
+E. `P` only
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** `and` binds tighter than `or`, so the first condition is `a > 5 or (b > 5 and a + b > 20)`, which is true because `a > 5`. With parentheses, `(a > 5 or b > 5)` is true but `a + b > 20` is false, so the second prints `S`.
+:::
+
+**Question 5.** A closed door (`door_open = False`) at hour 20 with no employee registered should be quiet. What is the output of the program?
+
+```python
+door_open = False
+hour = 20
+registered = False
+if door_open and hour < 8 or hour > 17 and not registered:
+    print("ALARM")
+else:
+    print("Quiet")
+```
+
+A. `ALARM`
+
+B. `Quiet`
+
+C. `True`
+
+D. `False`
+
+E. An error occurs
+
+::: {.callout-tip collapse="true" title="Answer"}
+**A.** Without parentheses this is `(door_open and hour < 8) or (hour > 17 and not registered)`. The left part is false, but the right part is true, so the alarm sounds even though the door is closed. The correct condition is `door_open and (hour < 8 or hour > 17) and not registered`.
+:::
+
+**Question 6.** What is the output of the program?
+
+```python
+print(True or False and False)
+print((True or False) and False)
+print(not True or True)
+```
+
+A. `True`, `True`, `True`
+
+B. `True`, `False`, `True`
+
+C. `False`, `False`, `True`
+
+D. `True`, `False`, `False`
+
+E. `False`, `True`, `False`
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** `and` is evaluated before `or`, so the first is `True or (False and False)`, which is `True`. The parentheses in the second force `True and False`, which is `False`. In the third, `not` goes first: `(not True) or True` is `True`.
+:::
+
+## Summary
+
+| Topic | Rule |
+|---|---|
+| Comparison | `>`, `<`, `==`, `!=`, `>=`, `<=` give `True` or `False` |
+| Chain | `if` / `elif` / `else`: first true branch runs, the rest are skipped |
+| Order | In a chain, put the most specific condition first |
+| Separate `if`s | Each is tested independently; several blocks can run |
+| `else` | No condition; belongs to the nearest `if`/`elif` chain |
+| One-line | `A if cond1 else B if cond2 else C` (final `else` required) |
+| Logic | `and`: both true; `or`: at least one true; `not`: reverse |
+| Precedence | comparisons, then `not`, then `and`, then `or` |
+| Parentheses | Use them to group `or` inside `and`: `a and (b or c)` |
+| Range | `1 < x < 10` is the same as `1 < x and x < 10` |
+| Typing | `=` assigns, `==` compares; convert `input()` to `int`/`float` first |

@@ -1,0 +1,21 @@
+﻿project:
+  type: book
+book:
+  title: "Python Modules - Final Term"
+  chapters:
+    - index.qmd
+    - flowchart.qmd
+    - ix.qmd
+    - x.qmd
+    - xi.qmd
+    - xii.qmd
+    - xiii.qmd
+    - xiv.qmd
+format:
+  html:
+    theme: cosmo
+    # notes are plain text: keep their line breaks
+    from: markdown+hard_line_breaks
+  pdf:
+    from: markdown+hard_line_breaks
+

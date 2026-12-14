@@ -1,0 +1,349 @@
+XIV. Object Oriented Program
+A programming paradigm
+that focuses on using objects
+and classes to build
+programs
+
+1. procedural vs oop
+- procedural uses functions
+- there are variables and functions
+- functions operate on data
+
+- oop uses object
+- object contains data and code
+- object operate on their own data and selectively expose the data to other objects
+
+2. foundation
+class: blueprint that defines structure and behavior of the object
+object: instance of a class with specific attribute value
+attribute: data owned by object
+method: function defined within a class to perform operations on an object
+
+ibaratnya
+class: car
+object: blue car that can perform default car actions
+attribute: car color, shape, number of wheels
+method: drive, stop, turn
+
+3. properties
+Encapsulation
+Wrapping data and object behavior in a single unit.
+Abstraction
+Hide implementation details from users.
+Inheritance
+Create a new class by inheriting the properties of an
+existing class.
+Polymorphism
+The ability of objects to take on various shapes.
+
+4. creating a class
+class Mobil:
+	pass
+
+5. adding atributes and methods to a class
+- _init_: A special method called a constructor. Called when a new object is created
+- self: A reference to the current object. Used to access class attributes and methods
+
+example:
+```
+class PersegiPanjang:
+	def __init__(self, panjang, lebar):
+		self.panjang = panjang
+		self.lebar = lebar
+	
+	def hitung_luas(self):
+		return self.panjang * self.lebar
+
+	def hitung_keliling(self):
+		return 2 * (self.panjang + self.lebar)
+
+persegi_panjang1 = PersegiPanjang(5, 3)
+luas = persegi_panjang1.hitung_luas()
+keliling = persegi_panjang1.hitung_keliling()
+print(f"Luas: {luas}, Keliling: {keliling}")
+```
+
+6. inheritance
+allows child class to inherit
+class Parent:
+	def __init__(self, attribute):
+		self.attribute = attribute
+
+class Child(Parent):
+	def __init__(self, attribute, additional_attribute):
+		super().__init__(attribute)
+		self.additional_attribute = additional_attribute
+
+7. Exercise 1
+• Create a Python program using an object-oriented approach to simulate
+the behaviour and academic performance of a university student.
+• The attribute is Name, NPM, Grade. The initial Grade is 50.
+• The method available is come to the class, self-study, doing assignment,
+practice, play game, watching movie, and cheat.
+• Whenever he: come to class, self-study, doing assignment, and practice
+his grade is increase by 5 or 10 points (you can decide by yourself).
+• Whenever he: play game, watching movie the grade will be reduced by
+10 points.
+• But when he cheat, sets grade to 0, regardless of the current value.
+
+```
+class UniversityStudent:
+    def __init__(self, name, npm):
+        self.name = name
+        self.npm = npm
+        self.grade = 50
+
+    def come_to_class(self):
+        self.grade += 5
+        print(f"{self.name} attended the class! Grade increased by 5 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def self_study(self):
+        self.grade += 10
+        print(f"{self.name} did self-study! Grade increased by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def do_assignment(self):
+        self.grade += 10
+        print(f"{self.name} did the assignment! Grade increased by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def practice(self):
+        self.grade += 5
+        print(f"{self.name} practiced! Grade increased by 5 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def play_game(self):
+        self.grade -= 10
+        print(f"{self.name} played a game! Grade reduced by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def watch_movie(self):
+        self.grade -= 10
+        print(f"{self.name} watched a movie! Grade reduced by 10 points.")
+        print(f"Current Grade: {self.grade}")
+
+    def cheat(self):
+        self.grade = 0
+        print(f"{self.name} cheated! Grade is now 0.")
+
+
+# Main program
+print("Welcome to the University Student Simulator!\n")
+
+name = input("Enter the student's name: ")
+npm = input("Enter the student's NPM: ")
+
+student = UniversityStudent(name, npm)
+print(f"\nStudent {student.name} (NPM: {student.npm}) is ready!")
+
+print("\nChoose an action:")
+print("1. Come to class")
+print("2. Self-study")
+print("3. Do assignment")
+print("4. Practice")
+print("5. Play game")
+print("6. Watch movie")
+print("7. Cheat")
+print("8. Quit")
+
+while True:
+    choice = input("\nYour choice: ")
+
+    if choice == "1":
+        student.come_to_class()
+    elif choice == "2":
+        student.self_study()
+    elif choice == "3":
+        student.do_assignment()
+    elif choice == "4":
+        student.practice()
+    elif choice == "5":
+        student.play_game()
+    elif choice == "6":
+        student.watch_movie()
+    elif choice == "7":
+        student.cheat()
+        break
+    elif choice == "8":
+        break
+    else:
+        print("Invalid choice. Please enter a number between 1 and 8.")
+
+print(f"\nSimulation ended. Final Grade: {student.grade}")
+```
+
+8. Exercise 2
+Create a Python program using object-oriented programming to
+simulate a system managing different types of vehicles.
+• Design a base class Vehicle with attributes such as
+vehicle_id, brand, model, mileage, and fuel_level.
+• Create at least two derived classes (e.g., Car, Truck, Motorcycle)
+with additional unique attributes and methods.
+• Implement functionality such as driving the vehicle (reducing fuel)
+and refuelling it. You can add other too.
+• Ensure the derived classes demonstrate inheritance
+
+```
+class Vehicle:
+    def __init__(self, vehicle_id, brand, model, mileage=0, fuel_level=100):
+        self.vehicle_id = vehicle_id
+        self.brand = brand
+        self.model = model
+        self.mileage = mileage
+        self.fuel_level = fuel_level
+
+    def drive(self, distance):
+        fuel_needed = distance * 0.1
+        if self.fuel_level >= fuel_needed:
+            self.mileage += distance
+            self.fuel_level -= fuel_needed
+            print(f"[{self.vehicle_id}] {self.brand} {self.model} drove {distance} km. Fuel left: {self.fuel_level:.1f}%")
+        else:
+            print(f"[{self.vehicle_id}] Not enough fuel to drive {distance} km. Current fuel: {self.fuel_level:.1f}%")
+
+    def refuel(self, amount):
+        self.fuel_level = min(100, self.fuel_level + amount)
+        print(f"[{self.vehicle_id}] Refueled. Current fuel level: {self.fuel_level:.1f}%")
+
+    def display_info(self):
+        print(f"ID: {self.vehicle_id} | {self.brand} {self.model} | Mileage: {self.mileage} km | Fuel: {self.fuel_level:.1f}%")
+
+
+class Car(Vehicle):
+    def __init__(self, vehicle_id, brand, model, num_doors, mileage=0, fuel_level=100):
+        super().__init__(vehicle_id, brand, model, mileage, fuel_level)
+        self.num_doors = num_doors
+
+    def toggle_ac(self):
+        print(f"[{self.vehicle_id}] Air conditioning turned on inside the {self.num_doors}-door {self.brand} {self.model}.")
+
+    def display_info(self):
+        super().display_info()
+        print(f"   Type: Car | Doors: {self.num_doors}")
+
+
+class Truck(Vehicle):
+    def __init__(self, vehicle_id, brand, model, cargo_capacity, mileage=0, fuel_level=100):
+        super().__init__(vehicle_id, brand, model, mileage, fuel_level)
+        self.cargo_capacity = cargo_capacity
+        self.current_load = 0
+
+    def load_cargo(self, weight):
+        if self.current_load + weight <= self.cargo_capacity:
+            self.current_load += weight
+            print(f"[{self.vehicle_id}] Loaded {weight} kg. Current cargo: {self.current_load}/{self.cargo_capacity} kg.")
+        else:
+            print(f"[{self.vehicle_id}] Cannot load {weight} kg. Exceeds max capacity of {self.cargo_capacity} kg.")
+
+    def drive(self, distance):
+        # Trucks consume more fuel, especially when carrying cargo
+        fuel_needed = distance * (0.2 + (self.current_load / self.cargo_capacity) * 0.1)
+        if self.fuel_level >= fuel_needed:
+            self.mileage += distance
+            self.fuel_level -= fuel_needed
+            print(f"[{self.vehicle_id}] Truck drove {distance} km with {self.current_load} kg cargo. Fuel left: {self.fuel_level:.1f}%")
+        else:
+            print(f"[{self.vehicle_id}] Not enough fuel for the truck to drive {distance} km.")
+
+    def display_info(self):
+        super().display_info()
+        print(f"   Type: Truck | Cargo Load: {self.current_load}/{self.cargo_capacity} kg")
+
+
+class Motorcycle(Vehicle):
+    def __init__(self, vehicle_id, brand, model, has_sidecar=False, mileage=0, fuel_level=100):
+        super().__init__(vehicle_id, brand, model, mileage, fuel_level)
+        self.has_sidecar = has_sidecar
+
+    def wheelie(self):
+        if not self.has_sidecar and self.fuel_level > 10:
+            print(f"[{self.vehicle_id}] {self.brand} {self.model} pops a wheelie!")
+        else:
+            print(f"[{self.vehicle_id}] Cannot perform a wheelie right now.")
+
+    def display_info(self):
+        super().display_info()
+        print(f"   Type: Motorcycle | Sidecar: {'Yes' if self.has_sidecar else 'No'}")
+
+
+# Main program simulation
+fleet = {
+    "V01": Car("V01", "Toyota", "Camry", num_doors=4, mileage=12000, fuel_level=80),
+    "V02": Truck("V02", "Hino", "Ranger", cargo_capacity=5000, mileage=45000, fuel_level=90),
+    "V03": Motorcycle("V03", "Yamaha", "MT-07", has_sidecar=False, mileage=5000, fuel_level=60)
+}
+
+while True:
+    print("\n=== Vehicle Management System ===")
+    print("1. View all vehicles")
+    print("2. Drive a vehicle")
+    print("3. Refuel a vehicle")
+    print("4. Use vehicle special action")
+    print("5. Add a new vehicle")
+    print("6. Quit")
+
+    choice = input("Choose an option (1-6): ")
+
+    if choice == "1":
+        print("\n--- Fleet Status ---")
+        for vehicle in fleet.values():
+            vehicle.display_info()
+
+    elif choice == "2":
+        vid = input("Enter Vehicle ID: ").upper()
+        if vid in fleet:
+            dist = float(input("Enter distance to drive (km): "))
+            fleet[vid].drive(dist)
+        else:
+            print("Vehicle ID not found.")
+
+    elif choice == "3":
+        vid = input("Enter Vehicle ID: ").upper()
+        if vid in fleet:
+            amt = float(input("Enter fuel amount to add (%): "))
+            fleet[vid].refuel(amt)
+        else:
+            print("Vehicle ID not found.")
+
+    elif choice == "4":
+        vid = input("Enter Vehicle ID: ").upper()
+        if vid in fleet:
+            vehicle = fleet[vid]
+            if isinstance(vehicle, Car):
+                vehicle.toggle_ac()
+            elif isinstance(vehicle, Truck):
+                weight = float(input("Enter cargo weight to load (kg): "))
+                vehicle.load_cargo(weight)
+            elif isinstance(vehicle, Motorcycle):
+                vehicle.wheelie()
+        else:
+            print("Vehicle ID not found.")
+
+    elif choice == "5":
+        vtype = input("Enter vehicle type (car/truck/motorcycle): ").lower()
+        vid = input("Enter new Vehicle ID: ").upper()
+        brand = input("Enter brand: ")
+        model = input("Enter model: ")
+
+        if vtype == "car":
+            doors = int(input("Enter number of doors: "))
+            fleet[vid] = Car(vid, brand, model, doors)
+        elif vtype == "truck":
+            cap = float(input("Enter cargo capacity (kg): "))
+            fleet[vid] = Truck(vid, brand, model, cap)
+        elif vtype == "motorcycle":
+            sidecar = input("Has sidecar? (yes/no): ").lower() == "yes"
+            fleet[vid] = Motorcycle(vid, brand, model, sidecar)
+        else:
+            print("Invalid vehicle type.")
+            continue
+        print(f"Vehicle {vid} added to the fleet.")
+
+    elif choice == "6":
+        print("Exiting Vehicle Management System.")
+        break
+
+    else:
+        print("Invalid option. Please choose between 1 and 6.")
+```

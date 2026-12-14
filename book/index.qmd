@@ -1,0 +1,4 @@
+﻿# Preface {.unnumbered}
+
+Compiled course modules: flowchart and pseudocode, then IX-XIV: Python basics, conditionals, collections, loops, functions, OOP.
+
